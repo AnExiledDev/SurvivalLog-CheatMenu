@@ -333,7 +333,7 @@ function row(key) { var r = ROWS.find(function (x) { return x.key === key; }); i
 })");
 
         Assert.Equal("[]", wrong);
-        Assert.Equal(167, js.Evaluate("Object.keys(SCHEMA).length").AsNumber());
+        Assert.Equal(180, js.Evaluate("Object.keys(SCHEMA).length").AsNumber());
     }
 
     [Fact]

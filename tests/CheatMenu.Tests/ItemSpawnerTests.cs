@@ -49,7 +49,7 @@ public class ItemSpawnerTests
         var juice = Found("apple juice");
 
         Assert.Equal("Apple Juice (Perfect)", juice[0]);
-        Assert.Equal("Apple Juice she made", juice[^1]);
+        Assert.Equal("Her Apple Juice", juice[^1]);
         Assert.Equal("Hamburger", Found("汉堡")[0]);
 
         // In the game's tables its Chinese name starts with a zero-width space, which no one can type.

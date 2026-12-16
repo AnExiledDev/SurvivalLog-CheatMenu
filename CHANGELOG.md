@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.9
+
+- The item spawner has the new items from Survival Log 1.2.24311, like Vodka and Grape Juice.
+- The pickers have the new talents, plans, buffs, places and people, and use the game's new names, like Pain Relief and Cargo Expansion I.
+- Go there now lists the new places, like the Outskirts Supply Base and Hillside Villas.
+- The Game index tab lists the new GM tools, like the pet and lightning ones, and names the right game version, 1.2.24311.
+- Made for Survival Log 1.2.24311.
+
 ## 0.4.8
 
 - The pickers use the game's new names, like LED Light and Old Man.

@@ -1,4 +1,4 @@
-// Every GM command the game's handler reads: its msgHead and the fields of its message, in game build 1.1.22055.
+// Every GM command the game's handler reads: its msgHead and the fields of its message, in game build 1.2.24311.
 window.SCHEMA = {
 "SelectCharacter": {
 "id": 2,
@@ -410,6 +410,10 @@ window.SCHEMA = {
 [
 "int",
 "MapPointId"
+],
+[
+"bool",
+"WithDog"
 ]
 ],
 "cls": true
@@ -1211,6 +1215,10 @@ window.SCHEMA = {
 [
 "bool",
 "Query"
+],
+[
+"float",
+"BloomClamp"
 ]
 ],
 "cls": true
@@ -2032,9 +2040,186 @@ window.SCHEMA = {
 ],
 "cls": true
 },
+"GmVetPlanOpen": {
+"id": 210,
+"f": [],
+"cls": true
+},
 "GmSkipPrologueAndPreDisaster": {
 "id": 211,
 "f": [],
 "cls": false
+},
+"GmFillTowerSupply": {
+"id": 212,
+"f": [],
+"cls": false
+},
+"GmPet": {
+"id": 213,
+"f": [
+[
+"string",
+"Op"
+],
+[
+"int",
+"Kind"
+],
+[
+"string",
+"RequestId"
+],
+[
+"string",
+"Attr"
+],
+[
+"float",
+"Value"
+],
+[
+"int",
+"ItemId"
+],
+[
+"int",
+"Count"
+],
+[
+"long",
+"TrapId"
+],
+[
+"string",
+"Slot"
+]
+],
+"cls": true
+},
+"GmCasualHorde": {
+"id": 214,
+"f": [
+[
+"string",
+"Op"
+],
+[
+"int",
+"A"
+]
+],
+"cls": true
+},
+"GmPerf": {
+"id": 215,
+"f": [
+[
+"string",
+"Op"
+],
+[
+"float",
+"Seconds"
+],
+[
+"string",
+"Tag"
+],
+[
+"bool",
+"Gpu"
+],
+[
+"int",
+"MaxMemoryMB"
+],
+[
+"string",
+"RequestId"
+]
+],
+"cls": true
+},
+"GmPetMonitor": {
+"id": 216,
+"f": [],
+"cls": false
+},
+"GmLightningStrike": {
+"id": 218,
+"f": [],
+"cls": true
+},
+"GmAddSurvivalPoint": {
+"id": 219,
+"f": [
+[
+"int",
+"Amount"
+]
+],
+"cls": true
+},
+"GmPlayShow": {
+"id": 220,
+"f": [
+[
+"int",
+"ShowId"
+],
+[
+"int",
+"ActionId"
+],
+[
+"bool",
+"Stop"
+]
+],
+"cls": true
+},
+"GmDlcOwnership": {
+"id": 221,
+"f": [
+[
+"int",
+"Mode"
+]
+],
+"cls": true
+},
+"GmLeisureNight": {
+"id": 222,
+"f": [
+[
+"string",
+"Op"
+]
+],
+"cls": true
+},
+"GmShowTradeValue": {
+"id": 223,
+"f": [],
+"cls": false
+},
+"GmRainFx": {
+"id": 224,
+"f": [
+[
+"string",
+"Op"
+],
+[
+"string",
+"Key"
+],
+[
+"float",
+"Value"
+]
+],
+"cls": true
 }
 };

@@ -1,4 +1,4 @@
-// Generated from the decomp: every built-in GM tool in game build 1.1.22055.
+// Generated from the decomp: every built-in GM tool in game build 1.2.24311.
 window.CATALOG = [
 {
 "key": "C2S_AllCharactersKeyArray",
@@ -1177,10 +1177,94 @@ window.CATALOG = [
 "src": "WebGm panel command 209"
 },
 {
+"key": "GmVetPlanOpen",
+"kind": "cmd",
+"id": 210,
+"src": "WebGm panel command 210"
+},
+{
 "key": "GmSkipPrologueAndPreDisaster",
 "kind": "cmd",
 "id": 211,
 "src": "WebGm panel command 211"
+},
+{
+"key": "GmFillTowerSupply",
+"kind": "cmd",
+"id": 212,
+"src": "WebGm panel command 212"
+},
+{
+"key": "GmPet",
+"kind": "cmd",
+"id": 213,
+"src": "WebGm panel command 213"
+},
+{
+"key": "GmCasualHorde",
+"kind": "cmd",
+"id": 214,
+"src": "WebGm panel command 214"
+},
+{
+"key": "GmPerf",
+"kind": "cmd",
+"id": 215,
+"src": "WebGm panel command 215"
+},
+{
+"key": "GmPetMonitor",
+"kind": "cmd",
+"id": 216,
+"src": "WebGm panel command 216"
+},
+{
+"key": "C2S_PetMonitor",
+"kind": "read",
+"id": 217,
+"src": "WebGm panel readout 217"
+},
+{
+"key": "GmLightningStrike",
+"kind": "cmd",
+"id": 218,
+"src": "WebGm panel command 218"
+},
+{
+"key": "GmAddSurvivalPoint",
+"kind": "cmd",
+"id": 219,
+"src": "WebGm panel command 219"
+},
+{
+"key": "GmPlayShow",
+"kind": "cmd",
+"id": 220,
+"src": "WebGm panel command 220"
+},
+{
+"key": "GmDlcOwnership",
+"kind": "cmd",
+"id": 221,
+"src": "WebGm panel command 221"
+},
+{
+"key": "GmLeisureNight",
+"kind": "cmd",
+"id": 222,
+"src": "WebGm panel command 222"
+},
+{
+"key": "GmShowTradeValue",
+"kind": "cmd",
+"id": 223,
+"src": "WebGm panel command 223"
+},
+{
+"key": "GmRainFx",
+"kind": "cmd",
+"id": 224,
+"src": "WebGm panel command 224"
 },
 {
 "key": "AchievementManager.GmClearAllTaboo",
@@ -1387,7 +1471,7 @@ window.CATALOG = [
 "kind": "gm",
 "src": "BattleMain::GmRepairAllDoorsAndWindows",
 "via": [
-"BattleMain/<GmReviveFromDoorBreak>d__84"
+"BattleMain/<GmReviveFromDoorBreak>d__101"
 ]
 },
 {
@@ -1528,12 +1612,26 @@ window.CATALOG = [
 ]
 },
 {
+"key": "ExploreManager.GmForcePetRescue",
+"kind": "gm",
+"src": "ExploreManager::GmForcePetRescue",
+"via": [
+"PetManager"
+]
+},
+{
 "key": "FurnitureFuncCDComponent.GmClearAllCd",
 "kind": "gm",
 "src": "FurnitureFuncCDComponent::GmClearAllCd",
 "via": [
 "WebGm"
 ]
+},
+{
+"key": "FurnitureFuncGlobalUsage.GmClearAll",
+"kind": "gm",
+"src": "FurnitureFuncGlobalUsage::GmClearAll",
+"via": []
 },
 {
 "key": "GameSaveManager.GmSetEndlessCharUnlocked",
@@ -1677,7 +1775,41 @@ window.CATALOG = [
 "kind": "gm",
 "src": "GirlCompanionManager::GmIsUnlocked",
 "via": [
+"NeighborMonologueManager",
 "PhoneSMSManager",
+"WebGm"
+]
+},
+{
+"key": "GirlCompanionManager.GmPickProactiveGifts",
+"kind": "gm",
+"src": "GirlCompanionManager::GmPickProactiveGifts",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "GirlCompanionManager.GmProactiveGiftGates",
+"kind": "gm",
+"src": "GirlCompanionManager::GmProactiveGiftGates",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "GirlCompanionManager.GmProactiveTier1Affinity",
+"kind": "gm",
+"src": "GirlCompanionManager::GmProactiveTier1Affinity",
+"via": [
+"GirlCompanionManager",
+"WebGm"
+]
+},
+{
+"key": "GirlCompanionManager.GmProactiveTier1Pool",
+"kind": "gm",
+"src": "GirlCompanionManager::GmProactiveTier1Pool",
+"via": [
 "WebGm"
 ]
 },
@@ -1702,6 +1834,20 @@ window.CATALOG = [
 "via": [
 "WebGm"
 ]
+},
+{
+"key": "GroupAngerManager.GmForceRaidKnock",
+"kind": "gm",
+"src": "GroupAngerManager::GmForceRaidKnock",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "GroupAngerManager.GmIsRaidAppeasing",
+"kind": "gm",
+"src": "GroupAngerManager::GmIsRaidAppeasing",
+"via": []
 },
 {
 "key": "ItemManager.GmClearAllItemsByOwner",
@@ -1740,6 +1886,7 @@ window.CATALOG = [
 "kind": "gm",
 "src": "LightManager::GmSetLightType",
 "via": [
+"LightManager",
 "WebGm"
 ]
 },
@@ -1869,7 +2016,40 @@ window.CATALOG = [
 "kind": "gm",
 "src": "NeighborRescueManager::GmIsUnlocked",
 "via": [
+"NeighborGiftPicker",
 "PhoneSMSManager",
+"WebGm"
+]
+},
+{
+"key": "NeighborRescueManager.GmPickProactiveGifts",
+"kind": "gm",
+"src": "NeighborRescueManager::GmPickProactiveGifts",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "NeighborRescueManager.GmProactiveGiftGates",
+"kind": "gm",
+"src": "NeighborRescueManager::GmProactiveGiftGates",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "NeighborRescueManager.GmProactiveTier1Affinity",
+"kind": "gm",
+"src": "NeighborRescueManager::GmProactiveTier1Affinity",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "NeighborRescueManager.GmProactiveTier1Pool",
+"kind": "gm",
+"src": "NeighborRescueManager::GmProactiveTier1Pool",
+"via": [
 "WebGm"
 ]
 },
@@ -1901,6 +2081,587 @@ window.CATALOG = [
 "key": "NpcCommonManager.GmMarkMet",
 "kind": "gm",
 "src": "NpcCommonManager::GmMarkMet",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmClearPounceCooldown",
+"kind": "gm",
+"src": "PetComponent::GmClearPounceCooldown",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmClearPreyEatRetry",
+"kind": "gm",
+"src": "PetComponent::GmClearPreyEatRetry",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmFireInterval",
+"kind": "gm",
+"src": "PetComponent::GmFireInterval",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmFireIntervalKind",
+"kind": "gm",
+"src": "PetComponent::GmFireIntervalKind",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmGetIntervalBlocker",
+"kind": "gm",
+"src": "PetComponent::GmGetIntervalBlocker",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmGetPreyEatBlocker",
+"kind": "gm",
+"src": "PetComponent::GmGetPreyEatBlocker",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmGetPreyScheduleBlocker",
+"kind": "gm",
+"src": "PetComponent::GmGetPreyScheduleBlocker",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmIsPreyFromPounce",
+"kind": "gm",
+"src": "PetComponent::GmIsPreyFromPounce",
+"via": []
+},
+{
+"key": "PetComponent.GmResetFoodDigBackoff",
+"kind": "gm",
+"src": "PetComponent::GmResetFoodDigBackoff",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmResetFoodRefuseCooldown",
+"kind": "gm",
+"src": "PetComponent::GmResetFoodRefuseCooldown",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmResetRare",
+"kind": "gm",
+"src": "PetComponent::GmResetRare",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetComponent.GmStartExploreDig",
+"kind": "gm",
+"src": "PetComponent::GmStartExploreDig",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmApproachBusyLeft",
+"kind": "gm",
+"src": "PetManager::GmApproachBusyLeft",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmClearCageStealCooldown",
+"kind": "gm",
+"src": "PetManager::GmClearCageStealCooldown",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmColdWaveCheckNow",
+"kind": "gm",
+"src": "PetManager::GmColdWaveCheckNow",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmColdWaveForceMorning",
+"kind": "gm",
+"src": "PetManager::GmColdWaveForceMorning",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmCollectDigCandidates",
+"kind": "gm",
+"src": "PetManager::GmCollectDigCandidates",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmCountFoodTasteKnown",
+"kind": "gm",
+"src": "PetManager::GmCountFoodTasteKnown",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmDescribeColdWavePet",
+"kind": "gm",
+"src": "PetManager::GmDescribeColdWavePet",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmDescribeInjury",
+"kind": "gm",
+"src": "PetManager::GmDescribeInjury",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmDescribeKnock",
+"kind": "gm",
+"src": "PetManager::GmDescribeKnock",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmDescribeKnockPet",
+"kind": "gm",
+"src": "PetManager::GmDescribeKnockPet",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmDescribeRaidCompany",
+"kind": "gm",
+"src": "PetManager::GmDescribeRaidCompany",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmDescribeRaidDoors",
+"kind": "gm",
+"src": "PetManager::GmDescribeRaidDoors",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmDescribeRaidPet",
+"kind": "gm",
+"src": "PetManager::GmDescribeRaidPet",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmDescribeWoundMedicines",
+"kind": "gm",
+"src": "PetManager::GmDescribeWoundMedicines",
+"via": [
+"PetManager"
+]
+},
+{
+"key": "PetManager.GmDescribeZombieBite",
+"kind": "gm",
+"src": "PetManager::GmDescribeZombieBite",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmDescribeZombieBiteOutdoor",
+"kind": "gm",
+"src": "PetManager::GmDescribeZombieBiteOutdoor",
+"via": [
+"PetManager"
+]
+},
+{
+"key": "PetManager.GmFindNearestDiggableStash",
+"kind": "gm",
+"src": "PetManager::GmFindNearestDiggableStash",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmFollowTeleport",
+"kind": "gm",
+"src": "PetManager::GmFollowTeleport",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmForceExploreRescue",
+"kind": "gm",
+"src": "PetManager::GmForceExploreRescue",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmFormatCatMorale",
+"kind": "gm",
+"src": "PetManager::GmFormatCatMorale",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmFormatCatWatch",
+"kind": "gm",
+"src": "PetManager::GmFormatCatWatch",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmFormatExploreDig",
+"kind": "gm",
+"src": "PetManager::GmFormatExploreDig",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmFormatOwnerMoraleToday",
+"kind": "gm",
+"src": "PetManager::GmFormatOwnerMoraleToday",
+"via": [
+"PetManager",
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmFormatPreDisasterInteract",
+"kind": "gm",
+"src": "PetManager::GmFormatPreDisasterInteract",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmFormatStash",
+"kind": "gm",
+"src": "PetManager::GmFormatStash",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmFormatTierFeedback",
+"kind": "gm",
+"src": "PetManager::GmFormatTierFeedback",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmInjure",
+"kind": "gm",
+"src": "PetManager::GmInjure",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmKnockBark",
+"kind": "gm",
+"src": "PetManager::GmKnockBark",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmMakeFoodPendingDue",
+"kind": "gm",
+"src": "PetManager::GmMakeFoodPendingDue",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmPickCheapestWoundMedicine",
+"kind": "gm",
+"src": "PetManager::GmPickCheapestWoundMedicine",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmPlayTierFeedback",
+"kind": "gm",
+"src": "PetManager::GmPlayTierFeedback",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmRaidCompanyTick",
+"kind": "gm",
+"src": "PetManager::GmRaidCompanyTick",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmRaidForceEnd",
+"kind": "gm",
+"src": "PetManager::GmRaidForceEnd",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmRaidSync",
+"kind": "gm",
+"src": "PetManager::GmRaidSync",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmRerollStash",
+"kind": "gm",
+"src": "PetManager::GmRerollStash",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmResetCatWatchCount",
+"kind": "gm",
+"src": "PetManager::GmResetCatWatchCount",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmResetExploreDig",
+"kind": "gm",
+"src": "PetManager::GmResetExploreDig",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmResetFoodDiscovered",
+"kind": "gm",
+"src": "PetManager::GmResetFoodDiscovered",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmResetFoodTasteKnown",
+"kind": "gm",
+"src": "PetManager::GmResetFoodTasteKnown",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmResetOutingCooldown",
+"kind": "gm",
+"src": "PetManager::GmResetOutingCooldown",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmResetPreDisasterInteract",
+"kind": "gm",
+"src": "PetManager::GmResetPreDisasterInteract",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmResetStashMapCounters",
+"kind": "gm",
+"src": "PetManager::GmResetStashMapCounters",
+"via": []
+},
+{
+"key": "PetManager.GmResetTodayPreyCount",
+"kind": "gm",
+"src": "PetManager::GmResetTodayPreyCount",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmResetZombieBite",
+"kind": "gm",
+"src": "PetManager::GmResetZombieBite",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmReturnFromOutingNow",
+"kind": "gm",
+"src": "PetManager::GmReturnFromOutingNow",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmRevealStash",
+"kind": "gm",
+"src": "PetManager::GmRevealStash",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSetApproachBusy",
+"kind": "gm",
+"src": "PetManager::GmSetApproachBusy",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSetAttr",
+"kind": "gm",
+"src": "PetManager::GmSetAttr",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSetExploreCompanionRequest",
+"kind": "gm",
+"src": "PetManager::GmSetExploreCompanionRequest",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSetFollowEnabled",
+"kind": "gm",
+"src": "PetManager::GmSetFollowEnabled",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSetInjuryHours",
+"kind": "gm",
+"src": "PetManager::GmSetInjuryHours",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSetIntimacy",
+"kind": "gm",
+"src": "PetManager::GmSetIntimacy",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSetIntimacyTier",
+"kind": "gm",
+"src": "PetManager::GmSetIntimacyTier",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSetLitterHours",
+"kind": "gm",
+"src": "PetManager::GmSetLitterHours",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSettleDueFoodDigs",
+"kind": "gm",
+"src": "PetManager::GmSettleDueFoodDigs",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSignAddTag",
+"kind": "gm",
+"src": "PetManager::GmSignAddTag",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSignClearAll",
+"kind": "gm",
+"src": "PetManager::GmSignClearAll",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmSignSync",
+"kind": "gm",
+"src": "PetManager::GmSignSync",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmStageCatGift",
+"kind": "gm",
+"src": "PetManager::GmStageCatGift",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmStartCatGiftNow",
+"kind": "gm",
+"src": "PetManager::GmStartCatGiftNow",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PetManager.GmStartOutingNow",
+"kind": "gm",
+"src": "PetManager::GmStartOutingNow",
 "via": [
 "WebGm"
 ]
@@ -1946,6 +2707,14 @@ window.CATALOG = [
 ]
 },
 {
+"key": "PlantComponent.GmSowFirstIdlePot",
+"kind": "gm",
+"src": "PlantComponent::GmSowFirstIdlePot",
+"via": [
+"PlantComponent"
+]
+},
+{
 "key": "PowerManager.GmClearStoredPower",
 "kind": "gm",
 "src": "PowerManager::GmClearStoredPower",
@@ -1957,6 +2726,14 @@ window.CATALOG = [
 "key": "PowerManager.GmFillStoredPower",
 "kind": "gm",
 "src": "PowerManager::GmFillStoredPower",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "PowerManager.GmStrikeLightningRod",
+"kind": "gm",
+"src": "PowerManager::GmStrikeLightningRod",
 "via": [
 "WebGm"
 ]
@@ -2145,6 +2922,14 @@ window.CATALOG = [
 ]
 },
 {
+"key": "SurvivalResultsManager.GmAdjustSurvivalPoint",
+"kind": "gm",
+"src": "SurvivalResultsManager::GmAdjustSurvivalPoint",
+"via": [
+"WebGm"
+]
+},
+{
 "key": "TalentComponent.GmForceAddBuff",
 "kind": "gm",
 "src": "TalentComponent::GmForceAddBuff",
@@ -2153,12 +2938,36 @@ window.CATALOG = [
 ]
 },
 {
+"key": "TimedPlaybackManager.GmApplyLightningMode",
+"kind": "gm",
+"src": "TimedPlaybackManager::GmApplyLightningMode",
+"via": []
+},
+{
 "key": "TimedPlaybackManager.GmCloseAllZombieTimelines",
 "kind": "gm",
 "src": "TimedPlaybackManager::GmCloseAllZombieTimelines",
 "via": [
 "WebGm"
 ]
+},
+{
+"key": "TimedPlaybackManager.GmReapplyRainFx",
+"kind": "gm",
+"src": "TimedPlaybackManager::GmReapplyRainFx",
+"via": []
+},
+{
+"key": "TimedPlaybackManager.GmReapplyWeatherMuffle",
+"kind": "gm",
+"src": "TimedPlaybackManager::GmReapplyWeatherMuffle",
+"via": []
+},
+{
+"key": "TimedPlaybackManager.GmSetRainFxDisabled",
+"kind": "gm",
+"src": "TimedPlaybackManager::GmSetRainFxDisabled",
+"via": []
 },
 {
 "key": "TimedPlaybackManager.GmToggleTimelineByConfigId",
@@ -2209,6 +3018,22 @@ window.CATALOG = [
 ]
 },
 {
+"key": "TrapManager.GmDescribePetPreyState",
+"kind": "gm",
+"src": "TrapManager::GmDescribePetPreyState",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "TrapManager.GmForceCapture",
+"kind": "gm",
+"src": "TrapManager::GmForceCapture",
+"via": [
+"WebGm"
+]
+},
+{
 "key": "TrapManager.GmForceMarkRatVisit",
 "kind": "gm",
 "src": "TrapManager::GmForceMarkRatVisit",
@@ -2247,6 +3072,1104 @@ window.CATALOG = [
 ]
 },
 {
+"key": "WebGm.GmAppendDestination",
+"kind": "gm",
+"src": "WebGm::GmAppendDestination",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmAppendRatCages",
+"kind": "gm",
+"src": "WebGm::GmAppendRatCages",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmCheckTrapSlot",
+"kind": "gm",
+"src": "WebGm::GmCheckTrapSlot",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmCollectPetFoodContainers",
+"kind": "gm",
+"src": "WebGm::GmCollectPetFoodContainers",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmCountBagTrapItems",
+"kind": "gm",
+"src": "WebGm::GmCountBagTrapItems",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmFurnitureName",
+"kind": "gm",
+"src": "WebGm::GmFurnitureName",
+"via": []
+},
+{
+"key": "WebGm.GmIdleSlotWeight",
+"kind": "gm",
+"src": "WebGm::GmIdleSlotWeight",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmIntervalResultLabel",
+"kind": "gm",
+"src": "WebGm::GmIntervalResultLabel",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmItemName",
+"kind": "gm",
+"src": "WebGm::GmItemName",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmLogRobotPetPoints",
+"kind": "gm",
+"src": "WebGm::GmLogRobotPetPoints",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetAdoptBuy",
+"kind": "gm",
+"src": "WebGm::GmPetAdoptBuy",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetAdoptCeremony",
+"kind": "gm",
+"src": "WebGm::GmPetAdoptCeremony",
+"via": []
+},
+{
+"key": "WebGm.GmPetAdoptPrint",
+"kind": "gm",
+"src": "WebGm::GmPetAdoptPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetAdoptResolveFurnitureId",
+"kind": "gm",
+"src": "WebGm::GmPetAdoptResolveFurnitureId",
+"via": []
+},
+{
+"key": "WebGm.GmPetAdoptReturn",
+"kind": "gm",
+"src": "WebGm::GmPetAdoptReturn",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetAdoptSnapshotStock",
+"kind": "gm",
+"src": "WebGm::GmPetAdoptSnapshotStock",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetAdoptStock",
+"kind": "gm",
+"src": "WebGm::GmPetAdoptStock",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetApproachBusy",
+"kind": "gm",
+"src": "WebGm::GmPetApproachBusy",
+"via": []
+},
+{
+"key": "WebGm.GmPetApproachPrint",
+"kind": "gm",
+"src": "WebGm::GmPetApproachPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetBehavior",
+"kind": "gm",
+"src": "WebGm::GmPetBehavior",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetBowlAdd",
+"kind": "gm",
+"src": "WebGm::GmPetBowlAdd",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetBowlPrint",
+"kind": "gm",
+"src": "WebGm::GmPetBowlPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetBowlPrintOne",
+"kind": "gm",
+"src": "WebGm::GmPetBowlPrintOne",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCardHide",
+"kind": "gm",
+"src": "WebGm::GmPetCardHide",
+"via": []
+},
+{
+"key": "WebGm.GmPetCardPrint",
+"kind": "gm",
+"src": "WebGm::GmPetCardPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCardShow",
+"kind": "gm",
+"src": "WebGm::GmPetCardShow",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatAdoptAppendCs",
+"kind": "gm",
+"src": "WebGm::GmPetCatAdoptAppendCs",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCatAdoptCeremony",
+"kind": "gm",
+"src": "WebGm::GmPetCatAdoptCeremony",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatAdoptClick",
+"kind": "gm",
+"src": "WebGm::GmPetCatAdoptClick",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCatAdoptFire",
+"kind": "gm",
+"src": "WebGm::GmPetCatAdoptFire",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCatAdoptPrint",
+"kind": "gm",
+"src": "WebGm::GmPetCatAdoptPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCatGiftArm",
+"kind": "gm",
+"src": "WebGm::GmPetCatGiftArm",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatGiftNow",
+"kind": "gm",
+"src": "WebGm::GmPetCatGiftNow",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatGiftPrint",
+"kind": "gm",
+"src": "WebGm::GmPetCatGiftPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCatGiftReset",
+"kind": "gm",
+"src": "WebGm::GmPetCatGiftReset",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatGiftStage",
+"kind": "gm",
+"src": "WebGm::GmPetCatGiftStage",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatMoralePrint",
+"kind": "gm",
+"src": "WebGm::GmPetCatMoralePrint",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatName",
+"kind": "gm",
+"src": "WebGm::GmPetCatName",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatTree",
+"kind": "gm",
+"src": "WebGm::GmPetCatTree",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCatWatchGo",
+"kind": "gm",
+"src": "WebGm::GmPetCatWatchGo",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatWatchPrint",
+"kind": "gm",
+"src": "WebGm::GmPetCatWatchPrint",
+"via": []
+},
+{
+"key": "WebGm.GmPetCatWatchReset",
+"kind": "gm",
+"src": "WebGm::GmPetCatWatchReset",
+"via": []
+},
+{
+"key": "WebGm.GmPetCoSleepForce",
+"kind": "gm",
+"src": "WebGm::GmPetCoSleepForce",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCoSleepMark",
+"kind": "gm",
+"src": "WebGm::GmPetCoSleepMark",
+"via": []
+},
+{
+"key": "WebGm.GmPetCoSleepPrint",
+"kind": "gm",
+"src": "WebGm::GmPetCoSleepPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCoSleepReset",
+"kind": "gm",
+"src": "WebGm::GmPetCoSleepReset",
+"via": []
+},
+{
+"key": "WebGm.GmPetColdSpotLabel",
+"kind": "gm",
+"src": "WebGm::GmPetColdSpotLabel",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetColdStop",
+"kind": "gm",
+"src": "WebGm::GmPetColdStop",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetColdWave",
+"kind": "gm",
+"src": "WebGm::GmPetColdWave",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetColdWaveCheck",
+"kind": "gm",
+"src": "WebGm::GmPetColdWaveCheck",
+"via": []
+},
+{
+"key": "WebGm.GmPetColdWaveEnd",
+"kind": "gm",
+"src": "WebGm::GmPetColdWaveEnd",
+"via": []
+},
+{
+"key": "WebGm.GmPetColdWaveMorning",
+"kind": "gm",
+"src": "WebGm::GmPetColdWaveMorning",
+"via": []
+},
+{
+"key": "WebGm.GmPetColdWaveStart",
+"kind": "gm",
+"src": "WebGm::GmPetColdWaveStart",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetCompany",
+"kind": "gm",
+"src": "WebGm::GmPetCompany",
+"via": []
+},
+{
+"key": "WebGm.GmPetCompanyTick",
+"kind": "gm",
+"src": "WebGm::GmPetCompanyTick",
+"via": []
+},
+{
+"key": "WebGm.GmPetContainerName",
+"kind": "gm",
+"src": "WebGm::GmPetContainerName",
+"via": []
+},
+{
+"key": "WebGm.GmPetDetailPrint",
+"kind": "gm",
+"src": "WebGm::GmPetDetailPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetDetailShow",
+"kind": "gm",
+"src": "WebGm::GmPetDetailShow",
+"via": []
+},
+{
+"key": "WebGm.GmPetDogHouseRemoved",
+"kind": "gm",
+"src": "WebGm::GmPetDogHouseRemoved",
+"via": []
+},
+{
+"key": "WebGm.GmPetEat",
+"kind": "gm",
+"src": "WebGm::GmPetEat",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFail",
+"kind": "gm",
+"src": "WebGm::GmPetFail",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFeed",
+"kind": "gm",
+"src": "WebGm::GmPetFeed",
+"via": []
+},
+{
+"key": "WebGm.GmPetFeedPrint",
+"kind": "gm",
+"src": "WebGm::GmPetFeedPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFeedSettle",
+"kind": "gm",
+"src": "WebGm::GmPetFeedSettle",
+"via": []
+},
+{
+"key": "WebGm.GmPetFollowPrint",
+"kind": "gm",
+"src": "WebGm::GmPetFollowPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFollowSwitch",
+"kind": "gm",
+"src": "WebGm::GmPetFollowSwitch",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFollowTeleport",
+"kind": "gm",
+"src": "WebGm::GmPetFollowTeleport",
+"via": []
+},
+{
+"key": "WebGm.GmPetFood",
+"kind": "gm",
+"src": "WebGm::GmPetFood",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFoodDiscoverReset",
+"kind": "gm",
+"src": "WebGm::GmPetFoodDiscoverReset",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFoodDue",
+"kind": "gm",
+"src": "WebGm::GmPetFoodDue",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFoodGift",
+"kind": "gm",
+"src": "WebGm::GmPetFoodGift",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFoodGifts",
+"kind": "gm",
+"src": "WebGm::GmPetFoodGifts",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFoodIds",
+"kind": "gm",
+"src": "WebGm::GmPetFoodIds",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFoodPick",
+"kind": "gm",
+"src": "WebGm::GmPetFoodPick",
+"via": []
+},
+{
+"key": "WebGm.GmPetFoodResolveLine",
+"kind": "gm",
+"src": "WebGm::GmPetFoodResolveLine",
+"via": []
+},
+{
+"key": "WebGm.GmPetFoodRoll",
+"kind": "gm",
+"src": "WebGm::GmPetFoodRoll",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFoodRow",
+"kind": "gm",
+"src": "WebGm::GmPetFoodRow",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFoodStatePrint",
+"kind": "gm",
+"src": "WebGm::GmPetFoodStatePrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetFoodTier1Pool",
+"kind": "gm",
+"src": "WebGm::GmPetFoodTier1Pool",
+"via": []
+},
+{
+"key": "WebGm.GmPetHintTalk",
+"kind": "gm",
+"src": "WebGm::GmPetHintTalk",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetInteract",
+"kind": "gm",
+"src": "WebGm::GmPetInteract",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetInteractFlee",
+"kind": "gm",
+"src": "WebGm::GmPetInteractFlee",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetInteractPrint",
+"kind": "gm",
+"src": "WebGm::GmPetInteractPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetInteractRoll",
+"kind": "gm",
+"src": "WebGm::GmPetInteractRoll",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetInteractSettle",
+"kind": "gm",
+"src": "WebGm::GmPetInteractSettle",
+"via": []
+},
+{
+"key": "WebGm.GmPetInteractSettleCore",
+"kind": "gm",
+"src": "WebGm::GmPetInteractSettleCore",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetInterval",
+"kind": "gm",
+"src": "WebGm::GmPetInterval",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetIntervalFire",
+"kind": "gm",
+"src": "WebGm::GmPetIntervalFire",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetItemName",
+"kind": "gm",
+"src": "WebGm::GmPetItemName",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetKnock",
+"kind": "gm",
+"src": "WebGm::GmPetKnock",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetKnockBark",
+"kind": "gm",
+"src": "WebGm::GmPetKnockBark",
+"via": []
+},
+{
+"key": "WebGm.GmPetKnockFire",
+"kind": "gm",
+"src": "WebGm::GmPetKnockFire",
+"via": []
+},
+{
+"key": "WebGm.GmPetLastMealText",
+"kind": "gm",
+"src": "WebGm::GmPetLastMealText",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetOutingBack",
+"kind": "gm",
+"src": "WebGm::GmPetOutingBack",
+"via": []
+},
+{
+"key": "WebGm.GmPetOutingNow",
+"kind": "gm",
+"src": "WebGm::GmPetOutingNow",
+"via": []
+},
+{
+"key": "WebGm.GmPetOutingPrint",
+"kind": "gm",
+"src": "WebGm::GmPetOutingPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetPreInteractPrint",
+"kind": "gm",
+"src": "WebGm::GmPetPreInteractPrint",
+"via": []
+},
+{
+"key": "WebGm.GmPetPreInteractReset",
+"kind": "gm",
+"src": "WebGm::GmPetPreInteractReset",
+"via": []
+},
+{
+"key": "WebGm.GmPetPreyCageAdd",
+"kind": "gm",
+"src": "WebGm::GmPetPreyCageAdd",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetPreyCapture",
+"kind": "gm",
+"src": "WebGm::GmPetPreyCapture",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetPreyCheck",
+"kind": "gm",
+"src": "WebGm::GmPetPreyCheck",
+"via": []
+},
+{
+"key": "WebGm.GmPetPreyEatPrint",
+"kind": "gm",
+"src": "WebGm::GmPetPreyEatPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetPreyPrint",
+"kind": "gm",
+"src": "WebGm::GmPetPreyPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetPreyProbe",
+"kind": "gm",
+"src": "WebGm::GmPetPreyProbe",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetPreyReset",
+"kind": "gm",
+"src": "WebGm::GmPetPreyReset",
+"via": []
+},
+{
+"key": "WebGm.GmPetPrint",
+"kind": "gm",
+"src": "WebGm::GmPetPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRaid",
+"kind": "gm",
+"src": "WebGm::GmPetRaid",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRaidBite",
+"kind": "gm",
+"src": "WebGm::GmPetRaidBite",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRaidEnd",
+"kind": "gm",
+"src": "WebGm::GmPetRaidEnd",
+"via": []
+},
+{
+"key": "WebGm.GmPetRaidSync",
+"kind": "gm",
+"src": "WebGm::GmPetRaidSync",
+"via": []
+},
+{
+"key": "WebGm.GmPetRare",
+"kind": "gm",
+"src": "WebGm::GmPetRare",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRareFire",
+"kind": "gm",
+"src": "WebGm::GmPetRareFire",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRareReset",
+"kind": "gm",
+"src": "WebGm::GmPetRareReset",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRatPrint",
+"kind": "gm",
+"src": "WebGm::GmPetRatPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRatPrintRats",
+"kind": "gm",
+"src": "WebGm::GmPetRatPrintRats",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRatRate",
+"kind": "gm",
+"src": "WebGm::GmPetRatRate",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRatReset",
+"kind": "gm",
+"src": "WebGm::GmPetRatReset",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRatSpawn",
+"kind": "gm",
+"src": "WebGm::GmPetRatSpawn",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetRunaway",
+"kind": "gm",
+"src": "WebGm::GmPetRunaway",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetSetAttr",
+"kind": "gm",
+"src": "WebGm::GmPetSetAttr",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetSign",
+"kind": "gm",
+"src": "WebGm::GmPetSign",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetSignAdd",
+"kind": "gm",
+"src": "WebGm::GmPetSignAdd",
+"via": []
+},
+{
+"key": "WebGm.GmPetSignClear",
+"kind": "gm",
+"src": "WebGm::GmPetSignClear",
+"via": []
+},
+{
+"key": "WebGm.GmPetSignSync",
+"kind": "gm",
+"src": "WebGm::GmPetSignSync",
+"via": []
+},
+{
+"key": "WebGm.GmPetSpawn",
+"kind": "gm",
+"src": "WebGm::GmPetSpawn",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetStashGo",
+"kind": "gm",
+"src": "WebGm::GmPetStashGo",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetStashPrint",
+"kind": "gm",
+"src": "WebGm::GmPetStashPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetStashReroll",
+"kind": "gm",
+"src": "WebGm::GmPetStashReroll",
+"via": []
+},
+{
+"key": "WebGm.GmPetStashReveal",
+"kind": "gm",
+"src": "WebGm::GmPetStashReveal",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetStats",
+"kind": "gm",
+"src": "WebGm::GmPetStats",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetStatsReset",
+"kind": "gm",
+"src": "WebGm::GmPetStatsReset",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetStealReset",
+"kind": "gm",
+"src": "WebGm::GmPetStealReset",
+"via": []
+},
+{
+"key": "WebGm.GmPetStopHeater",
+"kind": "gm",
+"src": "WebGm::GmPetStopHeater",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetSupplyLitterSet",
+"kind": "gm",
+"src": "WebGm::GmPetSupplyLitterSet",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetSupplyPrint",
+"kind": "gm",
+"src": "WebGm::GmPetSupplyPrint",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetTasteReset",
+"kind": "gm",
+"src": "WebGm::GmPetTasteReset",
+"via": []
+},
+{
+"key": "WebGm.GmPetThink",
+"kind": "gm",
+"src": "WebGm::GmPetThink",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetTierPlay",
+"kind": "gm",
+"src": "WebGm::GmPetTierPlay",
+"via": []
+},
+{
+"key": "WebGm.GmPetTierPrint",
+"kind": "gm",
+"src": "WebGm::GmPetTierPrint",
+"via": []
+},
+{
+"key": "WebGm.GmPetTierSet",
+"kind": "gm",
+"src": "WebGm::GmPetTierSet",
+"via": []
+},
+{
+"key": "WebGm.GmPetTrapPlace",
+"kind": "gm",
+"src": "WebGm::GmPetTrapPlace",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPetZombieBite",
+"kind": "gm",
+"src": "WebGm::GmPetZombieBite",
+"via": []
+},
+{
+"key": "WebGm.GmPetZombieBiteGo",
+"kind": "gm",
+"src": "WebGm::GmPetZombieBiteGo",
+"via": []
+},
+{
+"key": "WebGm.GmPetZombieBiteHours",
+"kind": "gm",
+"src": "WebGm::GmPetZombieBiteHours",
+"via": []
+},
+{
+"key": "WebGm.GmPetZombieBiteInjure",
+"kind": "gm",
+"src": "WebGm::GmPetZombieBiteInjure",
+"via": []
+},
+{
+"key": "WebGm.GmPetZombieBiteReset",
+"kind": "gm",
+"src": "WebGm::GmPetZombieBiteReset",
+"via": []
+},
+{
+"key": "WebGm.GmPetZombieBiteTreat",
+"kind": "gm",
+"src": "WebGm::GmPetZombieBiteTreat",
+"via": []
+},
+{
+"key": "WebGm.GmPickBagTrapItem",
+"kind": "gm",
+"src": "WebGm::GmPickBagTrapItem",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPickEmptyHomeTrap",
+"kind": "gm",
+"src": "WebGm::GmPickEmptyHomeTrap",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmPickEmptyTrapSlot",
+"kind": "gm",
+"src": "WebGm::GmPickEmptyTrapSlot",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmRatio",
+"kind": "gm",
+"src": "WebGm::GmRatio",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmRepairAllTowerDevices",
+"kind": "gm",
+"src": "WebGm::GmRepairAllTowerDevices",
+"via": []
+},
+{
 "key": "WebGm.GmRobotModuleEventInstall",
 "kind": "gm",
 "src": "WebGm::GmRobotModuleEventInstall",
@@ -2282,6 +4205,22 @@ window.CATALOG = [
 "key": "WebGm.GmRobotTalkSystem",
 "kind": "gm",
 "src": "WebGm::GmRobotTalkSystem",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmTrapFitsRoom",
+"kind": "gm",
+"src": "WebGm::GmTrapFitsRoom",
+"via": [
+"WebGm"
+]
+},
+{
+"key": "WebGm.GmTrapLabel",
+"kind": "gm",
+"src": "WebGm::GmTrapLabel",
 "via": [
 "WebGm"
 ]
@@ -2497,6 +4436,11 @@ window.CATALOG = [
 "src": "ExploreManager::get_GmIsExploring"
 },
 {
+"key": "Furniture.IsGmFreeBuildReplaceable",
+"kind": "hook",
+"src": "Furniture::IsGmFreeBuildReplaceable"
+},
+{
 "key": "GameTimeManager.ApplyGmMaxDeltaTime",
 "kind": "hook",
 "src": "GameTimeManager::ApplyGmMaxDeltaTime"
@@ -2522,6 +4466,11 @@ window.CATALOG = [
 "src": "InstallPlanManager::OnGmFreeBuildMove"
 },
 {
+"key": "InstallPlanManager.OnGmFreeBuildReplace",
+"kind": "hook",
+"src": "InstallPlanManager::OnGmFreeBuildReplace"
+},
+{
 "key": "InstallPlanManager.OnGmInstantRemove",
 "kind": "hook",
 "src": "InstallPlanManager::OnGmInstantRemove"
@@ -2535,6 +4484,11 @@ window.CATALOG = [
 "key": "SceneRatManager.OnGmSpawnRequest",
 "kind": "hook",
 "src": "SceneRatManager::OnGmSpawnRequest"
+},
+{
+"key": "SceneRatManager.TryGmSpawnEscapedRabbit",
+"kind": "hook",
+"src": "SceneRatManager::TryGmSpawnEscapedRabbit"
 },
 {
 "key": "SmartRecommendManager.get_IsGmForceDance",
@@ -2570,6 +4524,36 @@ window.CATALOG = [
 "key": "TowerWaveManager.BuildGmWaveStatsSnapshot",
 "kind": "hook",
 "src": "TowerWaveManager::BuildGmWaveStatsSnapshot"
+},
+{
+"key": "TrapManager.get_GmLastContainerCandidates",
+"kind": "hook",
+"src": "TrapManager::get_GmLastContainerCandidates"
+},
+{
+"key": "TrapManager.get_GmLastContainerMoldBlocked",
+"kind": "hook",
+"src": "TrapManager::get_GmLastContainerMoldBlocked"
+},
+{
+"key": "TrapManager.get_GmLastContainerResult",
+"kind": "hook",
+"src": "TrapManager::get_GmLastContainerResult"
+},
+{
+"key": "TrapManager.set_GmLastContainerCandidates",
+"kind": "hook",
+"src": "TrapManager::set_GmLastContainerCandidates"
+},
+{
+"key": "TrapManager.set_GmLastContainerMoldBlocked",
+"kind": "hook",
+"src": "TrapManager::set_GmLastContainerMoldBlocked"
+},
+{
+"key": "TrapManager.set_GmLastContainerResult",
+"kind": "hook",
+"src": "TrapManager::set_GmLastContainerResult"
 },
 {
 "key": "WebGm.FurnitureTagGmProbe",
