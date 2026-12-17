@@ -25,7 +25,7 @@ internal sealed class GmBridge
     private readonly RepeatedReadouts _repeats = new();
     private WebGm? _gm;
     private bool _hasReportedTickFailure;
-    private IntPtr _world;
+    private int _saveId = -1;
 
     public GmBridge(Action<string> log)
     {
@@ -82,13 +82,13 @@ internal sealed class GmBridge
     }
 
     /// <summary>The handler's own per-frame work: its queue, the debug overlays it draws, its chapter skip.</summary>
-    public void Tick(float deltaTime, float unscaledDeltaTime)
+    public void Tick(float deltaTime, float unscaledDeltaTime, int saveId)
     {
         if (_gm == null || !IsInGame) return;
 
         try
         {
-            FollowWorld(_gm);
+            FollowSave(_gm, saveId);
             _gm.OnUpdateAction(deltaTime, unscaledDeltaTime);
         }
         catch (Exception ex)
@@ -113,17 +113,16 @@ internal sealed class GmBridge
 
     /// <summary>
     /// The handler picks the survivor to send readouts for once, when nothing is picked, and keeps that id. Another save
-    /// has its own ids, so a new world clears the pick and the handler picks that save's survivor.
+    /// has its own ids, so loading another save clears the pick and the handler picks that save's survivor. The save
+    /// count from SaveWatch is used because a new world can reuse the old one's address.
     /// </summary>
-    private void FollowWorld(WebGm gm)
+    private void FollowSave(WebGm gm, int saveId)
     {
-        var world = GameSingleton.Existing<BattleLogicWorld>()?.Pointer ?? IntPtr.Zero;
+        if (saveId == _saveId) return;
 
-        if (world == _world) return;
+        if (_saveId != -1) gm._CurSendId_k__BackingField = -1;
 
-        if (_world != IntPtr.Zero) gm._CurSendId_k__BackingField = -1;
-
-        _world = world;
+        _saveId = saveId;
     }
 
     private WebGm Handler()

@@ -1,4 +1,5 @@
 using System;
+using CheatMenu.Core;
 using ExiledToolkit.Game;
 using GameCore.HotUpdate.Battle.Logic;
 using Il2CppSystem.Collections.Generic;
@@ -45,9 +46,8 @@ internal static class FuelPatch
 
     /// <summary>
     /// The stove burns fuel by how far the cook has got, so the burn is skipped whole rather than scaled: the game
-    /// then reads its fuel as still there and the cook goes on. The game burns the gap between how much the cook so
-    /// far needs and ConsumedFuelCapacity, so that count is moved up to match. Otherwise turning the cheat off
-    /// mid-cook would burn all the fuel the cook needed while it was on, in one go.
+    /// then reads its fuel as still there and the cook goes on. ConsumedFuelCapacity is moved up as the cook goes
+    /// (CookFuel), so turning the cheat off mid-cook carries on from where the burning slot was.
     /// </summary>
     private static bool NoCookBurn(CookingComponent __instance, float cookingProgress, float fuelRate, ref List<CookingFuelSlot> burnedOut, ref bool __result)
     {
@@ -61,7 +61,7 @@ internal static class FuelPatch
 
             var needed = cookingProgress * __instance.CookDuration * fuelRate;
 
-            if (needed > __instance.ConsumedFuelCapacity) __instance.ConsumedFuelCapacity = needed;
+            __instance.ConsumedFuelCapacity = CookFuel.Consumed(needed, __instance.ConsumedFuelCapacity, BurnedSoFar(slots));
 
             burnedOut = null!;
             __result = true;
@@ -74,5 +74,18 @@ internal static class FuelPatch
 
             return true;
         }
+    }
+
+    /// <summary>How much of the first slot the game burns from has burned. It skips slots with no fuel value.</summary>
+    private static float BurnedSoFar(List<CookingFuelSlot> slots)
+    {
+        for (var i = 0; i < slots.Count; i++)
+        {
+            var slot = slots[i];
+
+            if (slot != null && slot.BurnValue > 0) return slot.BurnProgress * slot.BurnValue;
+        }
+
+        return 0f;
     }
 }

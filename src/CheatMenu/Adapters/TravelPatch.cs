@@ -26,9 +26,9 @@ internal static class TravelPatch
     {
         try
         {
-            if (__result <= 0f || !BaseSingleton<BattleLogicWorld>.IsInstanceCreated) return;
+            if (__result <= 0f || GameSingleton.Existing<BattleLogicWorld>() is not { } world) return;
 
-            var role = BaseSingleton<BattleLogicWorld>.Instance?._AgentManager?.GetLeadingRole();
+            var role = world._AgentManager?.GetLeadingRole();
 
             if (role == null || AgentTools.GetAgentComponent<AttributeComponent>(role) is not { } attrs) return;
 

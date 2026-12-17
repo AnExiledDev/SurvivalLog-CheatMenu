@@ -72,7 +72,7 @@ internal sealed class CheatSession
         }
 
         _part.Restart();
-        _gm.Tick(Time.deltaTime, Time.unscaledDeltaTime);
+        _gm.Tick(Time.deltaTime, Time.unscaledDeltaTime, _saves.Id);
         if (IsSlowest(out var tickMs)) SlowPart = $"the game's GM handler and its readouts took {tickMs:0} ms";
 
         if (_holds.Tick(Now()) && _isOpen) Switches();

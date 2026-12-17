@@ -403,13 +403,13 @@ internal sealed class Holds
         }
     }
 
+    /// <summary>Furniture types with none of the machines below; a type's parts never change, so these are skipped.</summary>
+    private static readonly HashSet<int> NotMachines = new();
+
     /// <summary>
     /// Every running timed machine has its start moved back so the game's update finishes the job the usual way.
     /// Workbench crafting is the survivor's own action, not a machine, so it is not here.
     /// </summary>
-    /// <summary>Furniture types with none of the machines below; a type's parts never change, so these are skipped.</summary>
-    private static readonly HashSet<int> NotMachines = new();
-
     private static void FinishMachines(BattleLogicWorld world)
     {
         var furnitures = world._AgentManager?.GetAllFurnitures();

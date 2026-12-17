@@ -4,6 +4,7 @@
 
 - Force game over has the endings added in 1.2: Shield of the District, As Promised, Camp Lights, and the Veteran's three, Unfallen Bastion, Scorched Dawn and Leaving the Lost City.
 - The Survivor tab has a new button, Open the combat plan. It opens the Veteran's combat plan without walking to the planning board. It only works in a Veteran run.
+- Fixed: turning No fuel use on in the middle of a cook refilled the fuel that was burning. The stove now keeps what it had already burned.
 - The Game index tab names the right game version, 1.2.24330.
 - Made for Survival Log 1.2.24330.
 
@@ -30,8 +31,8 @@
 
 - Fixed: turning Peaceful off undid a change you made to the furniture durability switch on the GM tab while it was on.
 - Fixed: after loading another save, the selected survivor's readouts on the GM tab could stay empty.
-- A test cheat from another mod that fails in an odd way now shows its error instead of stopping the menu's reply.
-- Instant checks fewer pieces of furniture each pass, and the menu does less at the title screen.
+- A test cheat from another mod that breaks now shows its error in the menu.
+- The menu uses less time each frame, in a save and at the title screen.
 - Made for Survival Log 1.1.21671.
 
 ## 0.4.6
