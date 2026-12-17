@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.10
+
+- Fixed: Instant travel did nothing when you had no vehicle, so anyone on foot, like the Veteran, still spent the full travel time. It now works on foot too.
+- Made for Survival Log 1.2.24330.
+
 ## 0.4.9
 
 - The item spawner has the new items from Survival Log 1.2.24311, like Vodka and Grape Juice.
