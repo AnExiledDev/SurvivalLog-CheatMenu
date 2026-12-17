@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.11
+
+- Force game over has the endings added in 1.2: Shield of the District, As Promised, Camp Lights, and the Veteran's three, Unfallen Bastion, Scorched Dawn and Leaving the Lost City.
+- The Survivor tab has a new button, Open the combat plan. It opens the Veteran's combat plan without walking to the planning board. It only works in a Veteran run.
+- The Game index tab names the right game version, 1.2.24330.
+- Made for Survival Log 1.2.24330.
+
 ## 0.4.10
 
 - Fixed: Instant travel did nothing when you had no vehicle, so anyone on foot, like the Veteran, still spent the full travel time. It now works on foot too.

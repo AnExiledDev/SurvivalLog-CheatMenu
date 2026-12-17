@@ -1,4 +1,4 @@
-// Generated from the decomp: every built-in GM tool in game build 1.2.24311.
+// Generated from the decomp: every built-in GM tool in game build 1.2.24330.
 window.CATALOG = [
 {
 "key": "C2S_AllCharactersKeyArray",

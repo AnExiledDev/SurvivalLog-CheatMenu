@@ -72,6 +72,7 @@
       num('Add proficiency exp', 'G', 'Adds experience to one skill.', 500, 'exp', 'Add'),
       num('Add proficiency levels', 'G', 'Adds levels to one skill.', 1, 'lv', 'Add'),
       num('Add Planning Points', 'G', 'The points loop rewards cost between runs.', 10, 'pts', 'Add'),
+      btn('Open the combat plan', 'G', 'Opens the Veteran\'s combat plan, so you don\'t have to walk to the planning board. Works only in a Veteran run.', 'Open'),
       sel('Set a loop reward level', 'M', 'Gives you any loop reward at any level now, as buying it between runs would. Level 0 removes it. Turn on paying to spend or get back Planning Points.', ['Early Riser - Lv 0/5', 'Savings Account - Lv 2/5'], 'Set'),
       btn('Open the loop reward screen', 'M', 'Opens the screen you buy loop rewards on, in the middle of a run. Buy and use Reset Changes as usual. Its Start New Loop or Ready button only closes it: the run goes on, and what you bought works at once.', 'Open')
     ]),
@@ -84,7 +85,7 @@
     ]),
     grp('Death', '死亡', [
       btn('Real death', 'G', 'Drops life to 0, and the survivor dies like they normally would.', 'Die', true),
-      sel('Force game over', 'G', 'Ends the run now with the result you pick, a loss or one of the endings.', ['0 Exhausted', '1 Door broken', '2 Event complete', '3 Days reached', '4 No rebirths left', '5-13 Endings'], 'End run')
+      sel('Force game over', 'G', 'Ends the run now with the result you pick, a loss or one of the endings.', ['0 Exhausted', '1 Door broken', '2 Event complete', '3 Days reached', '4 No rebirths left', '5-20 Endings'], 'End run')
     ], { warn: true })
   ]});
 
@@ -323,7 +324,7 @@
       btn('Story prompts unread again', 'G', 'Moves finished story prompts back to unread.', 'Restore')
     ]),
     grp('Endings', '结局', [
-      sel('Force game over', 'G', 'Ends the run now with the result you pick, a loss or one of the endings.', ['0 Exhausted', '1 Door broken', '2 Event complete', '3 Days reached', '4 No rebirths left', '5-13 Endings'], 'End run'),
+      sel('Force game over', 'G', 'Ends the run now with the result you pick, a loss or one of the endings.', ['0 Exhausted', '1 Door broken', '2 Event complete', '3 Days reached', '4 No rebirths left', '5-20 Endings'], 'End run'),
       btn('Play the DemoTwo ending', 'G', 'Plays the Big Zombie timeline, then the end-of-day summary.', 'Play')
     ], { warn: true }),
     grp('Rebirth', '重生', [

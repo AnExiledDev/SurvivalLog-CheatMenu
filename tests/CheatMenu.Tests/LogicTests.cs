@@ -135,11 +135,22 @@ function row(key) { var r = ROWS.find(function (x) { return x.key === key; }); i
         Assert.Equal("[[\"Crafting\",1],[\"Planting\",2],[\"Cooking\",3],[\"Traps\",4],[\"Exploration\",5],[\"Defense\",6]]", Json("ROWSPEC['survivor|Proficiency'].opts"));
     }
 
-    [Fact]
-    public void Force_game_over_offers_no_result_the_game_refuses()
+    [Theory]
+    [InlineData("story|Force game over")]
+    [InlineData("survivor|Force game over")]
+    public void Force_game_over_offers_every_result_the_game_takes_and_none_it_refuses(string key)
     {
-        // The game's handler turns down any Result above 13.
-        Assert.Equal(13, js.Evaluate("Math.max.apply(null, ROWSPEC['story|Force game over'].opts.map(function (o) { return o[1]; }))").AsNumber());
+        // Since 1.2 the game's handler takes Results 0 to 20 except 17 (a challenge win): 14 to 16 are new endings and
+        // 18 to 20 the Veteran's.
+        var expected = "[" + string.Join(",", Enumerable.Range(0, 21).Where(n => n != 17)) + "]";
+
+        Assert.Equal(expected, Json("ROWSPEC['" + key + "'].opts.map(function (o) { return o[1]; })"));
+    }
+
+    [Fact]
+    public void The_combat_plan_row_opens_the_veterans_plan_screen()
+    {
+        Assert.Equal("{\"msgHead\":210}", Json("L.rowMessage(L.bind(row('survivor|Open the combat plan')), null).msg"));
     }
 
     [Theory]
@@ -149,6 +160,7 @@ function row(key) { var r = ROWS.find(function (x) { return x.key === key; }); i
     [InlineData("Energy Drink - Excited - good (20011)", "功能饮料-兴奋 - 增益 (20011)")]
     [InlineData("Creative Cook (Medium) (31351)", "创意托底·中档 (31351)")]
     [InlineData("Ending: Side By Side (girl) (6)", "结局：共同生活（女孩） (6)")]
+    [InlineData("Ending: Unfallen Bastion (Veteran) (18)", "结局：不落堡垒（退伍军人） (18)")]
     [InlineData("Home - 2nd floor (102)", "家 - 二楼 (102)")]
     [InlineData("Bicycle - price 150 (1)", "自行车 - 价格 150 (1)")]
     public void Chinese_translates_each_piece_of_a_picker_choice(string english, string chinese)

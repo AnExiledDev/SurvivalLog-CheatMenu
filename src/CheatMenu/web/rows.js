@@ -18,8 +18,10 @@
   const PROF = [['Crafting', 1], ['Planting', 2], ['Cooking', 3], ['Traps', 4], ['Exploration', 5], ['Defense', 6]];
   const SLOT = [['Doors and windows', 0], ['Doors only', 8], ['Windows only', 9]];
   const PS = named(X.ps);
+  // The game takes Results 0 to 20, all but 17, which is a challenge win.
+  const ENDING_RESULTS = [[5, 'Evacuation'], [6, 'Side By Side (girl)'], [7, 'Lighthouse at World\'s End'], [8, 'Guardian of the City'], [9, 'The Truth'], [10, 'The Bitter End'], [11, 'Doomsday Oasis'], [12, 'Side By Side (companion)'], [13, 'Supply Hub'], [14, 'Shield of the District'], [15, 'As Promised'], [16, 'Camp Lights'], [18, 'Unfallen Bastion (Veteran)'], [19, 'Scorched Dawn (Veteran)'], [20, 'Leaving the Lost City (Veteran)']];
   const RESULT = ['Exhausted', 'Door broken', 'Event complete', 'Days reached', 'No rebirths left'].map((l, i) => [`${l} (${i})`, i])
-    .concat(['Evacuation', 'Side By Side (girl)', 'Lighthouse at World\'s End', 'Guardian of the City', 'The Truth', 'The Bitter End', 'Doomsday Oasis', 'Side By Side (companion)', 'Supply Hub'].map((l, i) => [`Ending: ${l} (${i + 5})`, i + 5]));
+    .concat(ENDING_RESULTS.map(([id, l]) => [`Ending: ${l} (${id})`, id]));
   const LINES = [{ Line: 'companion' }, { Line: 'rescue' }];
   const robot = { f: 'RobotId', l: 'robot', live: 'robots', blank: '(not set)' };
   const pot = { f: 'PotId', l: 'pot', live: 'pots' };
