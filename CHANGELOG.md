@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.12
+
+- The item spawner has the 20 items added in 1.2.24510: the Husbandry Guide, the Gomoku, Reversi and Tank Duel cartridges, and the dead baby animals.
+- Made for Survival Log 1.2.24510.
+
 ## 0.4.11
 
 - Force game over has the endings added in 1.2: Shield of the District, As Promised, Camp Lights, and the Veteran's three, Unfallen Bastion, Scorched Dawn and Leaving the Lost City.
