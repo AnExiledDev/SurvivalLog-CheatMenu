@@ -57,7 +57,7 @@
     sc.f.forEach(([type, field]) => one(type, field));
     Object.keys(raw || {}).forEach((field) => { if (!sc.f.some((f) => f[1] === field)) one(raw[field], field); });
 
-    return bad.length ? { error: say('Check {0}', bad.join(', ')) } : { msg };
+    return bad.length ? { error: say('Check {0}', bad.join(', ')) } : { msg }; // text-rules: field names from the game code
   }
 
   // How a row reaches the game.
@@ -294,7 +294,7 @@
   function describe(msg) {
     if (msg && Array.isArray(msg.msgs)) return msg.msgs.map((m) => typeof m === 'string' ? m : Object.keys(m || {}).map((k) => m[k]).filter((v) => typeof v === 'string').join(' ')).join(' | ');
 
-    const text = Object.keys(msg || {}).filter((k) => k !== 'msgHead' && ['string', 'number', 'boolean'].indexOf(typeof msg[k]) >= 0).map((k) => k + ' ' + msg[k]).join(', ');
+    const text = Object.keys(msg || {}).filter((k) => k !== 'msgHead' && ['string', 'number', 'boolean'].indexOf(typeof msg[k]) >= 0).map((k) => k + ' ' + msg[k]).join(', '); // text-rules: message keys and values, for the log
 
     return readName(msg) + (text ? ': ' + text : '');
   }

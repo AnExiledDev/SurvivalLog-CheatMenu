@@ -906,7 +906,7 @@
 
       cheat(() => {
         log(said(label, JSON.stringify(m.msg)));
-        once({ l: label, s: r ? r.s : 'G', tab: r ? r.tab : 'index', ref: [name] }, Object.keys(values).map((k) => k + ' ' + values[k]).join(', ') || 'done');
+        once({ l: label, s: r ? r.s : 'G', tab: r ? r.tab : 'index', ref: [name] }, Object.keys(values).map((k) => k + ' ' + values[k]).join(', ') || 'done'); // text-rules: field names and values from the game, for the log
         post(m.msg, label);
       });
     };
@@ -2157,7 +2157,7 @@
 
   // Each row's searchable words, worked out once per language.
   function hayOf(r, g) {
-    if (!r.__hay || r.__hay.lang !== state.lang) r.__hay = { lang: state.lang, text: (r.l + ' ' + (r.d || '') + ' ' + g.t + ' ' + r.ref.join(' ') + (translated() ? ' ' + tr(g.t) + ' ' + tr(r.l) + ' ' + tr(r.d || '') : '')).toLowerCase() };
+    if (!r.__hay || r.__hay.lang !== state.lang) r.__hay = { lang: state.lang, text: (r.l + ' ' + (r.d || '') + ' ' + g.t + ' ' + r.ref.join(' ') + (translated() ? ' ' + tr(g.t) + ' ' + tr(r.l) + ' ' + tr(r.d || '') : '')).toLowerCase() }; // text-rules: search text, never shown
 
     return r.__hay.text;
   }
@@ -2446,7 +2446,7 @@
         }
         if (name === 'ActionTypeList') {
           if (msg.RequestId === 'cheatmenu-pick') return gotList('uiactions', (msg.TypeNames || []).map((n) => [n, n]));
-          if (state.askedActions) { state.askedActions = false; log(say(msg.IsTruncated ? 'UI actions ({0}, list cut short): {1}' : 'UI actions ({0}): {1}', msg.TotalCount, (msg.TypeNames || []).join(', '))); }
+          if (state.askedActions) { state.askedActions = false; log(say(msg.IsTruncated ? 'UI actions ({0}, list cut short): {1}' : 'UI actions ({0}): {1}', msg.TotalCount, (msg.TypeNames || []).join(', '))); } // text-rules: type names from the game, for the log
 
           return;
         }
