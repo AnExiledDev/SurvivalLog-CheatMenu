@@ -45,7 +45,7 @@ public static class ModHealth
     }
 
     /// <summary>The page text: our mods first, then the rest, each with its version and its error count.</summary>
-    public static string Report(IEnumerable<Plugin> plugins, IReadOnlyDictionary<string, Errors> errors)
+    public static string Report(IEnumerable<Plugin> plugins, IReadOnlyDictionary<string, Errors> errors, bool isChinese)
     {
         var ours = new List<Plugin>();
         var others = new List<Plugin>();
@@ -60,37 +60,24 @@ public static class ModHealth
 
         void Line(Plugin plugin)
         {
-            text.Append(plugin.Name).Append(' ').Append(plugin.Version);
+            if (!plugin.IsLoaded || errors.ContainsKey(plugin.Name)) bad++;
 
-            if (!plugin.IsLoaded)
-            {
-                text.Append(": did not load");
-                bad++;
-            }
-
-            if (errors.TryGetValue(plugin.Name, out var e))
-            {
-                text.Append(": ").Append(e.Count).Append(e.Count == 1 ? " error: " : " errors, last: ").Append(e.Last.Length > 160 ? e.Last.Substring(0, 160) + "..." : e.Last);
-                if (plugin.IsLoaded) bad++;
-            }
-            else if (plugin.IsLoaded)
-            {
-                text.Append(": ok");
-            }
-
+            text.Append(errors.TryGetValue(plugin.Name, out var e)
+                ? (plugin.IsLoaded ? Texts.PluginErrors : Texts.PluginNotLoadedErrors).Say(isChinese, e.Count, plugin.Name, plugin.Version, e.Last.Length > 160 ? e.Last.Substring(0, 160) + "..." : e.Last)
+                : (plugin.IsLoaded ? Texts.PluginOk : Texts.PluginNotLoaded).Say(isChinese, plugin.Name, plugin.Version));
             text.Append('\n');
         }
 
-        text.Append("Our mods (").Append(ours.Count).Append(")\n");
+        text.Append(Texts.OurMods.Say(isChinese, ours.Count)).Append('\n');
         foreach (var plugin in ours) Line(plugin);
 
         if (others.Count > 0)
         {
-            text.Append("Other plugins (").Append(others.Count).Append(")\n");
+            text.Append(Texts.OtherPlugins.Say(isChinese, others.Count)).Append('\n');
             foreach (var plugin in others) Line(plugin);
         }
 
-        text.Insert(0, bad == 0 ? "All plugins loaded with no errors logged.\n" : $"{bad} plugins need a look.\n");
+        text.Insert(0, (bad == 0 ? Texts.AllHealthy.Pick(isChinese) : Texts.NeedALook.Say(isChinese, bad)) + "\n");
 
         return text.ToString().TrimEnd();
     }

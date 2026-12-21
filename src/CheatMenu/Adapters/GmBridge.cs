@@ -43,9 +43,9 @@ internal sealed class GmBridge
     }
 
     /// <summary>Runs one GM message now. Returns null when the game took it, or why it did not.</summary>
-    public string? Run(string json)
+    public string? Run(string json, bool isChinese)
     {
-        if (!IsInGame) return "load a save first";
+        if (!IsInGame) return Texts.LoadSaveFirst.Pick(isChinese);
 
         try
         {

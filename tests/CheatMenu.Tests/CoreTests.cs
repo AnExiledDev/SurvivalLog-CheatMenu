@@ -47,6 +47,9 @@ public class PageCommandTests
         Assert.Equal(new PageCommand.Focus(false), PageCommand.Parse(P + "focus|0"));
         Assert.IsType<PageCommand.Unknown>(PageCommand.Parse(P + "focus|yes"));
         Assert.IsType<PageCommand.Unknown>(PageCommand.Parse(P + "focus"));
+        Assert.Equal(new PageCommand.Lang(true), PageCommand.Parse(P + "lang|zh"));
+        Assert.Equal(new PageCommand.Lang(false), PageCommand.Parse(P + "lang|en"));
+        Assert.IsType<PageCommand.Unknown>(PageCommand.Parse(P + "lang|ru"));
         Assert.IsType<PageCommand.Ready>(PageCommand.Parse(P + "ready"));
         Assert.Equal(new PageCommand.SavePresets("[]"), PageCommand.Parse(P + "presets|[]"));
         Assert.False(PageCommand.IsOurs("slmod|defensemanager|close"));
@@ -98,7 +101,7 @@ public class GmRequestTests
     [Fact]
     public void The_message_head_is_read_from_a_json_object()
     {
-        Assert.Equal(52, GmRequest.Head("{\"msgHead\":52,\"Scale\":4}", out _));
+        Assert.Equal(52, GmRequest.Head("{\"msgHead\":52,\"Scale\":4}"));
     }
 
     [Theory]
@@ -109,8 +112,16 @@ public class GmRequestTests
     [InlineData("{msgHead:52")]
     public void Anything_the_game_could_not_read_is_refused_with_a_reason(string json)
     {
-        Assert.Null(GmRequest.Head(json, out var why));
+        Assert.Null(GmRequest.Head(json, false, out var why));
         Assert.NotEqual("", why);
+    }
+
+    [Fact]
+    public void The_reason_is_in_the_menu_s_language()
+    {
+        GmRequest.Head("[1]", true, out var why);
+
+        Assert.Equal("不是 JSON 对象", why);
     }
 }
 
@@ -200,8 +211,8 @@ public class LoopRewardBuffTests
     [Fact]
     public void The_level_a_reward_already_has_is_free_and_says_its_effect_is_on()
     {
-        Assert.Equal(new LoopRewards.Change(0, null), LoopRewards.Plan(2, 2, new System.Collections.Generic.Dictionary<int, int> { [1] = 5, [2] = 10 }, true, 0));
-        Assert.Equal("Early Riser stays level 2, its effect is on now", LoopRewards.Done("Early Riser", 2, 2, 0));
+        Assert.Equal(new LoopRewards.Change(0, null), LoopRewards.Plan(2, 2, new System.Collections.Generic.Dictionary<int, int> { [1] = 5, [2] = 10 }, true, 0, false));
+        Assert.Equal("Early Riser stays level 2, its effect is on now", LoopRewards.Done("Early Riser", 2, 2, 0, false));
     }
 }
 
@@ -335,36 +346,51 @@ public class LoopRewardTests
     [Fact]
     public void Paying_for_a_jump_costs_every_level_on_the_way_and_going_down_gives_them_back()
     {
-        Assert.Equal(new LoopRewards.Change(-35, null), LoopRewards.Plan(0, 3, Costs, true, 100));
-        Assert.Equal(new LoopRewards.Change(-30, null), LoopRewards.Plan(1, 3, Costs, true, 100));
-        Assert.Equal(new LoopRewards.Change(30, null), LoopRewards.Plan(3, 1, Costs, true, 0));
-        Assert.Equal(new LoopRewards.Change(35, null), LoopRewards.Plan(3, 0, Costs, true, 0));
+        Assert.Equal(new LoopRewards.Change(-35, null), LoopRewards.Plan(0, 3, Costs, true, 100, false));
+        Assert.Equal(new LoopRewards.Change(-30, null), LoopRewards.Plan(1, 3, Costs, true, 100, false));
+        Assert.Equal(new LoopRewards.Change(30, null), LoopRewards.Plan(3, 1, Costs, true, 0, false));
+        Assert.Equal(new LoopRewards.Change(35, null), LoopRewards.Plan(3, 0, Costs, true, 0, false));
     }
 
     [Fact]
     public void Without_paying_any_level_is_free()
     {
-        Assert.Equal(new LoopRewards.Change(0, null), LoopRewards.Plan(0, 3, Costs, false, 0));
-        Assert.Equal(new LoopRewards.Change(0, null), LoopRewards.Plan(3, 0, Costs, false, 0));
+        Assert.Equal(new LoopRewards.Change(0, null), LoopRewards.Plan(0, 3, Costs, false, 0, false));
+        Assert.Equal(new LoopRewards.Change(0, null), LoopRewards.Plan(3, 0, Costs, false, 0, false));
     }
 
     [Fact]
     public void A_level_the_reward_lacks_the_level_it_has_or_too_few_points_is_refused()
     {
-        Assert.Equal("no level 4; this reward has levels 1, 2, 3", LoopRewards.Plan(0, 4, Costs, false, 0).Error);
-        Assert.NotNull(LoopRewards.Plan(0, -1, Costs, false, 0).Error);
-        Assert.Equal("not owned", LoopRewards.Plan(0, 0, Costs, true, 100).Error);
-        Assert.Equal("needs 15 Planning Points, you have 14", LoopRewards.Plan(0, 2, Costs, true, 14).Error);
-        Assert.Equal(new LoopRewards.Change(-15, null), LoopRewards.Plan(0, 2, Costs, true, 15));
+        Assert.Equal("no level 4; this reward has levels 1, 2, 3", LoopRewards.Plan(0, 4, Costs, false, 0, false).Error);
+        Assert.NotNull(LoopRewards.Plan(0, -1, Costs, false, 0, false).Error);
+        Assert.Equal("not owned", LoopRewards.Plan(0, 0, Costs, true, 100, false).Error);
+        Assert.Equal("needs 15 Planning Points, you have 14", LoopRewards.Plan(0, 2, Costs, true, 14, false).Error);
+        Assert.Equal(new LoopRewards.Change(-15, null), LoopRewards.Plan(0, 2, Costs, true, 15, false));
+    }
+
+    [Fact]
+    public void One_point_reads_as_one_and_the_reasons_come_in_chinese_too()
+    {
+        var cheap = new System.Collections.Generic.Dictionary<int, int> { [1] = 1, [2] = 1 };
+
+        Assert.Equal("needs 1 Planning Point, you have 0", LoopRewards.Plan(0, 1, cheap, true, 0, false).Error);
+        Assert.Equal("需要 15 信念点，你只有 14", LoopRewards.Plan(0, 2, Costs, true, 14, true).Error);
+        Assert.Equal("没有 4 级；这个奖励的等级有：1、2、3", LoopRewards.Plan(0, 4, Costs, false, 0, true).Error);
+        Assert.Equal("no level 4; this reward has levels 1, 2", LoopRewards.Plan(0, 4, cheap, false, 0, false).Error);
     }
 
     [Fact]
     public void The_panel_shows_the_owned_level_and_what_the_change_cost()
     {
         Assert.Equal("Early Riser - Lv 2/5", LoopRewards.Label("Early Riser", 2, 5));
-        Assert.Equal("Early Riser now level 3, 35 Planning Points spent", LoopRewards.Done("Early Riser", 0, 3, -35));
-        Assert.Equal("Early Riser removed, 35 Planning Points given back", LoopRewards.Done("Early Riser", 3, 0, 35));
-        Assert.Equal("Early Riser now level 1", LoopRewards.Done("Early Riser", 0, 1, 0));
+        Assert.Equal("Early Riser now level 3, 35 Planning Points spent", LoopRewards.Done("Early Riser", 0, 3, -35, false));
+        Assert.Equal("Early Riser removed, 35 Planning Points given back", LoopRewards.Done("Early Riser", 3, 0, 35, false));
+        Assert.Equal("Early Riser now level 1", LoopRewards.Done("Early Riser", 0, 1, 0, false));
+        Assert.Equal("Early Riser now level 1, 1 Planning Point spent", LoopRewards.Done("Early Riser", 0, 1, -1, false));
+        Assert.Equal("Early Riser removed, 1 Planning Point given back", LoopRewards.Done("Early Riser", 1, 0, 1, false));
+        Assert.Equal("Early Riser now level 1, 30 Planning Points given back", LoopRewards.Done("Early Riser", 3, 1, 30, false));
+        Assert.Equal("Early Riser 现在是 3 级，花费 35 信念点", LoopRewards.Done("Early Riser", 0, 3, -35, true));
         Assert.True(ModCheats.IsAction("loopreward"));
         Assert.True(ModCheats.IsList("talents"));
     }

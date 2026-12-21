@@ -140,19 +140,20 @@ internal sealed class Holds
     /// Starts playing the picked running event, or every running one, through to its end. Null when it started, or
     /// why it did not. How each one ends is told in a toast.
     /// </summary>
-    public string? Finish(long? only, float now, out string text)
+    public string? Finish(long? only, float now, bool isChinese, out string text)
     {
         text = "";
 
-        if (!GmBridge.IsInGame || GameSingleton.Existing<BattleLogicWorld>() is not { } world) return "load a save first";
+        if (!GmBridge.IsInGame || GameSingleton.Existing<BattleLogicWorld>() is not { } world) return Texts.LoadSaveFirst.Pick(isChinese);
 
         var manager = world._DynamicEventManager;
         var events = manager?.CurrentArgsDict;
 
-        if (manager == null || events == null) return "no events are running";
+        if (manager == null || events == null) return Texts.NoEvents.Pick(isChinese);
 
         var config = GameSingleton.Existing<ConfigManager>();
-        var isChinese = GameLanguage.IsChinese();
+        // The names go into the toast too, so they follow the game's language.
+        var gameChinese = GameLanguage.IsChinese();
         var picked = new List<(long Id, string Name)>();
 
         foreach (var pair in events)
@@ -163,17 +164,17 @@ internal sealed class Holds
             var eventId = pair.Value.EventId;
             var row = config?._Config_Event_Dict is { } table && table.TryGetValue(eventId, out var found) ? found : null;
 
-            picked.Add((pair.Key, ListLabels.Named(ModActions.GameName(config, row?._Name_k__BackingField, row?._Name_Local_k__BackingField), Texts.EventNumber, eventId, isChinese)));
+            picked.Add((pair.Key, ListLabels.Named(ModActions.GameName(config, row?._Name_k__BackingField, row?._Name_Local_k__BackingField), Texts.EventNumber, eventId, gameChinese)));
         }
 
-        if (picked.Count == 0) return only == null ? "no events are running" : "that event is no longer running";
+        if (picked.Count == 0) return (only == null ? Texts.NoEvents : Texts.EventGone).Pick(isChinese);
 
         _events.Manager = manager;
         foreach (var (id, name) in picked) _finish.Pick(_events, id, name, now);
         SyncAuto(manager);
         KeepFinishing(world, now);
 
-        text = picked.Count == 1 ? "finishing " + picked[0].Name : $"finishing {picked.Count} events";
+        text = Texts.Finishing.Say(isChinese, picked.Count, picked[0].Name);
 
         return null;
     }
@@ -206,7 +207,7 @@ internal sealed class Holds
                 _durabilityWas = _flags.IsOn(Durability);
                 _flags.Set(Durability, true);
                 // Closes every zombie-wave timeline already playing (ConfigId 0 is the game's close-all).
-                Report("peaceful", _gm.Run("{\"msgHead\":103,\"ConfigId\":0,\"Active\":false}"));
+                Report("peaceful", _gm.Run("{\"msgHead\":103,\"ConfigId\":0,\"Active\":false}", false));
                 break;
             case "nofuel":
                 FuelPatch.Install(_hooks);
@@ -399,7 +400,7 @@ internal sealed class Holds
 
             if (top <= 0 || attrs.GetTotalValue_Float(value) >= top) continue;
 
-            Report("god", _gm.Run("{\"msgHead\":6,\"attrKey\":\"" + stat + "\",\"attrValue\":" + top.ToString(System.Globalization.CultureInfo.InvariantCulture) + ",\"type\":0}"));
+            Report("god", _gm.Run("{\"msgHead\":6,\"attrKey\":\"" + stat + "\",\"attrValue\":" + top.ToString(System.Globalization.CultureInfo.InvariantCulture) + ",\"type\":0}", false));
         }
     }
 

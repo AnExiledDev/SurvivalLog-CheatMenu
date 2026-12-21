@@ -42,7 +42,7 @@
   function message(name, values, raw) {
     const sc = SCHEMA[name];
 
-    if (!sc) return { error: 'The game has no command ' + name };
+    if (!sc) return { error: say('The game has no command {0}', name) };
 
     const msg = { msgHead: sc.id };
     const bad = [];
@@ -57,7 +57,7 @@
     sc.f.forEach(([type, field]) => one(type, field));
     Object.keys(raw || {}).forEach((field) => { if (!sc.f.some((f) => f[1] === field)) one(raw[field], field); });
 
-    return bad.length ? { error: 'Check ' + bad.join(', ') } : { msg };
+    return bad.length ? { error: say('Check {0}', bad.join(', ')) } : { msg };
   }
 
   // How a row reaches the game.
@@ -309,6 +309,11 @@
 
   const wordsIn = (lang) => (window.__slcheatmenuWords || {})[lang] || {};
 
+  // The menu's language for the lines written here (a message's errors). page.js sets it with setLang.
+  let menuLang = 'en';
+  const setLang = (lang) => { menuLang = lang; };
+  const say = (en, ...args) => window.ExiledText ? window.ExiledText.tr(wordsIn(menuLang), en, ...args) : en.replace(/\{(\d+)\}/g, (slot, i) => String(args[i]));
+
   // Whether this language has anything to look up: Chinese always, English only while a translation is in use.
   function hasWords(lang) {
     if (lang === 'zh') return true;
@@ -467,5 +472,5 @@
       .map((x) => x.it);
   }
 
-  window.__slcheatmenuLogic = { tr, hasWords, itemRows, findItems, detail, startLang, shownDesc, balance, pickHint, FLAGS, flagOf, coerce, message, bind, rowMessage, control, specValues, specMessages, actArgs, attrValue, attrShown, attrMessage, parseList, saveList, preSupply, homeSlots, humanize, readName, vitals, currentSave, describe };
+  window.__slcheatmenuLogic = { tr, hasWords, setLang, itemRows, findItems, detail, startLang, shownDesc, balance, pickHint, FLAGS, flagOf, coerce, message, bind, rowMessage, control, specValues, specMessages, actArgs, attrValue, attrShown, attrMessage, parseList, saveList, preSupply, homeSlots, humanize, readName, vitals, currentSave, describe };
 })();

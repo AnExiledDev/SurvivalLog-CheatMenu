@@ -8,8 +8,11 @@ namespace CheatMenu.Core;
 /// </summary>
 public static class GmRequest
 {
-    /// <summary>The msgHead, or null with the reason when the message is not one the game could read.</summary>
-    public static int? Head(string json, out string why)
+    /// <summary>The msgHead, or null when the message is not one the game could read.</summary>
+    public static int? Head(string json) => Head(json, false, out _);
+
+    /// <summary>The msgHead, or null with the reason, in the menu's language, when the message is not one the game could read.</summary>
+    public static int? Head(string json, bool isChinese, out string why)
     {
         why = "";
 
@@ -20,14 +23,14 @@ public static class GmRequest
 
             if (root.ValueKind != JsonValueKind.Object)
             {
-                why = "not a JSON object";
+                why = Texts.NotJsonObject.Pick(isChinese);
 
                 return null;
             }
 
             if (!root.TryGetProperty("msgHead", out var head) || head.ValueKind != JsonValueKind.Number || !head.TryGetInt32(out var value) || value <= 0)
             {
-                why = "no msgHead";
+                why = Texts.NoMsgHead.Pick(isChinese);
 
                 return null;
             }
@@ -36,7 +39,7 @@ public static class GmRequest
         }
         catch (JsonException ex)
         {
-            why = "bad JSON: " + ex.Message;
+            why = Texts.BadJson.Say(isChinese, ex.Message);
 
             return null;
         }

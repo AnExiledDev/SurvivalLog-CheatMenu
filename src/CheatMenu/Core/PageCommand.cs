@@ -34,6 +34,9 @@ public abstract record PageCommand
     /// <summary>A text box in the menu gained or lost focus, so the keyboard goes to the menu or back to the game.</summary>
     public sealed record Focus(bool IsTyping) : PageCommand;
 
+    /// <summary>The menu's language, sent when it opens and when the player switches it, so result lines match it.</summary>
+    public sealed record Lang(bool IsChinese) : PageCommand;
+
     public sealed record Ready : PageCommand;
 
     public sealed record NoScript : PageCommand;
@@ -43,7 +46,7 @@ public abstract record PageCommand
     /// <summary>A few words naming the command for the log, without its arguments.</summary>
     public string Describe() => this switch
     {
-        Gm gm => "GM message " + (GmRequest.Head(gm.Json, out _)?.ToString() ?? "?"),
+        Gm gm => "GM message " + (GmRequest.Head(gm.Json)?.ToString() ?? "?"),
         Act act => "action " + act.Name,
         _ => GetType().Name.ToLowerInvariant(),
     };
@@ -93,6 +96,8 @@ public abstract record PageCommand
             }
             case "focus" when rest is "0" or "1":
                 return new Focus(rest == "1");
+            case "lang" when rest is "zh" or "en":
+                return new Lang(rest == "zh");
             case "presets" when rest.Length > 0:
                 return new SavePresets(rest);
             default:

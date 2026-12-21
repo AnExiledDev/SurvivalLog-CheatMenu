@@ -78,7 +78,7 @@ public class ModHealthTests
             new ModHealth.Plugin("other.unity.explorer", "Unity Explorer", "4.12.0", true),
             new ModHealth.Plugin(Ours + "trapHub", "Trap Hub", "0.3.0", true),
             new ModHealth.Plugin(Ours + "farmHub", "Farm Hub", "0.5.1", true),
-        }, new Dictionary<string, ModHealth.Errors>());
+        }, new Dictionary<string, ModHealth.Errors>(), false);
 
         Assert.Equal("All plugins loaded with no errors logged.\nOur mods (2)\nFarm Hub 0.5.1: ok\nTrap Hub 0.3.0: ok\nOther plugins (1)\nUnity Explorer 4.12.0: ok", text);
     }
@@ -95,16 +95,26 @@ public class ModHealthTests
         {
             ["Alpha"] = new(1, "missing dependency"),
             ["Beta"] = new(3, "null reference"),
-        });
+        }, false);
 
-        Assert.Equal("2 plugins need a look.\nOur mods (3)\nAlpha 1.0: did not load: 1 error: missing dependency\nBeta 1.0: 3 errors, last: null reference\nGamma 1.0: ok", text);
+        Assert.Equal("2 plugins need a look.\nOur mods (3)\nAlpha 1.0: did not load, 1 error: missing dependency\nBeta 1.0: 3 errors, last: null reference\nGamma 1.0: ok", text);
+    }
+
+    [Fact]
+    public void One_plugin_reads_as_one_and_the_report_comes_in_chinese_too()
+    {
+        var plugins = new[] { new ModHealth.Plugin(Ours + "a", "Alpha", "1.0", true) };
+        var errors = new Dictionary<string, ModHealth.Errors> { ["Alpha"] = new(1, "broke") };
+
+        Assert.Equal("1 plugin needs a look.\nOur mods (1)\nAlpha 1.0: 1 error: broke", ModHealth.Report(plugins, errors, false));
+        Assert.Equal("有 1 个插件需要检查。\n我们的模组（1）\nAlpha 1.0：1 个错误：broke", ModHealth.Report(plugins, errors, true));
     }
 
     [Fact]
     public void A_long_error_is_cut_so_the_page_stays_readable()
     {
         var text = ModHealth.Report(new[] { new ModHealth.Plugin(Ours + "a", "Alpha", "1.0", true) },
-            new Dictionary<string, ModHealth.Errors> { ["Alpha"] = new(1, new string('x', 400)) });
+            new Dictionary<string, ModHealth.Errors> { ["Alpha"] = new(1, new string('x', 400)) }, false);
 
         Assert.Contains(new string('x', 160) + "...", text);
         Assert.DoesNotContain(new string('x', 161), text);

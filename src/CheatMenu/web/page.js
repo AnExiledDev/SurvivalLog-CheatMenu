@@ -46,6 +46,13 @@
     return el;
   };
   const tr = (s) => L.tr(s, state.lang);
+  // A log line in the menu's language: the English, which Core/MenuTexts.cs gives the Chinese for, with {0}, {1}
+  // filled in. A count picks its line with sayCount.
+  const words = () => (window.__slcheatmenuWords || {})[state.lang] || {};
+  const say = (en, ...args) => window.ExiledText.tr(words(), en, ...args);
+  const sayCount = (one, many, n, ...args) => window.ExiledText.count(words(), one, many, n, ...args);
+  // "Row: what happened", with the row's name in the menu's language.
+  const said = (label, text) => say('{0}: {1}', tr(label), text);
   // Whether the menu's language has words to put in: Chinese, or English while a translation is in use.
   const translated = () => L.hasWords(state.lang);
 
@@ -275,23 +282,24 @@
   }
 
   // The container preview comes back as instance|config|searched|itemxcount,... lines; this names the items.
-  let itemNames = null;
+  let itemById = null;
 
   function containerText(text) {
-    if (!itemNames) itemNames = new Map(ITEMS.map((i) => [i.id, i.n]));
+    if (!itemById) itemById = new Map(ITEMS.map((i) => [i.id, i]));
 
+    const named = (id) => itemById.has(Number(id)) ? nameOf(itemById.get(Number(id))) : null;
     const lines = String(text || '').split('\n').filter(Boolean).map((line) => {
       const [inst, cfg, searched, items] = line.split('|');
       const what = (items || '').split(',').filter(Boolean).map((x) => {
         const [id, count] = x.split('x');
 
-        return `${itemNames.get(Number(id)) || '#' + id} x ${count || 1}`;
+        return `${named(id) || '#' + id} x ${count || 1}`;
       });
 
-      return `#${inst} (${itemNames.get(Number(cfg)) || 'furniture ' + cfg}, ${searched === '1' ? 'searched' : 'not searched'}): ${what.join(', ') || 'empty'}`;
+      return say(searched === '1' ? '#{0} ({1}, searched): {2}' : '#{0} ({1}, not searched): {2}', inst, named(cfg) || say('furniture {0}', cfg), what.join(say(', ')) || say('empty'));
     });
 
-    return lines.length ? `${lines.length} containers\n` + lines.join('\n') : 'no containers';
+    return lines.length ? sayCount('{0} container', '{0} containers', lines.length) + '\n' + lines.join('\n') : say('no containers');
   }
 
   const FORMAT = { containers: containerText };
@@ -300,7 +308,7 @@
   function act(name, args, label, onText) {
     const id = String(nextId++);
 
-    pending[id] = { label, onText: onText || (FORMAT[name] && ((text, error) => error ? log(`${label}: ${error}`, 'err') : log(`${label}: ${FORMAT[name](text)}`, 'mod'))) };
+    pending[id] = { label, onText: onText || (FORMAT[name] && ((text, error) => error ? log(said(label, error), 'err') : log(said(label, FORMAT[name](text)), 'mod'))) };
     send('act|' + id + '|' + name + '|' + JSON.stringify(args || {}));
 
     return id;
@@ -317,7 +325,7 @@
 
     backup.step = 'listing';
     post({ msgHead: S.ListGameSaves.id }, null);
-    backup.timer = setTimeout(() => finishBackup(false, 'the game did not answer'), 5000);
+    backup.timer = setTimeout(() => finishBackup(false, say('the game did not answer')), 5000);
   }
 
   function finishBackup(ok, why) {
@@ -327,9 +335,9 @@
     backup.step = ok ? 'done' : 'failed';
     if (ok) {
       state.backedUp = backup.name;
-      log(`First cheat this session, so the menu saved a backup "${backup.name}".`, 'mod');
+      log(say('First cheat this session, so the menu saved a backup "{0}".', backup.name), 'mod');
     } else {
-      log('Could not back up the save before the first cheat (' + why + '). Cheats still work; "Load backup" will have nothing to load.', 'err');
+      log(say('Could not back up the save before the first cheat ({0}). Cheats still work; "Load backup" will have nothing to load.', why), 'err');
     }
     backup.queue.splice(0).forEach((fn) => fn());
     if (state.tab === 'changes') refresh();
@@ -346,13 +354,13 @@
 
     cheat(() => {
       if (first && backup.step === 'done') return fn();
-      if (!state.saveFile) return log('Not run: the menu could not tell which save to back up first. Turn off "Back up before every risky cheat" in Saves to run it without a backup.', 'err');
-      if (risky.wait) return log('Not run: still waiting for the last backup.', 'err');
+      if (!state.saveFile) return log(say('Not run: the menu could not tell which save to back up first. Turn off "Back up before every risky cheat" in Saves to run it without a backup.'), 'err');
+      if (risky.wait) return log(say('Not run: still waiting for the last backup.'), 'err');
 
       const name = stamp('BeforeRisky');
 
-      risky.wait = { name, fn, timer: setTimeout(() => doneRisky(false, 'the game did not answer'), 8000) };
-      post({ msgHead: S.BackupSave.id, FileName: state.saveFile, BackupName: name }, 'Backup before a risky cheat', () => doneRisky(false, 'the game refused it'));
+      risky.wait = { name, fn, timer: setTimeout(() => doneRisky(false, say('the game did not answer')), 8000) };
+      post({ msgHead: S.BackupSave.id, FileName: state.saveFile, BackupName: name }, 'Backup before a risky cheat', () => doneRisky(false, say('the game refused it')));
     });
   }
 
@@ -363,9 +371,9 @@
 
     risky.wait = null;
     clearTimeout(w.timer);
-    if (!ok) return log(`Not run: the backup before it failed (${why}). Turn off "Back up before every risky cheat" in Saves to run it without one.`, 'err');
+    if (!ok) return log(say('Not run: the backup before it failed ({0}). Turn off "Back up before every risky cheat" in Saves to run it without one.', why), 'err');
 
-    log(`Backed up the save as "${w.name}" first`, 'mod');
+    log(say('Backed up the save as "{0}" first', w.name), 'mod');
     w.fn();
   }
 
@@ -484,11 +492,11 @@
         const back = () => { state.toggles[r.key] = !x; repaint(); };
 
         state.toggles[r.key] = !!x;
-        if (sp.act) return act(sp.act, L.actArgs(sp, !!x, specInputs(r)), r.l, (text, error) => error ? (log(`${r.l}: ${error}`, 'err'), back()) : text && log(`${r.l}: ${text}`, 'mod'));
+        if (sp.act) return act(sp.act, L.actArgs(sp, !!x, specInputs(r)), r.l, (text, error) => error ? (log(said(r.l, error), 'err'), back()) : text && log(said(r.l, text), 'mod'));
 
         const m = L.specMessages(sp, sp.opts && sp.opts.length === 2 ? sp.opts[x ? 0 : 1][1] : !!x, specInputs(r));
 
-        if (m.error) return log(`${r.l}: ${m.error}`, 'err');
+        if (m.error) return log(said(r.l, m.error), 'err');
         m.msgs.forEach((msg) => post(msg, r.l, back));
       },
       show: onOff
@@ -513,7 +521,7 @@
 
         const m = L.attrMessage(sp.attr, L.attrValue(sp, x));
 
-        if (m.error) return log(`${r.l}: ${m.error}`, 'err');
+        if (m.error) return log(said(r.l, m.error), 'err');
         state.attrSet[key] = x;
         post(m.msg, r.l, () => { delete state.attrSet[key]; repaint(); });
       },
@@ -892,12 +900,12 @@
 
       const m = L.message(name, values);
 
-      if (m.error) return log(`${name}: ${m.error}`, 'err');
+      if (m.error) return log(said(name, m.error), 'err');
 
       const label = r ? r.l : name;
 
       cheat(() => {
-        log(`${label}: ${JSON.stringify(m.msg)}`);
+        log(said(label, JSON.stringify(m.msg)));
         once({ l: label, s: r ? r.s : 'G', tab: r ? r.tab : 'index', ref: [name] }, Object.keys(values).map((k) => k + ' ' + values[k]).join(', ') || 'done');
         post(m.msg, label);
       });
@@ -938,7 +946,7 @@
     act('list', { of }, 'List', (text, error) => {
       listReq[of] = false;
       state.lists[of] = (!error && L.parseList(text)) || [];
-      if (error) log(`List of ${of}: ${error}`, 'err');
+      if (error) log(say('List of {0}: {1}', of, error), 'err');
       notify(of);
     });
   }
@@ -1432,7 +1440,7 @@
   function showReadout(name) {
     const m = state.lastRead[name];
 
-    if (!m) return log(`${name}: the game has not sent one since the menu opened. Wait a second and try again.`, 'err');
+    if (!m) return log(say('{0}: the game has not sent one since the menu opened. Wait a second and try again.', tr(name)), 'err');
 
     log(L.describe(m));
     log(JSON.stringify(m).slice(0, 2000));
@@ -1447,8 +1455,8 @@
       const v = inValue(r, x, slot);
       const l = tr(x.l || x.f);
 
-      if (x.t === 'bool') return out.push(`${l}: ${tr(onOff(v))}`);
-      if (x.opts || x.live) { const p = pickedLabel(r, slot, x); if (p) out.push(x.opts === TRI ? `${l}: ${tr(p)}` : tr(p)); return; }
+      if (x.t === 'bool') return out.push(say('{0}: {1}', l, tr(onOff(v))));
+      if (x.opts || x.live) { const p = pickedLabel(r, slot, x); if (p) out.push(x.opts === TRI ? say('{0}: {1}', l, tr(p)) : tr(p)); return; }
       if (v !== '' && v != null) out.push(`${l} ${v}`);
     };
 
@@ -1459,7 +1467,7 @@
     if (own) out.splice(Math.min(sp.mainAt || 0, out.length), 0, own);
     moreFields(sp).forEach((x) => one(x, 'more:' + x.f));
 
-    return out.join(', ') || 'done';
+    return out.join(say(', ')) || say('done');
   }
 
   function runSpec(r) {
@@ -1472,21 +1480,21 @@
     const missing = (sp.in || []).find((x) => x.need && inputs[x.f] === '');
 
     if (sp.readout) return showReadout(sp.readout);
-    if (kind === 'sel' && main === '' && !sp.blank) return log(`${r.l}: pick one first`, 'err');
-    if (missing) return log(`${r.l}: pick ${tr(missing.l || missing.f)} first`, 'err');
+    if (kind === 'sel' && main === '' && !sp.blank) return log(said(r.l, say('pick one first')), 'err');
+    if (missing) return log(said(r.l, say('pick {0} first', tr(missing.l || missing.f))), 'err');
     if (sp.cmd === 'ListActionTypes') state.askedActions = true;
-    if (sp.pulse) return guarded(() => { send('hold|' + sp.pulse + '|1'); log(`${r.l}`); once(r, 'stepped'); });
+    if (sp.pulse) return guarded(() => { send('hold|' + sp.pulse + '|1'); log(tr(r.l)); once(r, 'stepped'); });
     if (sp.attr || sp.attrs) {
       const x = setting(rowSettingKey(r));
       const v = sp.attrs ? main : Number(main);
 
-      if (sp.attr && (main === null || main === undefined || String(main).trim() === '' || !isFinite(v))) return log(`${r.l}: type a number (the game has not sent this value yet)`, 'err');
+      if (sp.attr && (main === null || main === undefined || String(main).trim() === '' || !isFinite(v))) return log(said(r.l, say('type a number (the game has not sent this value yet)')), 'err');
 
       return guarded(() => {
         const was = x.get();
 
         x.set(v);
-        log(`${r.l}: ${x.show(v)}`);
+        log(said(r.l, tr(x.show(v))));
         journal(x, x.show(was), x.show(v), was === null ? null : () => x.set(was), x.key);
         repaint();
       });
@@ -1495,20 +1503,20 @@
       const args = L.actArgs(sp, main, inputs);
 
       const reread = sp.reread && ((text, error) => {
-        if (error) return log(`${r.l}: ${error}`, 'err');
-        if (text) log(`${r.l}: ${text}`, 'mod');
+        if (error) return log(said(r.l, error), 'err');
+        if (text) log(said(r.l, text), 'mod');
         delete state.lists[sp.live];
         loadList(sp.live);
       });
 
-      return guarded(() => { log(`${r.l}: ${what}`); once(r, what); act(sp.act, args, r.l, reread); }, isRisky);
+      return guarded(() => { log(said(r.l, what)); once(r, what); act(sp.act, args, r.l, reread); }, isRisky);
     }
 
     const m = L.specMessages(sp, main, inputs);
 
-    if (m.error) return log(`${r.l}: ${m.error}`, 'err');
+    if (m.error) return log(said(r.l, m.error), 'err');
 
-    guarded(() => { log(`${r.l}: ${what}`); once(r, what); m.msgs.forEach((msg) => post(msg, r.l)); }, isRisky);
+    guarded(() => { log(said(r.l, what)); once(r, what); m.msgs.forEach((msg) => post(msg, r.l)); }, isRisky);
   }
 
   // A row from tabs.js: a switch, a box or a list with a button, or a button.
@@ -1537,7 +1545,7 @@
 
     cheat(() => {
       x.set(!was);
-      log(`${r.l}: ${!was ? 'on' : 'off'}`);
+      log(said(r.l, say(onOff(!was))));
       journal(x, x.show(was), x.show(!was), () => x.set(was), x.key);
       repaint();
     });
@@ -1549,17 +1557,17 @@
     if (b.kind !== 'cmd') return;
 
     let value = null;
-    let shownValue = 'done';
+    let shownValue = say('done');
 
     if (r.k === 'num') { const n = $('.num', btn.parentNode); value = n.value; shownValue = n.value + (r.u ? ' ' + r.u : ''); }
     else if (r.k === 'sel') { value = r.cur; shownValue = r.cur; }
 
     const m = L.rowMessage(b, value);
 
-    if (m.error) return log(`${r.l}: ${m.error}`, 'err');
+    if (m.error) return log(said(r.l, m.error), 'err');
 
     guarded(() => {
-      log(`${r.l}: ${shownValue}`);
+      log(said(r.l, shownValue));
       once(r, shownValue);
       post(m.msg, r.l);
     }, !!r.red);
@@ -1584,7 +1592,7 @@
       case 'tog': return togRow(r);
       case 'risky':
         state.riskyBackup = !state.riskyBackup;
-        log(`${r.l}: ${onOff(state.riskyBackup)}`, 'mod');
+        log(said(r.l, say(onOff(state.riskyBackup))), 'mod');
         t.classList.toggle('on', state.riskyBackup);
         return;
       case 'sw': {
@@ -1664,7 +1672,7 @@
       const x = flagSetting('LockCharacterAttr');
       const was = x.get();
 
-      cheat(() => { x.set(!was); log(`Stat lock: ${!was ? 'on' : 'off'}`); journal(x, x.show(was), x.show(!was), () => x.set(was), x.key); repaint(); });
+      cheat(() => { x.set(!was); log(said('Stat lock', say(onOff(!was)))); journal(x, x.show(was), x.show(!was), () => x.set(was), x.key); repaint(); });
     };
     v.stats = $('.stbody', g);
 
@@ -1701,7 +1709,7 @@
       const msg = { msgHead: S.ChangeAttr.id, attrKey: v.k, attrValue: to, type: 0 };
 
       cheat(() => {
-        log(`${v.k} set to ${to}`);
+        log(say('{0} set to {1}', tr(v.k), to));
         journal({ l: v.k, s: 'G', tab: 'survivor', ref: ['ChangeAttr'] }, was, to, () => post({ msgHead: S.ChangeAttr.id, attrKey: v.k, attrValue: was, type: 0 }, v.k));
         post(msg, v.k);
       });
@@ -1717,7 +1725,7 @@
 
       cheat(() => {
         weatherSetting.set(id);
-        log(id === null ? 'Weather back to the forecast' : `Weather set: ${weatherSetting.show(id)} (id ${id})`);
+        log(id === null ? say('Weather back to the forecast') : say('Weather set: {0} (id {1})', tr(weatherSetting.show(id)), id));
         journal(weatherSetting, weatherSetting.show(was), weatherSetting.show(id), () => weatherSetting.set(was), 'weather');
         repaint();
       });
@@ -1740,7 +1748,7 @@
       const m = GAME.maps[+t.dataset.i];
 
       cheat(() => {
-        log(`Enter explore: ${m.n} (map point ${m.id})`);
+        log(say('Enter explore: {0} (map point {1})', nameOf(m), m.id));
         once({ l: 'Go there now', s: 'G', tab: 'explore', ref: ['BypassEnterExplore'] }, m.n);
         post({ msgHead: S.BypassEnterExplore.id, MapPointId: m.id }, 'Go there now');
       });
@@ -1757,10 +1765,10 @@
       b.onclick = () => {
         const m = L.message(b.dataset.c, { Delta: n.value });
 
-        if (m.error) return log(`${b.textContent}: ${m.error}`, 'err');
+        if (m.error) return log(said(b.textContent, m.error), 'err');
 
         cheat(() => {
-          log(`Neighbour ${b.textContent.toLowerCase()} +${n.value}`);
+          log(say('Neighbour {0} +{1}', b.textContent.toLowerCase(), n.value));
           once({ l: `Neighbour ${b.textContent.toLowerCase()}`, s: 'G', tab: 'people', ref: [b.dataset.c] }, '+' + n.value);
           post(m.msg, b.textContent);
         });
@@ -1874,7 +1882,7 @@
     n.onchange = () => { n.value = state.count; };
     n.onkeydown = (e) => { if (e.key === 'Enter') { n.value = state.count; go.click(); } };
     go.onclick = () => cheat(() => {
-      log(`Spawn item: ${it.n} x${state.count} (id ${it.id})`);
+      log(say('Spawn item: {0} x{1} (id {2})', nameOf(it), state.count, it.id));
       once({ l: 'Spawn item', s: 'G', tab: 'items', ref: ['AddItem'] }, `${it.n} x${state.count}`);
       post({ msgHead: S.AddItem.id, ItemConfigId: it.id, Count: state.count, RequestId: 'cheatmenu' + nextId }, 'Spawn item');
     });
@@ -1898,7 +1906,7 @@
     cheat(() => {
       j.undo();
       j.undone = true;
-      log(`Undid: ${j.l}${j.before === null ? '' : ' back to ' + j.before}`, 'mod');
+      log(j.before === null ? say('Undid: {0}', tr(j.l)) : say('Undid: {0} back to {1}', tr(j.l), tr(String(j.before))), 'mod');
       refresh();
     });
   }
@@ -1922,7 +1930,7 @@
     cheat(() => {
       const n = allSettingKeys().filter((k) => BASE.has(k) && setTo(k, BASE.get(k), 'Back to before cheating')).length;
 
-      log(n ? `Back to before cheating: ${n} settings restored` : 'Already at the before-cheating settings', 'mod');
+      log(n ? sayCount('Back to before cheating: {0} setting restored', 'Back to before cheating: {0} settings restored', n) : say('Already at the before-cheating settings'), 'mod');
       refresh();
     });
   }
@@ -1935,7 +1943,7 @@
     cheat(() => {
       const n = Object.entries(p.values).filter(([k, v]) => setTo(k, v, `Preset "${p.name}"`)).length;
 
-      log(`Preset "${p.name}": ${n} settings changed`, 'mod');
+      log(sayCount('Preset "{1}": {0} setting changed', 'Preset "{1}": {0} settings changed', n, p.name), 'mod');
       refresh();
     });
   }
@@ -1960,7 +1968,7 @@
       confirmLoad = false;
       post({ msgHead: S.InjectSave.id, BackupName: bak, LoadAfterInject: true }, 'Load backup');
       state.journal.forEach((j) => { j.undone = true; });
-      log(`Loading backup "${bak}". Every change since then is gone.`, 'mod');
+      log(say('Loading backup "{0}". Every change since then is gone.', bak), 'mod');
       refresh();
     };
     body.append(top);
@@ -1975,7 +1983,7 @@
       const el = h(`<div class="preset${builtin ? ' base' : ''}${active || (builtin && !changed.length) ? ' active' : ''}"><header><b>${esc(p.name)}</b><small>${builtin ? 'built in - the settings this session started with' : esc(p.made)}</small></header><ul>${items || `<li class="none">${builtin ? 'Nothing to change: you are at the default.' : 'Empty'}</li>`}</ul><footer><button class="btn">${builtin ? 'Apply default' : 'Apply'}</button>${builtin ? '' : '<button class="btn ghost del">Delete</button>'}</footer></div>`);
 
       $('.btn', el).onclick = () => builtin ? returnToBefore() : applyPreset(p);
-      if (!builtin) $('.del', el).onclick = () => { state.presets = state.presets.filter((x) => x !== p); savePresets(); log(`Deleted preset "${p.name}"`, 'mod'); refresh(); };
+      if (!builtin) $('.del', el).onclick = () => { state.presets = state.presets.filter((x) => x !== p); savePresets(); log(say('Deleted preset "{0}"', p.name), 'mod'); refresh(); };
 
       return el;
     };
@@ -1987,7 +1995,7 @@
 
       state.presets.push({ name, made: `saved ${new Date().toLocaleDateString()} ${clock()}`, values: Object.fromEntries(changed.map((k) => [k, setting(k).get()])) });
       savePresets();
-      log(`Saved preset "${name}" (${changed.length} settings)`, 'mod');
+      log(sayCount('Saved preset "{1}" ({0} setting)', 'Saved preset "{1}" ({0} settings)', changed.length, name), 'mod');
       refresh();
     };
     body.append(pg);
@@ -2040,7 +2048,7 @@
 
       cheat(() => {
         once({ l: `${m.name}: ${c.l}`, s: 'M', tab: 'modtests', ref: [] }, 'ran');
-        act('modtest', { mod: m.mod, cheat: c.id }, label, (text, err) => err ? log(`${label}: ${err}`, 'err') : log(`${label}: ${text || 'done'}`, 'mod'));
+        act('modtest', { mod: m.mod, cheat: c.id }, label, (text, err) => err ? log(say('{0}: {1}', label, err), 'err') : log(say('{0}: {1}', label, text || say('done')), 'mod'));
       });
     };
     body.append(h('<section class="group"><div class="gnote">Reading the loaded mods...</div></section>'));
@@ -2199,15 +2207,15 @@
     state.hpos = -1;
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(state.history)); } catch (e) { /* history then lasts only while the page is open */ }
 
-    if (text === 'help') return log('A game command and its fields: AddItem ItemConfigId=1203 Count=20. Or a whole message: {"msgHead":52,"Scale":4}. Or tab NAME. history lists what you typed before; the up and down arrows bring it back. Every command is listed in the Game index.', 'mod');
-    if (text === 'history') return log(state.history.length > 1 ? 'Earlier commands, newest first:\n' + state.history.slice(1, 21).join('\n') : 'No earlier commands yet.', 'mod');
+    if (text === 'help') return log(say('A game command and its fields: AddItem ItemConfigId=1203 Count=20. Or a whole message: {"msgHead":52,"Scale":4}. Or tab NAME. history lists what you typed before; the up and down arrows bring it back. Every command is listed in the Game index.'), 'mod');
+    if (text === 'history') return log(state.history.length > 1 ? say('Earlier commands, newest first:') + '\n' + state.history.slice(1, 21).join('\n') : say('No earlier commands yet.'), 'mod');
 
     if (text[0] === '{') {
       let msg;
 
-      try { msg = JSON.parse(text); } catch (e) { return log('That is not valid JSON: ' + e.message, 'err'); }
+      try { msg = JSON.parse(text); } catch (e) { return log(say('That is not valid JSON: {0}', e.message), 'err'); }
 
-      return cheat(() => { log('Console: ' + text); once({ l: 'Console', s: 'G', tab: 'debug' }, text); post(msg, 'Console'); });
+      return cheat(() => { log(said('Console', text)); once({ l: 'Console', s: 'G', tab: 'debug' }, text); post(msg, 'Console'); });
     }
 
     const [word, ...args] = text.split(/\s+/);
@@ -2215,12 +2223,12 @@
     if (word.toLowerCase() === 'tab') {
       const t = TABS.find((x) => x.name.toLowerCase().startsWith((args[0] || '').toLowerCase()));
 
-      return t ? openTab(t.id) : log(`No tab "${args[0]}"`, 'err');
+      return t ? openTab(t.id) : log(say('No tab "{0}"', args[0]), 'err');
     }
 
     const name = NAMES.find((n) => n.toLowerCase() === word.toLowerCase());
 
-    if (!name) return log(`No game command "${word}". Type help.`, 'err');
+    if (!name) return log(say('No game command "{0}". Type help.', word), 'err');
 
     const values = {};
 
@@ -2228,9 +2236,9 @@
 
     const m = L.message(name, values);
 
-    if (m.error) return log(`${name}: ${m.error}`, 'err');
+    if (m.error) return log(said(name, m.error), 'err');
 
-    cheat(() => { log('Console: ' + JSON.stringify(m.msg)); once({ l: 'Console ' + name, s: 'G', tab: 'debug', ref: [name] }, args.join(' ') || 'done'); post(m.msg, name); });
+    cheat(() => { log(said('Console', JSON.stringify(m.msg))); once({ l: 'Console ' + name, s: 'G', tab: 'debug', ref: [name] }, args.join(' ') || 'done'); post(m.msg, name); });
   }
 
   // ---------- wiring ----------
@@ -2323,6 +2331,9 @@
     const pack = L.hasWords('en');
 
     state.lang = pack ? 'en' : lang;
+    // The plugin writes what a cheat did in the menu's language too.
+    L.setLang(state.lang);
+    send('lang|' + state.lang);
     $('#lang').style.display = pack ? 'none' : '';
     if (game) state.gameLang = game;
     try { window.localStorage.setItem(LANG_KEY, JSON.stringify({ game: state.gameLang, lang: state.lang })); } catch (e) { /* no storage: the switch lasts this session */ }
@@ -2358,7 +2369,7 @@
       if (!state.started) {
         state.started = true;
         allSettingKeys().forEach((k) => BASE.set(k, setting(k).get()));
-        log(`Cheat Menu is ready. Built-in GM tools: ${CATALOG.length}`, 'mod');
+        log(say('Cheat Menu is ready. Built-in GM tools: {0}', CATALOG.length), 'mod');
       }
       const game = st.chinese ? 'zh' : 'en';
       const words = window.__slcheatmenuWords;
@@ -2384,12 +2395,12 @@
       delete pending[id];
       if (p && p.onText) return p.onText(text || '', error);
       if (!error) {
-        if (text) { const list = L.parseList(text); log(`${(p && p.label) || 'Cheat'}: ${list ? list.map((x) => x[0]).join(', ') || 'none' : text}`, 'mod'); }
+        if (text) { const list = L.parseList(text); log(said((p && p.label) || 'Cheat', list ? list.map((x) => x[0]).join(say(', ')) || say('none') : text), 'mod'); }
 
         return;
       }
 
-      log(((p && p.label) || 'GM') + ': ' + error, 'err');
+      log(said((p && p.label) || 'GM', error), 'err');
       if (p && p.onFail) p.onFail();
       if (backup.step === 'listing' || backup.step === 'saving') finishBackup(false, error);
     },
@@ -2425,7 +2436,7 @@
           const p = L.preSupply(msg);
 
           PRESUPPLY.forEach((o) => gotList(o, p[o]));
-          if (asked.supply) { asked.supply = false; if (p.error) log(`Shop list: ${p.error}`, 'err'); return; }
+          if (asked.supply) { asked.supply = false; if (p.error) log(said('Shop list', tr(p.error)), 'err'); return; }
         }
         if (name === 'GmHomeSlotsList') {
           const s = L.homeSlots(msg);
@@ -2435,7 +2446,7 @@
         }
         if (name === 'ActionTypeList') {
           if (msg.RequestId === 'cheatmenu-pick') return gotList('uiactions', (msg.TypeNames || []).map((n) => [n, n]));
-          if (state.askedActions) { state.askedActions = false; log(`UI actions (${msg.TotalCount}${msg.IsTruncated ? ', list cut short' : ''}): ${(msg.TypeNames || []).join(', ')}`); }
+          if (state.askedActions) { state.askedActions = false; log(say(msg.IsTruncated ? 'UI actions ({0}, list cut short): {1}' : 'UI actions ({0}): {1}', msg.TotalCount, (msg.TypeNames || []).join(', '))); }
 
           return;
         }

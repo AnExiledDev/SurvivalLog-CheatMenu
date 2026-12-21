@@ -65,7 +65,18 @@ internal sealed class WebPage
 
     public void Readouts(IReadOnlyList<string> jsonMessages) => _page.Call($"readouts([{string.Join(",", jsonMessages)}])");
 
-    private string Script() => _script ??= PageBundle.Join(Resource);
+    // The Toolkit's text.js goes first, so the log's lines can pick their language and count form (window.ExiledText).
+    private string Script() => _script ??= ToolkitText() + "\n;" + PageBundle.Join(Resource);
+
+    private static string ToolkitText()
+    {
+        var assembly = typeof(ExiledToolkit.Web.WebPage).Assembly;
+
+        using var stream = assembly.GetManifestResourceStream(ExiledToolkit.Web.WebPage.Text) ?? throw new InvalidOperationException(ExiledToolkit.Web.WebPage.Text + " is not embedded in the Toolkit");
+        using var reader = new StreamReader(stream);
+
+        return reader.ReadToEnd();
+    }
 
     private string Resource(string name)
     {

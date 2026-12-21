@@ -30,16 +30,16 @@ internal static class ModTestCheats
         return null;
     }
 
-    public static string? Run(string? mod, string? cheat, Action<string> log, out string text)
+    public static string? Run(string? mod, string? cheat, bool isChinese, Action<string> log, out string text)
     {
         text = "";
 
-        if (string.IsNullOrEmpty(mod) || string.IsNullOrEmpty(cheat)) return "pick a test cheat";
+        if (string.IsNullOrEmpty(mod) || string.IsNullOrEmpty(cheat)) return Texts.PickTestCheat.Pick(isChinese);
 
         var found = Discover(log).FirstOrDefault(f => f.Mod.Guid == mod);
 
-        if (found == null) return "that mod is not loaded";
-        if (!found.Methods.TryGetValue(cheat, out var method)) return "that mod has no such test cheat";
+        if (found == null) return Texts.ModNotLoaded.Pick(isChinese);
+        if (!found.Methods.TryGetValue(cheat, out var method)) return Texts.NoSuchTestCheat.Pick(isChinese);
 
         try
         {

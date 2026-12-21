@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.Collections.Generic;
 using System.Linq;
+using ExiledToolkit.Kit;
 
 namespace CheatMenu.Core;
 
@@ -18,12 +20,12 @@ public static class LoopRewards
     /// <param name="costs">Each level the game's table has for this reward, with its LvUpCost.</param>
     /// <param name="pay">Whether the change costs or refunds Planning Points; when false it is free.</param>
     /// <param name="points">The Planning Points the survivor has.</param>
-    public static Change Plan(int current, int target, IReadOnlyDictionary<int, int> costs, bool pay, int points)
+    public static Change Plan(int current, int target, IReadOnlyDictionary<int, int> costs, bool pay, int points, bool isChinese)
     {
         if (target < 0 || (target > 0 && !costs.ContainsKey(target)))
-            return new Change(0, $"no level {target}; this reward has levels {string.Join(", ", costs.Keys.OrderBy(k => k))}");
+            return new Change(0, Texts.NoSuchLevel.Say(isChinese, target, JoinTexts.List(isChinese, costs.Keys.OrderBy(k => k).Select(k => k.ToString(CultureInfo.InvariantCulture)))));
 
-        if (target == 0 && current == 0) return new Change(0, "not owned");
+        if (target == 0 && current == 0) return new Change(0, Texts.NotOwned.Pick(isChinese));
 
         if (target == current) return new Change(0, null);
 
@@ -34,7 +36,7 @@ public static class LoopRewards
         var sum = costs.Where(c => c.Key > low && c.Key <= high).Sum(c => c.Value);
         var change = target > current ? -sum : sum;
 
-        if (points + change < 0) return new Change(0, $"needs {sum} Planning Points, you have {points}");
+        if (points + change < 0) return new Change(0, Texts.NeedsPoints.Say(isChinese, sum, points.ToString("#,0", CultureInfo.InvariantCulture)));
 
         return new Change(change, null);
     }
@@ -102,8 +104,10 @@ public static class LoopRewards
     public static string Label(string name, int current, int max) => $"{name} - Lv {current}/{max}";
 
     /// <summary>What the panel says once a level is set.</summary>
-    public static string Done(string name, int current, int target, int points) =>
-        target == current ? $"{name} stays level {target}, its effect is on now"
-        : (target == 0 ? $"{name} removed" : $"{name} now level {target}")
-        + (points < 0 ? $", {-points} Planning Points spent" : points > 0 ? $", {points} Planning Points given back" : "");
+    public static string Done(string name, int current, int target, int points, bool isChinese) =>
+        target == current ? Texts.RewardStays.Say(isChinese, name, target)
+        : target == 0 ? (points > 0 ? Texts.RewardRemovedRefund.Say(isChinese, points, name) : Texts.RewardRemoved.Say(isChinese, name))
+        : points < 0 ? Texts.RewardLevelSpent.Say(isChinese, -points, name, target)
+        : points > 0 ? Texts.RewardLevelRefund.Say(isChinese, points, name, target)
+        : Texts.RewardLevel.Say(isChinese, name, target);
 }

@@ -95,7 +95,6 @@ public static class MenuTexts
     /// <summary>The rows, their help, the fields and everything else the menu says.</summary>
     public static readonly Phrase[] Lines =
     {
-        new("Cheat Menu is ready. Built-in GM tools:", "作弊菜单已就绪。游戏内置 GM 工具："),
         new("Test cheats other mods add, to check their features quickly. Each mod adds its own.", "其他模组添加的测试作弊，用来快速检查它们的功能。每个模组各自添加。"),
         new("No test cheats", "没有测试作弊"),
         new("None of the loaded mods adds test cheats.", "已加载的模组都没有添加测试作弊。"),
@@ -643,7 +642,7 @@ public static class MenuTexts
         new("Lists what every container here holds, unsearched first, without opening them.", "列出这里每个容器里有什么，未搜索的排在前面，不需要打开。"),
         new("Mark containers unsearched", "把容器标记为未搜索"),
         new("Brings back the unsearched marker. What is inside stays the same, so nothing is refilled.", "恢复未搜索标记。里面的东西不变，不会重新补充。"),
-        new("Neighbours, the companion, strangers, texts and the group chat.", "邻居、陪伴者、陌生人、短信和群聊。"),
+        new("Neighbours, the companion, strangers, texts and the group chat.", "邻居、同行者、陌生人、短信和群聊。"),
         new("Neighbour", "邻居"),
         new("quick", "快捷"),
         new("Affinity and rescue", "好感和救援"),
@@ -651,7 +650,7 @@ public static class MenuTexts
         new("Affinity", "好感"),
         new("Rescue", "救援"),
         new("Shift the neglect clock", "拨动冷落时钟"),
-        new("Moves it forward by this many hours, for both the companion and the neighbour rescue.", "向前拨这么多小时，同伴和邻居救援都适用。"),
+        new("Moves it forward by this many hours, for both the companion and the neighbour rescue.", "向前拨这么多小时，同行者和邻居救援都适用。"),
         new("Shift", "拨动"),
         new("Shift the tier clock", "拨动档次时钟"),
         new("Set survival tier", "设置生存档次"),
@@ -1063,7 +1062,7 @@ public static class MenuTexts
         new("Ending: The Truth", "结局：真相"),
         new("Ending: The Bitter End", "结局：活到最后"),
         new("Ending: Doomsday Oasis", "结局：末日绿洲"),
-        new("Ending: Side By Side (companion)", "结局：共同生活（同伴）"),
+        new("Ending: Side By Side (companion)", "结局：共同生活（同行者）"),
         new("Ending: Supply Hub", "结局：铁桶枢纽"),
         new("Ending: Shield of the District", "结局：一区之盾"),
         new("Ending: As Promised", "结局：如约而至"),
@@ -1151,10 +1150,67 @@ public static class MenuTexts
         new("That id is not in the list. You can still send it from the box on the right, but the game ignores ids it doesn't have.", "列表里没有这个 id。你仍然可以在右边的框里发送它，但游戏会忽略它没有的 id。"),
         new("hp", "生命"),
         new("attack", "攻击"),
+
+        // The log. {0}, {1} and {2} are filled in by the page.
+        new("{0}: {1}", "{0}：{1}"),
+        new(", ", "、"),
+        new("done", "完成"),
+        new("none", "无"),
+        new("empty", "空"),
+        new("Cheat", "作弊"),
+        new("Console", "控制台"),
+        new("Stat lock", "属性锁定"),
+        new("Shop list", "商店列表"),
+        new("No shop list", "没有商店列表"),
+        new("Cheat Menu is ready. Built-in GM tools: {0}", "作弊菜单已就绪。游戏内置 GM 工具：{0}"),
+        new("furniture {0}", "家具 {0}"),
+        new("#{0} ({1}, searched): {2}", "#{0}（{1}，已搜索）：{2}"),
+        new("#{0} ({1}, not searched): {2}", "#{0}（{1}，未搜索）：{2}"),
+        new("the game did not answer", "游戏没有回应"),
+        new("the game refused it", "游戏拒绝了"),
+        new("First cheat this session, so the menu saved a backup \"{0}\".", "这是本次的第一次作弊，菜单已保存备份「{0}」。"),
+        new("Could not back up the save before the first cheat ({0}). Cheats still work; \"Load backup\" will have nothing to load.", "第一次作弊前没能备份存档（{0}）。作弊照常有效，但「载入备份」没有可载入的备份。"),
+        new("Not run: the menu could not tell which save to back up first. Turn off \"Back up before every risky cheat\" in Saves to run it without a backup.", "未执行：菜单不知道要先备份哪个存档。在「存档」里关闭「每次高风险作弊前先备份」就能不备份直接执行。"),
+        new("Not run: still waiting for the last backup.", "未执行：还在等上一次备份。"),
+        new("Not run: the backup before it failed ({0}). Turn off \"Back up before every risky cheat\" in Saves to run it without one.", "未执行：执行前的备份失败了（{0}）。在「存档」里关闭「每次高风险作弊前先备份」就能不备份直接执行。"),
+        new("Backed up the save as \"{0}\" first", "已先把存档备份为「{0}」"),
+        new("List of {0}: {1}", "{0} 列表：{1}"),
+        new("{0}: the game has not sent one since the menu opened. Wait a second and try again.", "{0}：菜单打开后游戏还没发过。等一秒再试。"),
+        new("pick one first", "请先选一项"),
+        new("pick {0} first", "请先选{0}"),
+        new("type a number (the game has not sent this value yet)", "请输入数字（游戏还没发来这个值）"),
+        new("{0} set to {1}", "{0} 设为 {1}"),
+        new("Weather set: {0} (id {1})", "天气设为：{0}（id {1}）"),
+        new("Enter explore: {0} (map point {1})", "进入探索：{0}（地图点 {1}）"),
+        new("Neighbour {0} +{1}", "邻居{0} +{1}"),
+        new("Spawn item: {0} x{1} (id {2})", "生成物品：{0} x{1}（id {2}）"),
+        new("Undid: {0}", "已撤销：{0}"),
+        new("Undid: {0} back to {1}", "已撤销：{0} 回到 {1}"),
+        new("Loading backup \"{0}\". Every change since then is gone.", "正在载入备份「{0}」。那之后的所有更改都没了。"),
+        new("Deleted preset \"{0}\"", "已删除预设「{0}」"),
+        new("A game command and its fields: AddItem ItemConfigId=1203 Count=20. Or a whole message: {\"msgHead\":52,\"Scale\":4}. Or tab NAME. history lists what you typed before; the up and down arrows bring it back. Every command is listed in the Game index.", "一条游戏命令和它的字段：AddItem ItemConfigId=1203 Count=20。或者一整条消息：{\"msgHead\":52,\"Scale\":4}。或者 tab 名称。history 列出你之前输入的命令，上下方向键可以调回来。所有命令都在「内置目录」里。"),
+        new("Earlier commands, newest first:", "之前的命令，最新的在前："),
+        new("No earlier commands yet.", "还没有之前的命令。"),
+        new("That is not valid JSON: {0}", "这不是有效的 JSON：{0}"),
+        new("No tab \"{0}\"", "没有「{0}」标签页"),
+        new("No game command \"{0}\". Type help.", "没有游戏命令「{0}」。输入 help 查看帮助。"),
+        new("UI actions ({0}): {1}", "UI 动作（{0}）：{1}"),
+        new("UI actions ({0}, list cut short): {1}", "UI 动作（{0}，列表不全）：{1}"),
+        new("The game has no command {0}", "游戏没有命令 {0}"),
+        new("Check {0}", "请检查 {0}"),
+    };
+
+    /// <summary>The log lines with a count in them: the one form and the many form.</summary>
+    public static readonly Counted[] Counts =
+    {
+        new(new("{0} container", "{0} 个容器"), new("{0} containers", "{0} 个容器")),
+        new(new("Back to before cheating: {0} setting restored", "回到作弊之前：恢复了 {0} 项设置"), new("Back to before cheating: {0} settings restored", "回到作弊之前：恢复了 {0} 项设置")),
+        new(new("Preset \"{1}\": {0} setting changed", "预设「{1}」：改了 {0} 项设置"), new("Preset \"{1}\": {0} settings changed", "预设「{1}」：改了 {0} 项设置")),
+        new(new("Saved preset \"{1}\" ({0} setting)", "已保存预设「{1}」（{0} 项设置）"), new("Saved preset \"{1}\" ({0} settings)", "已保存预设「{1}」（{0} 项设置）")),
     };
 
     /// <summary>The words for the page, in both languages, since the menu has its own English and Chinese switch.</summary>
-    public static readonly PageWords Words = new(Target, Lines.Concat(Tabs));
+    public static readonly PageWords Words = new(Target, Lines.Concat(Tabs), Counts);
 
     /// <summary>Where the page keeps its words.</summary>
     public const string Target = "window.__slcheatmenuWords";

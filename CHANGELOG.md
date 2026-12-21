@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.14
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.38.0 or newer.
+- The game log follows the menu's language. With the menu in Chinese, what each cheat did and every error now reads in Chinese.
+- Counts of one read right, such as "1 pot", "1 event" and "needs 1 Planning Point".
+- The Chinese text uses the game's word for the companion.
+
 ## 0.4.13
 
 - Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.36.1 or newer.

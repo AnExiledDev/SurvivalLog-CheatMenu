@@ -15,6 +15,7 @@ public class LogicTests
     {
         js.Execute("var window = this;");
         js.Execute(MenuTexts.Words.ScriptForBoth());
+        js.Execute(Toolkit("ExiledToolkit.text.js"));
         foreach (var name in new[] { "schema.js", "catalog.js", "gamedata.js", "pickers.js", "tabs.js", "refs.js", "rows.js", "logic.js" }) js.Execute(Web(name));
 
         // Each row with its game tools, as the panel merges them.
@@ -32,6 +33,14 @@ function row(key) { var r = ROWS.find(function (x) { return x.key === key; }); i
     internal static string Web(string name)
     {
         using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("CheatMenu.web." + name) ?? throw new InvalidOperationException(name);
+        using var reader = new StreamReader(stream);
+
+        return reader.ReadToEnd();
+    }
+
+    internal static string Toolkit(string name)
+    {
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name) ?? throw new InvalidOperationException(name);
         using var reader = new StreamReader(stream);
 
         return reader.ReadToEnd();
@@ -145,7 +154,6 @@ function row(key) { var r = ROWS.find(function (x) { return x.key === key; }); i
         Assert.Equal("物品 > 物品生成器", Tr("Item > Item spawner", "zh"));
         Assert.Equal("WebGm 面板命令 12", Tr("WebGm panel command 12", "zh"));
         Assert.Equal("5 结局线 1", Tr("5 Ending line 1", "zh"));
-        Assert.Equal("作弊菜单已就绪。游戏内置 GM 工具： 402", Tr("Cheat Menu is ready. Built-in GM tools: 402", "zh"));
         Assert.Equal("更多字段 (3)", Tr("More fields (3)", "zh"));
     }
 
@@ -376,6 +384,55 @@ function row(key) { var r = ROWS.find(function (x) { return x.key === key; }); i
         Assert.Equal("[]", wrong);
         Assert.Equal(180, js.Evaluate("Object.keys(SCHEMA).length").AsNumber());
     }
+
+    [Fact]
+    public void A_message_s_errors_are_in_the_menu_s_language()
+    {
+        js.Execute("L.setLang('zh')");
+
+        Assert.Equal("{\"error\":\"请检查 Count\"}", Json("L.message('AddItem', { ItemConfigId: '1203', Count: '2.5' })"));
+        Assert.Equal("{\"error\":\"游戏没有命令 Nope\"}", Json("L.message('Nope', {})"));
+    }
+
+    /// <summary>
+    /// Every log line the page writes with say(), sayCount() or said() has its Chinese in MenuTexts, so switching the
+    /// menu to Chinese never leaves a line in English.
+    /// </summary>
+    [Fact]
+    public void Every_log_line_has_its_chinese()
+    {
+        var lines = MenuTexts.Lines.Concat(MenuTexts.Tabs).Select(p => p.En).ToHashSet();
+        var counts = MenuTexts.Counts.Select(c => (c.One.En, c.Many.En)).ToHashSet();
+        const string Str = @"'((?:[^'\\]|\\.)*)'";
+        var missing = new List<string>();
+        var seen = 0;
+
+        foreach (var name in new[] { "page.js", "logic.js" })
+        {
+            var source = Web(name);
+
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(source, @"\b(?:say|said)\((?:[^()]*?\?\s*)?" + Str + @"(?:\s*:\s*" + Str + ")?"))
+            {
+                foreach (var g in new[] { m.Groups[1], m.Groups[2] })
+                {
+                    if (!g.Success) continue;
+                    seen++;
+                    if (!lines.Contains(Unquote(g.Value))) missing.Add(name + ": " + g.Value);
+                }
+            }
+
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(source, @"\bsayCount\(" + Str + @",\s*" + Str))
+            {
+                seen++;
+                if (!counts.Contains((Unquote(m.Groups[1].Value), Unquote(m.Groups[2].Value)))) missing.Add(name + ": " + m.Groups[1].Value);
+            }
+        }
+
+        Assert.True(seen > 40, "found only " + seen + " lines; the pattern no longer matches the page");
+        Assert.Empty(missing);
+    }
+
+    private static string Unquote(string js) => js.Replace("\\'", "'").Replace("\\\\", "\\");
 
     [Fact]
     public void Fields_left_empty_are_left_out_and_bad_numbers_are_refused()

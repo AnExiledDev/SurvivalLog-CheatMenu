@@ -28,6 +28,8 @@ internal sealed class CheatSession
     private readonly Stopwatch _part = new();
     private readonly SaveWatch _saves = new();
     private bool _isOpen;
+    // The menu's language, which the player can switch away from the game's.
+    private bool _isChinese = GameLanguage.IsChinese();
     private double _slowPartMs;
 
     public CheatSession(GmBridge gm, GmFlags flags, ModActions actions, Holds holds, PresetStore presets, WebPage page, PageMailbox inbox, Action<string> log)
@@ -159,6 +161,9 @@ internal sealed class CheatSession
                 if (focus.IsTyping && _isOpen) _keyboard.Claim();
                 else _keyboard.Release();
                 break;
+            case PageCommand.Lang lang:
+                _isChinese = lang.IsChinese;
+                break;
             case PageCommand.SavePresets presets:
                 _presets.Save(presets.Json);
                 break;
@@ -180,7 +185,7 @@ internal sealed class CheatSession
 
     private void RunGm(PageCommand.Gm gm)
     {
-        var head = GmRequest.Head(gm.Json, out var why);
+        var head = GmRequest.Head(gm.Json, _isChinese, out var why);
         string? error;
 
         if (head == null)
@@ -190,7 +195,7 @@ internal sealed class CheatSession
         else
         {
             _log("cheat: " + gm.Json);
-            error = _gm.Run(gm.Json);
+            error = _gm.Run(gm.Json, _isChinese);
         }
 
         _page.Result(gm.RequestId, error);
@@ -206,8 +211,8 @@ internal sealed class CheatSession
 
         // Finishing an event keeps working after this frame, alongside the holds that share the game's auto-play.
         var error = act.Name == "event-finish"
-            ? _holds.Finish(ActArgs.Parse(act.ArgsJson).Long("event"), Now(), out text)
-            : _actions.Run(act.Name, act.ArgsJson, out text);
+            ? _holds.Finish(ActArgs.Parse(act.ArgsJson).Long("event"), Now(), _isChinese, out text)
+            : _actions.Run(act.Name, act.ArgsJson, _isChinese, out text);
 
         if (error != null) _log($"cheat {act.Name}: {error}");
 

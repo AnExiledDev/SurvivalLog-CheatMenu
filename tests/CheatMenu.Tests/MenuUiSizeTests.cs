@@ -131,6 +131,9 @@ public class MenuUiSizeTests
             _engine.Execute(Resource("CheatMenu.Tests.PageFake.js"));
             if (before != null) _engine.Execute(before);
             if (isToolkitFirst) LoadToolkit();
+            // As WebPage sends it: the words, then the Toolkit's text.js ahead of the bundle.
+            _engine.Execute(MenuTexts.Words.ScriptForBoth());
+            _engine.Execute(Resource("ExiledToolkit.text.js"));
             _engine.Execute(PageBundle.Join(LogicTests.Web));
         }
 

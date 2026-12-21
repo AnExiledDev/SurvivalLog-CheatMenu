@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -7,6 +8,7 @@ using BepInEx;
 using BepInEx.Unity.IL2CPP;
 using CheatMenu.Core;
 using ExiledToolkit.Game;
+using ExiledToolkit.Kit;
 using ExiledToolkit.Web;
 using GameCore.HotUpdate;
 using GameCore.HotUpdate.Battle.Logic;
@@ -17,7 +19,7 @@ namespace CheatMenu.Adapters;
 /// <summary>
 /// The mod's one-shot cheats. Each calls the game's methods (most of them the developers' own GM helpers that
 /// no GM message reaches), so the game does its usual follow-up work. Each returns null when it ran, or why it did
-/// not, and may hand back a line of text for the panel to show.
+/// not, and may hand back a line of text for the panel to show, both in the menu's language.
 /// </summary>
 internal sealed class ModActions
 {
@@ -31,6 +33,7 @@ internal sealed class ModActions
     private readonly PatchKit _hooks;
     private readonly Action<string> _log;
     private Dictionary<int, LoopRewards.Owned>? _rewardsAtOpen;
+    private bool _isChinese;
 
     public ModActions(GmBridge gm, PatchKit hooks, Action<string> log)
     {
@@ -39,18 +42,19 @@ internal sealed class ModActions
         _log = log;
     }
 
-    public string? Run(string name, string argsJson, out string text)
+    public string? Run(string name, string argsJson, bool isChinese, out string text)
     {
         text = "";
+        _isChinese = isChinese;
 
         // The health page reads BepInEx, not the save, so it works from the title screen too.
         if (name == "health") return Health(out text);
 
         // Other mods' test cheats decide for themselves whether they need a save.
         if (name == "modtests") return ModTestCheats.List(_log, out text);
-        if (name == "modtest") return ModTestCheats.Run(ActArgs.Parse(argsJson).Text("mod"), ActArgs.Parse(argsJson).Text("cheat"), _log, out text);
+        if (name == "modtest") return ModTestCheats.Run(ActArgs.Parse(argsJson).Text("mod"), ActArgs.Parse(argsJson).Text("cheat"), isChinese, _log, out text);
 
-        if (!GmBridge.IsInGame || GameSingleton.Existing<BattleLogicWorld>() is not { } world) return "load a save first";
+        if (!GmBridge.IsInGame || GameSingleton.Existing<BattleLogicWorld>() is not { } world) return Say(Texts.LoadSaveFirst);
 
         var args = ActArgs.Parse(argsJson);
 
@@ -62,29 +66,29 @@ internal sealed class ModActions
                 "tend" => Tend(world, out text),
                 "anomaly" => Anomaly(world, args.Long("pot"), args.Int("kind"), out text),
                 "freebuild" => FreeBuild(args.Bool("on") ?? !GmFreeBuild.Enabled, out text),
-                "ally" => Said(out text, $"{world._StrangerSupportManager.GmAutoAlly()} contacts allied"),
-                "allyone" => args.Int("contact") is { } contact ? Said(out text, world._StrangerSupportManager.GmAllyContact(contact) ?? "done") : "pick a contact",
+                "ally" => Said(out text, Say(Texts.Allied, world._StrangerSupportManager.GmAutoAlly())),
+                "allyone" => args.Int("contact") is { } contact ? Said(out text, world._StrangerSupportManager.GmAllyContact(contact) ?? Say(Texts.Done)) : Say(Texts.PickContact),
                 "exposure" => Exposure(world, args.Number("value"), out text),
-                "event-choice" => Events(world, args.Long("event"), (e, _) => world._DynamicEventManager.GmAutoSelectChoice(e.EventId), "had a choice picked", true, out text),
-                "event-end" => Events(world, args.Long("event"), (e, _) => world._DynamicEventManager.GmAutoEndResult(e.EventId), "ended with their result", false, out text),
-                "event-reset" => Events(world, args.Long("event"), (_, id) => world._DynamicEventManager.GmAutoReset(id), "had their auto-play timer reset", false, out text),
+                "event-choice" => Events(world, args.Long("event"), (e, _) => world._DynamicEventManager.GmAutoSelectChoice(e.EventId), Texts.ChoicesPicked, true, out text),
+                "event-end" => Events(world, args.Long("event"), (e, _) => world._DynamicEventManager.GmAutoEndResult(e.EventId), Texts.EventsEnded, false, out text),
+                "event-reset" => Events(world, args.Long("event"), (_, id) => world._DynamicEventManager.GmAutoReset(id), Texts.EventTimersReset, false, out text),
                 "loan-clear" => LoanClear(world, out text),
                 "debuffs" => Debuffs(world, out text),
-                "buff-remove" => args.Int("buff") is { } buff ? BuffRemove(world, buff, out text) : "pick a buff",
+                "buff-remove" => args.Int("buff") is { } buff ? BuffRemove(world, buff, out text) : Say(Texts.PickBuff),
                 "snapshot" => Snapshot(world, out text),
                 "list" => List(world, args.Text("of"), out text),
                 "fresh" => Fresh(world, out text),
                 "recipes" => Recipes(world, out text),
-                "skipto" => args.Int("hour") is { } hour ? SkipTo(world, hour, out text) : "pick a time",
+                "skipto" => args.Int("hour") is { } hour ? SkipTo(world, hour, out text) : Say(Texts.PickTime),
                 "repairall" => RepairAll(world, out text),
                 "containers" => Containers(world, out text),
                 "unsearch" => Unsearch(world, out text),
                 "traps" => Traps(world, out text),
                 "basket" => Basket(world, out text),
                 "toast" => Toast(args.Text("kind"), args.Text("text"), out text),
-                "loopreward" => args.Int("talent") is { } talent && args.Int("level") is { } level ? LoopReward(world, talent, level, args.Bool("pay") == true, out text) : "pick a loop reward and a level",
+                "loopreward" => args.Int("talent") is { } talent && args.Int("level") is { } level ? LoopReward(world, talent, level, args.Bool("pay") == true, out text) : Say(Texts.PickLoopReward),
                 "rewardscreen" => RewardScreen(world, out text),
-                _ => "not one of this mod's cheats",
+                _ => Say(Texts.NotOurCheat),
             };
         }
         catch (Exception ex)
@@ -102,6 +106,13 @@ internal sealed class ModActions
         return null;
     }
 
+    private string Say(Phrase phrase, params object[] args) => phrase.Say(_isChinese, args);
+
+    private string Say(Counted counted, int count, params object[] more) => counted.Say(_isChinese, count, more);
+
+    /// <summary>A number next to a count, written the way the count is (4,433).</summary>
+    private static string Number(int n) => n.ToString("#,0", CultureInfo.InvariantCulture);
+
     private static IEnumerable<(Furniture Furniture, PlantComponent Plant)> Pots(BattleLogicWorld world)
     {
         var furnitures = world._AgentManager?.GetAllFurnitures();
@@ -116,7 +127,7 @@ internal sealed class ModActions
         }
     }
 
-    private static string? Mature(BattleLogicWorld world, long? pot, out string text)
+    private string? Mature(BattleLogicWorld world, long? pot, out string text)
     {
         int done = 0, pots = 0;
 
@@ -129,12 +140,12 @@ internal sealed class ModActions
             if (plant.GmForceMature()) done++;
         }
 
-        text = $"{done} of {pots} pots now ripe";
+        text = Say(Texts.NowRipe, pots, Number(done));
 
-        return pot != null && pots == 0 ? "that pot is gone" : null;
+        return pot != null && pots == 0 ? Say(Texts.PotGone) : null;
     }
 
-    private static string? Tend(BattleLogicWorld world, out string text)
+    private string? Tend(BattleLogicWorld world, out string text)
     {
         var pots = 0;
 
@@ -145,16 +156,16 @@ internal sealed class ModActions
             plant.AddFertilizer(BestFertilizer);
         }
 
-        text = $"{pots} pots weeded, cleared of pests, watered and fed";
+        text = Say(Texts.Tended, pots);
 
         return null;
     }
 
-    private static string? Anomaly(BattleLogicWorld world, long? pot, int? kind, out string text)
+    private string? Anomaly(BattleLogicWorld world, long? pot, int? kind, out string text)
     {
         text = "";
 
-        if (kind is not (1 or 2 or 4)) return "pick pests, weeds or drought";
+        if (kind is not (1 or 2 or 4)) return Say(Texts.PickAnomaly);
 
         var hit = 0;
 
@@ -166,43 +177,43 @@ internal sealed class ModActions
             hit++;
         }
 
-        text = $"{(PlantAnomaly)kind.Value} on {hit} pots";
+        text = Say(kind == 1 ? Texts.PestsOn : kind == 2 ? Texts.WeedsOn : Texts.DroughtOn, hit);
 
-        return hit == 0 ? "no pot to hit" : null;
+        return hit == 0 ? Say(Texts.NoPotToHit) : null;
     }
 
-    private static string? FreeBuild(bool on, out string text)
+    private string? FreeBuild(bool on, out string text)
     {
         // The game's toggle flips the switch and shows its popup; it only runs when the switch is not already there.
         if (GmFreeBuild.Enabled != on) Ac_FreeBuildMenu_GmToggle.SendAction();
 
-        text = on ? "free build on" : "free build off";
+        text = Say(on ? Texts.FreeBuildOn : Texts.FreeBuildOff);
 
         return null;
     }
 
-    private static string? Exposure(BattleLogicWorld world, double? value, out string text)
+    private string? Exposure(BattleLogicWorld world, double? value, out string text)
     {
         text = "";
 
-        if (value is not { } amount) return "enter an amount";
+        if (value is not { } amount) return Say(Texts.EnterAmount);
 
         var explore = world._ExploreManager;
 
-        if (!explore.GmAddExposure((float)amount)) return "the game refused: no run under way, or exposure is locked";
+        if (!explore.GmAddExposure((float)amount)) return Say(Texts.ExposureRefused);
 
-        text = $"exposure {explore.CurExposure:0.#} of {explore.MaxExposure:0.#}";
+        text = Say(Texts.ExposureNow, explore.CurExposure.ToString("#,0.#", CultureInfo.InvariantCulture), explore.MaxExposure.ToString("#,0.#", CultureInfo.InvariantCulture));
 
         return null;
     }
 
-    private static string? Events(BattleLogicWorld world, long? only, Action<DynamicEventArgs, long> act, string what, bool openOnly, out string text)
+    private string? Events(BattleLogicWorld world, long? only, Action<DynamicEventArgs, long> act, Counted what, bool openOnly, out string text)
     {
         text = "";
 
         var events = world._DynamicEventManager?.CurrentArgsDict;
 
-        if (events == null) return "no events are running";
+        if (events == null) return Say(Texts.NoEvents);
 
         var picked = new List<(long Id, DynamicEventArgs Args)>();
 
@@ -218,12 +229,12 @@ internal sealed class ModActions
         // Each call can end its event and change the dictionary, so they run after the walk.
         foreach (var (id, args) in picked) act(args, id);
 
-        text = $"{picked.Count} events {what}";
+        text = Say(what, picked.Count);
 
-        return picked.Count == 0 ? (openOnly ? "no event is waiting on a choice" : "no events are running") : null;
+        return picked.Count == 0 ? Say(openOnly ? Texts.NoChoiceWaiting : Texts.NoEvents) : null;
     }
 
-    private static string? LoanClear(BattleLogicWorld world, out string text)
+    private string? LoanClear(BattleLogicWorld world, out string text)
     {
         var shark = world._LoanSharkManager;
 
@@ -231,7 +242,7 @@ internal sealed class ModActions
         shark.ClearRevenge();
         shark.ClearStalk();
         shark.ClearGnaw();
-        text = "loan shark settled, and revenge, stalking and gnawing cleared";
+        text = Say(Texts.LoanCleared);
 
         return null;
     }
@@ -243,11 +254,11 @@ internal sealed class ModActions
         return role == null ? null : AgentTools.GetAgentComponent<BuffComponent>(role);
     }
 
-    private static string? Debuffs(BattleLogicWorld world, out string text)
+    private string? Debuffs(BattleLogicWorld world, out string text)
     {
         text = "";
 
-        if (Buffs(world) is not { } buffs || GameSingleton.Existing<ConfigManager>() is not { } config) return "no survivor";
+        if (Buffs(world) is not { } buffs || GameSingleton.Existing<ConfigManager>() is not { } config) return Say(Texts.NoSurvivor);
 
         var ids = buffs.GetBuffConfigIds();
         var bad = new List<int>();
@@ -261,31 +272,31 @@ internal sealed class ModActions
 
         foreach (var id in bad) buffs.RemoveBuff(id);
 
-        text = $"{bad.Count} debuffs removed";
+        text = Say(Texts.DebuffsRemoved, bad.Count);
 
         return null;
     }
 
-    private static string? BuffRemove(BattleLogicWorld world, int buff, out string text)
+    private string? BuffRemove(BattleLogicWorld world, int buff, out string text)
     {
         text = "";
 
-        if (Buffs(world) is not { } buffs) return "no survivor";
+        if (Buffs(world) is not { } buffs) return Say(Texts.NoSurvivor);
 
         buffs.RemoveBuff(buff);
-        text = $"buff {buff} removed";
+        text = Say(Texts.BuffRemoved, buff);
 
         return null;
     }
 
     /// <summary>The companion and rescue lines' own state, read through their GM getters.</summary>
-    private static string? Snapshot(BattleLogicWorld world, out string text)
+    private string? Snapshot(BattleLogicWorld world, out string text)
     {
         var rescue = world._NeighborRescueManager;
         var girl = world._GirlCompanionManager;
         var lines = new StringBuilder();
 
-        void Line(string label, Func<object?> read)
+        void Line(Phrase label, Func<object?> read)
         {
             string shown;
 
@@ -298,32 +309,32 @@ internal sealed class ModActions
                 shown = "(" + ex.GetType().Name + ")";
             }
 
-            lines.Append(label).Append(": ").Append(shown).Append('\n');
+            lines.Append(JoinTexts.Label(_isChinese, label.Pick(_isChinese), shown)).Append('\n');
         }
 
         if (rescue != null)
         {
-            Line("Neighbor unlocked", () => rescue.GmIsUnlocked());
-            Line("Neighbor progress", () => $"{rescue.GmGetProgress()} / {rescue.GmGetProgressMax()}");
-            Line("Neighbor rescued", () => rescue.GmIsRescueCompleted());
-            Line("Neighbor crisis", () => rescue.GmGetActiveCrisisIndex());
-            Line("Neighbor crisis needs", () => rescue.GmGetCrisisRequiredCategory());
-            Line("Neighbor active rescue", () => rescue.GmGetActiveRescueId());
+            Line(Texts.NeighborUnlocked, () => rescue.GmIsUnlocked());
+            Line(Texts.NeighborProgress, () => $"{rescue.GmGetProgress()} / {rescue.GmGetProgressMax()}");
+            Line(Texts.NeighborRescued, () => rescue.GmIsRescueCompleted());
+            Line(Texts.NeighborCrisis, () => rescue.GmGetActiveCrisisIndex());
+            Line(Texts.NeighborCrisisNeeds, () => rescue.GmGetCrisisRequiredCategory());
+            Line(Texts.NeighborActiveRescue, () => rescue.GmGetActiveRescueId());
         }
 
         if (girl != null)
         {
-            Line("Companion unlocked", () => girl.GmIsUnlocked());
-            Line("Companion affinity", () => girl.GmGetAffinity());
-            Line("Companion survival tier", () => girl.GmGetSurvivalTier());
-            Line("Companion tier clock (s)", () => girl.GmGetTierAnchorSeconds());
-            Line("Companion wish", () => $"{girl.GmGetWishIndex()} (reveal pending: {girl.GmGetWishPendingReveal()})");
-            Line("Companion struggle", () => $"{girl.GmGetStruggleState()} x{girl.GmGetStruggleCount()}, deadline {girl.GmGetStruggleDeadlineSeconds()}s");
-            Line("Companion sends", () => $"{girl.GmGetConsecutiveSendDays()} days in a row, last day {girl.GmGetLastSendDay()}");
-            Line("Companion neglect clock (s)", () => girl.GmGetNeglectAnchorSeconds());
+            Line(Texts.CompanionUnlocked, () => girl.GmIsUnlocked());
+            Line(Texts.CompanionAffinity, () => girl.GmGetAffinity());
+            Line(Texts.CompanionTier, () => girl.GmGetSurvivalTier());
+            Line(Texts.CompanionTierClock, () => girl.GmGetTierAnchorSeconds());
+            Line(Texts.CompanionWish, () => Say(Texts.WishShown, girl.GmGetWishIndex(), girl.GmGetWishPendingReveal()));
+            Line(Texts.CompanionStruggle, () => Say(Texts.StruggleShown, girl.GmGetStruggleState(), girl.GmGetStruggleCount(), girl.GmGetStruggleDeadlineSeconds()));
+            Line(Texts.CompanionSends, () => Say(Texts.SendsShown, girl.GmGetConsecutiveSendDays(), girl.GmGetLastSendDay()));
+            Line(Texts.CompanionNeglectClock, () => girl.GmGetNeglectAnchorSeconds());
         }
 
-        text = lines.Length == 0 ? "no companion or rescue line in this save" : lines.ToString().TrimEnd();
+        text = lines.Length == 0 ? Say(Texts.NoCompanionLine) : lines.ToString().TrimEnd();
 
         return null;
     }
@@ -337,13 +348,13 @@ internal sealed class ModActions
     }
 
     /// <summary>Every food item anywhere (bags, storage, the floor) made as fresh as new.</summary>
-    private static string? Fresh(BattleLogicWorld world, out string text)
+    private string? Fresh(BattleLogicWorld world, out string text)
     {
         text = "";
 
         var cache = world._ItemManager?.OwnerCache;
 
-        if (cache == null || GameSingleton.Existing<ConfigManager>() is not { } config) return "no items loaded";
+        if (cache == null || GameSingleton.Existing<ConfigManager>() is not { } config) return Say(Texts.NoItems);
 
         var now = world._GameTimeManager.GetTotalSeconds() / 3600.0;
         var done = 0;
@@ -363,7 +374,7 @@ internal sealed class ModActions
             }
         }
 
-        text = $"{done} food stacks as fresh as new (an open bag may show the old freshness until it is reopened)";
+        text = Say(Texts.Freshened, done);
 
         return null;
     }
@@ -373,11 +384,11 @@ internal sealed class ModActions
     /// it: the survivor's cooking record (then its unlock notice), and the tool table's craft unlocks (which skip
     /// recipes the game marks unusable and show the game's unlock tip).
     /// </summary>
-    private static string? Recipes(BattleLogicWorld world, out string text)
+    private string? Recipes(BattleLogicWorld world, out string text)
     {
         text = "";
 
-        if (GameSingleton.Existing<ConfigManager>() is not { } config) return "the game tables are not loaded";
+        if (GameSingleton.Existing<ConfigManager>() is not { } config) return Say(Texts.TablesNotLoaded);
 
         var role = world._AgentManager?.GetLeadingRole();
         var record = role == null ? null : AgentTools.GetAgentComponent<CookingRecordComponent>(role);
@@ -403,9 +414,7 @@ internal sealed class ModActions
 
         if (blueprints.Count > 0) world._ToolTableManager.AddProductionCraftUnlocks(blueprints);
 
-        text = record == null
-            ? $"no survivor, so no cooking recipes. {blueprints.Count} blueprints unlocked at the workbench"
-            : $"{cooking} cooking recipes newly unlocked, and {blueprints.Count} blueprints unlocked at the workbench";
+        text = record == null ? Say(Texts.BlueprintsOnly, Number(blueprints.Count)) : Say(Texts.RecipesUnlocked, cooking, Number(blueprints.Count));
 
         return null;
     }
@@ -417,17 +426,17 @@ internal sealed class ModActions
 
         var hours = Freshness.HoursUntil(world._GameTimeManager.GetHour24(), hour);
 
-        if (hours == 0) return "pick an hour from 0 to 23";
+        if (hours == 0) return Say(Texts.PickHour);
 
-        if (_gm.Run("{\"msgHead\":132,\"Hours\":" + hours + "}") is { } error) return error;
+        if (_gm.Run("{\"msgHead\":132,\"Hours\":" + hours + "}", _isChinese) is { } error) return error;
 
-        text = $"{hours} hours on, to {hour:00}:00";
+        text = Say(Texts.SkippedTo, hours, $"{hour:00}:00");
 
         return null;
     }
 
     /// <summary>Every piece of furniture with durability set to its maximum, the way the game's door and window repair does it.</summary>
-    private static string? RepairAll(BattleLogicWorld world, out string text)
+    private string? RepairAll(BattleLogicWorld world, out string text)
     {
         int repaired = 0, all = 0;
 
@@ -445,13 +454,13 @@ internal sealed class ModActions
             repaired++;
         }
 
-        text = $"{repaired} of {all} pieces with durability repaired to full";
+        text = Say(Texts.Repaired, all, Number(repaired));
 
         return null;
     }
 
     /// <summary>What every container here holds, unsearched ones first, one per line as "id|config|searched|itemxcount,...".</summary>
-    private static string? Containers(BattleLogicWorld world, out string text)
+    private string? Containers(BattleLogicWorld world, out string text)
     {
         var items = world._ItemManager;
         var found = new List<(bool Searched, string Line)>();
@@ -481,14 +490,14 @@ internal sealed class ModActions
 
         text = string.Join("\n", found.OrderBy(f => f.Searched).Take(MaxContainers).Select(f => f.Line));
 
-        return found.Count == 0 ? "no container here holds anything" : null;
+        return found.Count == 0 ? Say(Texts.NoContainerHolds) : null;
     }
 
     /// <summary>
     /// The searched mark taken off every container that has it. The loot was rolled when the container was first
     /// opened and stays what it is now, so this brings back the unsearched marker, not new loot.
     /// </summary>
-    private static string? Unsearch(BattleLogicWorld world, out string text)
+    private string? Unsearch(BattleLogicWorld world, out string text)
     {
         var done = 0;
 
@@ -500,7 +509,7 @@ internal sealed class ModActions
             done++;
         }
 
-        text = $"{done} containers marked unsearched again (what is inside stays the same)";
+        text = Say(Texts.Unsearched, done);
 
         return null;
     }
@@ -509,13 +518,13 @@ internal sealed class ModActions
     /// Every armed trap with no catch gets one, through the game's catch roll and catch handling, so bait, the
     /// prey store and the HUD follow as if the hour had come. A trap whose room and bait give nothing keeps rolling nothing.
     /// </summary>
-    private static string? Traps(BattleLogicWorld world, out string text)
+    private string? Traps(BattleLogicWorld world, out string text)
     {
         text = "";
 
         var traps = world._TrapManager;
 
-        if (traps?._placedTraps == null) return "no traps in this save";
+        if (traps?._placedTraps == null) return Say(Texts.NoTraps);
 
         var hour = world._GameTimeManager.GetHour24();
         var waiting = new List<PlacedTrap>();
@@ -538,44 +547,44 @@ internal sealed class ModActions
             }
         }
 
-        text = waiting.Count == 0 ? "no armed trap is waiting for a catch (a trap needs bait to be armed)" : $"{caught} of {waiting.Count} armed traps caught something";
+        text = waiting.Count == 0 ? Say(Texts.NoArmedTrap) : Say(Texts.TrapsCaught, waiting.Count, Number(caught));
 
         return null;
     }
 
     /// <summary>The neighbour's basket comes home now with what she sends, through the game's early return.</summary>
-    private static string? Basket(BattleLogicWorld world, out string text)
+    private string? Basket(BattleLogicWorld world, out string text)
     {
         text = "";
 
         var returns = world._NeighborBasketReturnManager;
 
-        if (returns == null || !returns.IsBasketBusy()) return "the basket is not away";
+        if (returns == null || !returns.IsBasketBusy()) return Say(Texts.BasketNotAway);
 
         returns.ForceReturnNow();
-        text = "the basket is on its way back";
+        text = Say(Texts.BasketComing);
 
         return null;
     }
 
     /// <summary>A test toast: the game's short text (which Notifications turns into a toast), or one through Exiled's Toolkit.</summary>
-    private static string? Toast(string? kind, string? said, out string text)
+    private string? Toast(string? kind, string? said, out string text)
     {
         text = "";
 
-        var words = string.IsNullOrWhiteSpace(said) ? "Cheat Menu test toast" : said!.Trim();
+        var words = string.IsNullOrWhiteSpace(said) ? Texts.TestToast.Pick(GameLanguage.IsChinese()) : said!.Trim();
 
         if (kind == "game")
         {
             Ac_PopText_AddPopText.SendAction(words);
-            text = "sent as the game's short text";
+            text = Say(Texts.SentAsShortText);
 
             return null;
         }
 
-        if (ToolkitToast(words, kind).IsNone) return "Exiled's Toolkit did not show it";
+        if (ToolkitToast(words, kind).IsNone) return Say(Texts.ToastNotShown);
 
-        text = "sent through Exiled's Toolkit";
+        text = Say(Texts.SentThroughToolkit);
 
         return null;
     }
@@ -614,7 +623,7 @@ internal sealed class ModActions
             _log("could not read the BepInEx log for the health page: " + ex.Message);
         }
 
-        text = ModHealth.Report(plugins, errors);
+        text = ModHealth.Report(plugins, errors, _isChinese);
 
         return null;
     }
@@ -674,20 +683,20 @@ internal sealed class ModActions
     /// Planning Points change by what the levels cost. The game's purchase is not called: it only goes up one
     /// level at a time and reports each purchase online.
     /// </summary>
-    private static string? LoopReward(BattleLogicWorld world, int talent, int level, bool pay, out string text)
+    private string? LoopReward(BattleLogicWorld world, int talent, int level, bool pay, out string text)
     {
         text = "";
 
-        if (TalentsOf(world) is not { } talents || Buffs(world) is not { } buffs) return "no survivor";
+        if (TalentsOf(world) is not { } talents || Buffs(world) is not { } buffs) return Say(Texts.NoSurvivor);
 
-        if (!RewardRows(world).TryGetValue(talent, out var reward)) return "not a loop reward";
+        if (!RewardRows(world).TryGetValue(talent, out var reward)) return Say(Texts.NotLoopReward);
 
         var faith = world._FaithManager;
-        var plan = LoopRewards.Plan(reward.Current, level, reward.Costs, pay, faith?.GetFaithPoint() ?? 0);
+        var plan = LoopRewards.Plan(reward.Current, level, reward.Costs, pay, faith?.GetFaithPoint() ?? 0, _isChinese);
 
         if (plan.Error != null) return plan.Error;
 
-        if (plan.Points != 0 && (faith == null || !faith.AddFaithPoint(plan.Points, "Generic"))) return "the game would not change the Planning Points";
+        if (plan.Points != 0 && (faith == null || !faith.AddFaithPoint(plan.Points, "Generic"))) return Say(Texts.PointsRefused);
 
         LoopRewards.SetLevel(new Survivor(talents, buffs), talent, reward.Current, level);
 
@@ -700,7 +709,7 @@ internal sealed class ModActions
 
         if (level == 0 && saved?.BuffRefreshApplied != null) saved.BuffRefreshApplied.Remove(talent);
 
-        text = LoopRewards.Done(reward.Name, reward.Current, level, plan.Points);
+        text = LoopRewards.Done(reward.Name, reward.Current, level, plan.Points, _isChinese);
 
         return null;
     }
@@ -729,13 +738,13 @@ internal sealed class ModActions
 
         RewardScreenPatch.Install(_hooks);
 
-        if (!RewardScreenPatch.IsHooked) return "the screen's close could not be hooked, and closing it would end the run";
+        if (!RewardScreenPatch.IsHooked) return Say(Texts.CloseNotHooked);
 
-        if (TalentsOf(world) is null || Buffs(world) is not { } buffs || GameSingleton.Existing<ConfigManager>() is not { } config) return "no survivor";
+        if (TalentsOf(world) is null || Buffs(world) is not { } buffs || GameSingleton.Existing<ConfigManager>() is not { } config) return Say(Texts.NoSurvivor);
 
         _rewardsAtOpen = RewardRows(world).ToDictionary(r => r.Key, r => new LoopRewards.Owned(r.Value.Current, HasLevelBuff(config, buffs, r.Key, r.Value.Current)));
         Ac_RebirthUpgrade_Open.SendAction(BattleResult.GameDayEnd, "", RewardScreenPatch.MidRun);
-        text = "loop reward screen open";
+        text = Say(Texts.RewardScreenOpen);
 
         return null;
     }
@@ -777,7 +786,7 @@ internal sealed class ModActions
     }
 
     /// <summary>A live picker's choices as a JSON array of [id, label].</summary>
-    private static string? List(BattleLogicWorld world, string? of, out string text)
+    private string? List(BattleLogicWorld world, string? of, out string text)
     {
         var json = new StringBuilder("[");
 
@@ -952,7 +961,7 @@ internal sealed class ModActions
             default:
                 text = "";
 
-                return "nothing to list";
+                return Say(Texts.NothingToList);
         }
 
         text = json.Append(']').ToString();
