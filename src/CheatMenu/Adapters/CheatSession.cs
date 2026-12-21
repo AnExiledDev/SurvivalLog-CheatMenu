@@ -108,9 +108,9 @@ internal sealed class CheatSession
             return;
         }
 
-        var state = "{\"inGame\":" + (GmBridge.IsInGame ? "true" : "false") +
+        var state = "{\"inGame\":" + JsonBool(GmBridge.IsInGame) +
                     ",\"save\":" + _saves.Id +
-                    ",\"chinese\":" + (GameLanguage.IsChinese() ? "true" : "false") +
+                    ",\"chinese\":" + JsonBool(GameLanguage.IsChinese()) +
                     ",\"key\":" + JsText.Literal(Key == KeyCode.None ? "" : Key.ToString()) +
                     ",\"flags\":" + _flags.Json() +
                     ",\"holds\":" + _holds.Json() +
@@ -219,4 +219,6 @@ internal sealed class CheatSession
     }
 
     private void Switches() => _page.Flags(_flags.Json(), _holds.Json());
+
+    private static string JsonBool(bool value) => value ? "true" : "false";
 }

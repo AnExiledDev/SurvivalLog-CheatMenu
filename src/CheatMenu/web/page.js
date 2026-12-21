@@ -33,6 +33,7 @@
   const $ = (s, el) => (el || root).querySelector(s);
   const $$ = (s, el) => Array.from((el || root).querySelectorAll(s));
   const HAN = /[\u4e00-\u9fff]/;
+  const CHINESE = '\u4e2d\u6587'; // text-rules: the switch names Chinese in Chinese, whatever the menu's language
   const h = (html) => {
     const t = document.createElement('template');
 
@@ -40,11 +41,13 @@
 
     const el = t.content.firstChild;
 
-    if (state.lang === 'zh' || HAN.test(html)) localize(el);
+    if (translated() || HAN.test(html)) localize(el);
 
     return el;
   };
   const tr = (s) => L.tr(s, state.lang);
+  // Whether the menu's language has words to put in: Chinese, or English while a translation is in use.
+  const translated = () => L.hasWords(state.lang);
 
   // Puts every text and tooltip under el in the menu's language. Each keeps its English, so switching back works.
   // The game log (data-nolang) stays as the game wrote it.
@@ -151,7 +154,7 @@
       <div class="brand"><div class="mark">CHEAT<span>/</span>MENU</div><div class="sub"><span>Cheat and developer menu</span></div></div>
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" placeholder="Find any cheat or tool..." autocomplete="off"><kbd>Ctrl K</kbd></label>
       <div class="lamp" title="The game reports cheat evidence to its developer"><i></i><div><b>Telemetry on</b><span>the game reports cheat use</span></div></div>
-      <button class="lang" id="lang" title="Switch between English and Chinese"><b data-l="en">EN</b><b data-l="zh">中文</b></button>
+      <button class="lang" id="lang" title="Switch between English and Chinese"><b data-l="en">EN</b><b data-l="zh">${CHINESE}</b></button>
       <button class="x" id="close" title="Close"><span id="keyname"></span> <span>X</span></button>
     </header>
     <nav id="rail"></nav>
@@ -214,7 +217,7 @@
       const t = TABS.find((x) => x.id === a.tab);
       let g = t.groups.find((x) => x.t === a.group);
 
-      if (!g) { g = { t: a.group, zh: a.zh || '', rows: [], note: a.note, warn: a.warn }; t.groups.push(g); }
+      if (!g) { g = { t: a.group, rows: [], note: a.note, warn: a.warn }; t.groups.push(g); }
       g.rows.push(Object.assign({ b: 'Run', v: 0, u: '' }, a.row));
     });
     TABS.forEach((t) => {
@@ -252,7 +255,7 @@
 
     li.className = kind || '';
     li.innerHTML = `<time>${t}</time><span class="tg">${tag}</span> ${esc(msg)}`;
-    if (state.lang === 'zh' || HAN.test(msg)) localize(li);
+    if (translated() || HAN.test(msg)) localize(li);
     list.prepend(li);
     while (list.children.length > 120) list.lastChild.remove();
   }
@@ -592,7 +595,7 @@
     if (rail.children.length) return paintRailCounts();
 
     rail.innerHTML = TABS.map((t, i) => `${t.id === 'saves' || t.id === 'changes' ? '<div class="railsep"></div>' : ''}<button class="tab${t.danger ? ' danger' : ''}${t.id === state.tab ? ' on' : ''}" data-tab="${t.id}"><span class="k">${i < 10 ? (i + 1) % 10 : ''}</span><svg viewBox="0 0 24 24">${window.TAB_ICONS[t.id]}</svg><span class="t">${t.name}</span><span class="n">${countTools(t) || ''}</span></button>`).join('');
-    if (state.lang === 'zh') localize(rail);
+    if (translated()) localize(rail);
   }
 
   function paintRailCounts() {
@@ -807,7 +810,7 @@
     const t = document.createElement('template');
 
     t.innerHTML = html;
-    if (state.lang === 'zh' || HAN.test(html)) localize(t.content);
+    if (translated() || HAN.test(html)) localize(t.content);
 
     return t.content;
   }
@@ -2080,7 +2083,7 @@
         }).join('')}</section>`;
       });
       out.innerHTML = html;
-      if (state.lang === 'zh' || HAN.test(html)) localize(out);
+      if (translated() || HAN.test(html)) localize(out);
     };
 
     out.onclick = (e) => {
@@ -2138,7 +2141,7 @@
     if (vitalsWas === state.lang + html) return;
     vitalsWas = state.lang + html;
     $('#vitals').innerHTML = html;
-    if (state.lang === 'zh') localize($('#vitals'));
+    if (translated()) localize($('#vitals'));
   }
 
   // ---------- search ----------
@@ -2146,7 +2149,7 @@
 
   // Each row's searchable words, worked out once per language.
   function hayOf(r, g) {
-    if (!r.__hay || r.__hay.lang !== state.lang) r.__hay = { lang: state.lang, text: (r.l + ' ' + (r.d || '') + ' ' + g.t + ' ' + g.zh + ' ' + r.ref.join(' ') + (state.lang === 'zh' ? ' ' + tr(r.l) + ' ' + tr(r.d || '') : '')).toLowerCase() };
+    if (!r.__hay || r.__hay.lang !== state.lang) r.__hay = { lang: state.lang, text: (r.l + ' ' + (r.d || '') + ' ' + g.t + ' ' + r.ref.join(' ') + (translated() ? ' ' + tr(g.t) + ' ' + tr(r.l) + ' ' + tr(r.d || '') : '')).toLowerCase() };
 
     return r.__hay.text;
   }
@@ -2315,11 +2318,15 @@
     return L.startLang(saved, chinese);
   }
 
+  // While the game uses a translation pack, the words are in that language and the switch is hidden.
   function setLang(lang, game) {
-    state.lang = lang;
+    const pack = L.hasWords('en');
+
+    state.lang = pack ? 'en' : lang;
+    $('#lang').style.display = pack ? 'none' : '';
     if (game) state.gameLang = game;
-    try { window.localStorage.setItem(LANG_KEY, JSON.stringify({ game: state.gameLang, lang })); } catch (e) { /* no storage: the switch lasts this session */ }
-    $$('#lang b').forEach((b) => b.classList.toggle('on', b.dataset.l === lang));
+    try { window.localStorage.setItem(LANG_KEY, JSON.stringify({ game: state.gameLang, lang: state.lang })); } catch (e) { /* no storage: the switch lasts this session */ }
+    $$('#lang b').forEach((b) => b.classList.toggle('on', b.dataset.l === state.lang));
     $('#rail').innerHTML = '';
     dropViews();
     localize(root);
@@ -2327,19 +2334,13 @@
   }
 
   TABS.push(
-    { id: 'changes', name: 'Changes', title: 'Changes & Presets', zh: '变更与预设', page: 'changes', blurb: 'Every change you made, with what it was before. Undo one, save a set as a preset, or go back to before you cheated.', groups: [] },
-    { id: 'modtests', name: 'Mod tests', zh: '模组测试', page: 'modtests', blurb: 'Test cheats other mods add, to check their features quickly. Each mod adds its own.', groups: [] },
-    { id: 'index', name: 'Game index', zh: '内置目录', page: 'index', blurb: 'Every built-in GM tool in game build 1.2.24330, read off the game code, and where each one is in this menu. Panel commands run from here with their fields.', groups: [] }
+    { id: 'changes', name: 'Changes', title: 'Changes & Presets', page: 'changes', blurb: 'Every change you made, with what it was before. Undo one, save a set as a preset, or go back to before you cheated.', groups: [] },
+    { id: 'modtests', name: 'Mod tests', page: 'modtests', blurb: 'Test cheats other mods add, to check their features quickly. Each mod adds its own.', groups: [] },
+    { id: 'index', name: 'Game index', page: 'index', blurb: 'Every built-in GM tool in game build 1.2.24330, read off the game code, and where each one is in this menu. Panel commands run from here with their fields.', groups: [] }
   );
   window.TAB_ICONS.changes = '<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4M12 8v4l3 2"/>';
   window.TAB_ICONS.modtests = '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>';
   window.TAB_ICONS.index = '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>';
-
-  window.ZH = window.ZH || {};
-  TABS.forEach((t) => {
-    [t.name, t.title].forEach((n) => { if (n && t.zh && !(n in window.ZH)) window.ZH[n] = t.zh; });
-    t.groups.forEach((g) => { if (g.t && g.zh && !(g.t in window.ZH)) window.ZH[g.t] = g.zh; });
-  });
 
   (document.body || document.documentElement).appendChild(host);
   wire();
@@ -2360,8 +2361,11 @@
         log(`Cheat Menu is ready. Built-in GM tools: ${CATALOG.length}`, 'mod');
       }
       const game = st.chinese ? 'zh' : 'en';
+      const words = window.__slcheatmenuWords;
 
       if (state.gameLang !== game) setLang(startLang(st.chinese), game);
+      else if (state.words !== words) setLang(state.lang);
+      state.words = words;
       state.open = true;
       host.style.display = 'block';
       fitStage();

@@ -290,14 +290,14 @@
   // s: G game, E editor or dev build only, X listed in the game's command table but never handled in this build.
   window.ADD = [
     { tab: 'survivor', group: 'Buffs and symptoms', row: { k: 'sel', l: 'Set any attribute', s: 'G', d: 'Any AttrName to any value (ChangeAttr), not just the five bars.', o: ['Satiety', 'Morale', 'Stamina', 'Health', 'Vitality', 'MoveSpeed_Ratio', 'Efficiency'], b: 'Set' } },
-    { tab: 'items', group: 'Bag', zh: '背包', row: { k: 'btn', l: "Empty the survivor's bag", s: 'G', d: 'Deletes everything the survivor carries.', b: 'Empty', red: true } },
+    { tab: 'items', group: 'Bag', row: { k: 'btn', l: "Empty the survivor's bag", s: 'G', d: 'Deletes everything the survivor carries.', b: 'Empty', red: true } },
     { tab: 'money', group: 'Pre-disaster shopping', row: { k: 'btn', l: 'Show shops and loot here', s: 'G', d: 'Lists every shop, container and ground loot on this map point, with prices.', b: 'Show' } },
     { tab: 'money', group: 'Pre-disaster shopping', row: { k: 'num', l: 'Buy one item', s: 'G', d: 'From a shop on this map point. It\'s free, and the GM ledger keeps a record.', v: 1203, u: 'item', b: 'Buy' } },
     { tab: 'money', group: 'Pre-disaster shopping', row: { k: 'num', l: 'Buy one piece of furniture', s: 'G', d: 'From the furniture shop.', v: 3001, u: 'id', b: 'Buy' } },
     { tab: 'money', group: 'Pre-disaster shopping', row: { k: 'num', l: 'Grant an item', s: 'G', d: 'Puts it straight into the bag or the car trunk, using the pre-disaster rules.', v: 1203, u: 'item', b: 'Grant' } },
     { tab: 'money', group: 'Pre-disaster shopping', row: { k: 'btn', l: 'Search one container', s: 'G', d: 'Uses the game\'s search roll on the chosen container.', b: 'Search' } },
     { tab: 'money', group: 'Pre-disaster shopping', row: { k: 'btn', l: 'Search this whole scene', s: 'G', d: 'Every container in the current scene.', b: 'Search' } },
-    { tab: 'farm', group: 'Robot planner', zh: '机器人排班', row: { k: 'btn', l: 'Plan the robots\' jobs', s: 'G', d: 'Runs the job planner now and shows its plan.', b: 'Plan' } },
+    { tab: 'farm', group: 'Robot planner', row: { k: 'btn', l: 'Plan the robots\' jobs', s: 'G', d: 'Runs the job planner now and shows its plan.', b: 'Plan' } },
     { tab: 'farm', group: 'Robot planner', row: { k: 'btn', l: 'Show job claims', s: 'G', d: 'Shows which robot has which job.', b: 'Show' } },
     { tab: 'farm', group: 'Robot planner', row: { k: 'btn', l: 'Mark work as dirty', s: 'G', d: 'Makes the robots plan their jobs again right away.', b: 'Mark' } },
     { tab: 'farm', group: 'Robot planner', row: { k: 'btn', l: 'Release job claims', s: 'G', d: '', b: 'Release' } },
@@ -309,12 +309,12 @@
     { tab: 'debug', group: 'Inspectors', row: { k: 'btn', l: 'Character behaviour', s: 'G', d: 'What each character is deciding to do.', b: 'Show' } },
     { tab: 'debug', group: 'Inspectors', row: { k: 'btn', l: 'Sense test', s: 'G', d: 'What the survivor can see, hear and smell right now.', b: 'Show' } },
     { tab: 'debug', group: 'Inspectors', row: { k: 'btn', l: 'Diagnose a condition set', s: 'G', d: 'Why an event or achievement condition passes or fails.', b: 'Check' } },
-    { tab: 'debug', group: 'UI actions', zh: 'UI 动作', row: { k: 'btn', l: 'List UI action types', s: 'G', d: 'Every action the game\'s UI knows.', b: 'List' } },
+    { tab: 'debug', group: 'UI actions', row: { k: 'btn', l: 'List UI action types', s: 'G', d: 'Every action the game\'s UI knows.', b: 'List' } },
     { tab: 'debug', group: 'UI actions', row: { k: 'num', l: 'Dispatch a UI action', s: 'G', d: 'Sends any of them by type (L1 dispatch).', v: 0, u: 'type', b: 'Send' } },
     { tab: 'debug', group: 'UI actions', row: { k: 'btn', l: 'UI permissions', s: 'G', d: 'Turns UI permission flags on or off.', b: 'Edit' } },
     { tab: 'debug', group: 'Logs', row: { k: 'btn', l: 'Flush the PlayMode log', s: 'E', d: 'Editor only.', b: 'Flush' } },
     { tab: 'debug', group: 'Logs', row: { k: 'sel', l: 'Scene: switch the main menu scene', s: 'G', d: 'Only a preview. The main menu picks its scene again when the game restarts.', o: ['Rooftop', 'Street', 'Apartment'], b: 'Switch' } },
-    { tab: 'debug', group: 'Not wired in this build', zh: '未接线', warn: false, note: 'These are in the game\'s command table, but nothing handles them in build 1.2.24330. Listed so nothing is hidden.', row: { k: 'btn', l: 'Add an aura', s: 'X', d: 'S2C_AddAura (11).', b: 'Run' } },
+    { tab: 'debug', group: 'Not wired in this build', warn: false, note: 'These are in the game\'s command table, but nothing handles them in build 1.2.24330. Listed so nothing is hidden.', row: { k: 'btn', l: 'Add an aura', s: 'X', d: 'S2C_AddAura (11).', b: 'Run' } },
     { tab: 'debug', group: 'Not wired in this build', row: { k: 'btn', l: 'Remove an aura', s: 'X', d: 'S2C_RemoveAura (12).', b: 'Run' } },
     { tab: 'debug', group: 'Not wired in this build', row: { k: 'btn', l: 'Add DJ', s: 'X', d: 'S2C_AddDj (15).', b: 'Run' } }
   ];

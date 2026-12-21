@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.13
+
+- Made for Survival Log 1.2.24510. Needs Exiled's Toolkit 0.36.1 or newer.
+- Cleaned up how the mod keeps its text, so it can be translated.
+
 ## 0.4.12
 
 - The item spawner has the 20 items added in 1.2.24510: the Husbandry Guide, the Gomoku, Reversi and Tank Duel cartridges, and the dead baby animals.

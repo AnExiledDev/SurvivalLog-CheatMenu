@@ -1,4 +1,5 @@
 using System;
+using ExiledToolkit.Kit;
 
 namespace CheatMenu.Core;
 
@@ -23,33 +24,34 @@ public static class ListLabels
     /// <param name="isHidden">The game keeps the buff off the survivor's buff list.</param>
     public static string Buff(string? name, bool isGood, bool isHidden, bool isChinese)
     {
-        var label = (name ?? Say(isChinese, "Unnamed buff", "未命名状态")) + " - " + (isGood ? Say(isChinese, "good", "增益") : Say(isChinese, "bad", "减益"));
+        var label = (name ?? Texts.UnnamedBuff.Pick(isChinese)) + " - " + (isGood ? Texts.Good : Texts.Bad).Pick(isChinese);
 
-        return isHidden ? label + Say(isChinese, ", hidden", "，隐藏") : label;
+        return isHidden ? Texts.Hidden.Say(isChinese, label) : label;
     }
 
     /// <param name="plant">The plant's name, or null when the pot has none planted or its table row has no name.</param>
     /// <param name="plantId">The pot's plant config id; 0 is an empty pot.</param>
     public static string Pot(string? plant, int plantId, Plant state, bool isChinese)
     {
-        if (plantId == 0) return Say(isChinese, "Empty pot", "空种植盆");
+        if (plantId == 0) return Texts.EmptyPot.Pick(isChinese);
 
-        return (plant ?? Say(isChinese, "Plant ", "植物 ") + plantId) + " - " + State(state, isChinese);
+        return (plant ?? Texts.PlantNumber.Say(isChinese, plantId)) + " - " + State(state).Pick(isChinese);
     }
 
     /// <param name="configId">The furniture's kind, shown when its table row has no name.</param>
-    public static string Furniture(string? name, int configId, bool isChinese) => name ?? Say(isChinese, "Furniture kind ", "家具种类 ") + configId;
+    public static string Furniture(string? name, int configId, bool isChinese) => name ?? Texts.FurnitureKind.Say(isChinese, configId);
 
     /// <param name="isWaiting">The event is waiting for the player to choose an answer.</param>
     public static string Event(string? name, int eventId, bool isWaiting, bool isChinese)
     {
-        var label = name ?? Say(isChinese, "Event ", "事件 ") + eventId;
+        var label = name ?? Texts.EventNumber.Say(isChinese, eventId);
 
-        return isWaiting ? label + Say(isChinese, " - waiting on a choice", " - 等待选择") : label;
+        return isWaiting ? Texts.WaitingOnChoice.Say(isChinese, label) : label;
     }
 
     /// <summary>A table row's name, or what it is and its id when the row has no name.</summary>
-    public static string Named(string? name, string what, string whatChinese, long id, bool isChinese) => name ?? Say(isChinese, what, whatChinese) + " " + id;
+    /// <param name="numbered">What the row is, with a slot for its id, such as <see cref="Texts.ItemNumber"/>.</param>
+    public static string Named(string? name, Phrase numbered, long id, bool isChinese) => name ?? numbered.Say(isChinese, id);
 
     /// <summary>A game text on one line: its markup and line breaks gone, cut to at most <paramref name="max"/> characters.</summary>
     public static string Snippet(string? text, int max)
@@ -68,7 +70,7 @@ public static class ListLabels
     {
         var body = Snippet(content, 64);
 
-        if (body.Length == 0) body = Say(isChinese, "Text", "短信") + " " + smsId;
+        if (body.Length == 0) body = Texts.TextNumber.Say(isChinese, smsId);
 
         return sender == null ? body : sender + ": " + body;
     }
@@ -76,28 +78,26 @@ public static class ListLabels
     /// <param name="kind">The game's RobotKind: 1 tidying, 2 planting, 3 repair.</param>
     public static string Robot(string? name, int kind, bool isChinese)
     {
-        var job = kind switch
+        Phrase? job = kind switch
         {
-            1 => Say(isChinese, "tidying", "整理"),
-            2 => Say(isChinese, "planting", "种植"),
-            3 => Say(isChinese, "repair", "维修"),
+            1 => Texts.Tidying,
+            2 => Texts.Planting,
+            3 => Texts.Repair,
             _ => null,
         };
-        var label = name ?? Say(isChinese, "Robot", "机器人");
+        var label = name ?? Texts.Robot.Pick(isChinese);
 
-        return job == null ? label : label + " - " + job;
+        return job == null ? label : label + " - " + job.Value.Pick(isChinese);
     }
 
     private static readonly System.Text.RegularExpressions.Regex Markup = new(@"<[^>]*>|\{[^}]*\}");
 
-    private static string State(Plant state, bool isChinese) => state switch
+    private static Phrase State(Plant state) => state switch
     {
-        Plant.Growing => Say(isChinese, "growing", "生长中"),
-        Plant.Mature => Say(isChinese, "ripe", "成熟"),
-        Plant.Withered => Say(isChinese, "withered", "枯萎"),
-        Plant.Poor => Say(isChinese, "poor", "劣质"),
-        _ => Say(isChinese, "not growing", "未生长"),
+        Plant.Growing => Texts.Growing,
+        Plant.Mature => Texts.Ripe,
+        Plant.Withered => Texts.Withered,
+        Plant.Poor => Texts.Poor,
+        _ => Texts.NotGrowing,
     };
-
-    private static string Say(bool isChinese, string english, string chinese) => isChinese ? chinese : english;
 }

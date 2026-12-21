@@ -10,5 +10,5 @@ public static class RewardScreenModes
     /// The text for the screen's "start the next loop" button, or null to keep the game's. Opened by the menu
     /// mid-run, that button only closes the screen, so it says so. Opened by the game, it really starts the next loop.
     /// </summary>
-    public static string? CloseLabel(int openMode, bool isChinese) => openMode == MidRun ? (isChinese ? "关闭" : "Close") : null;
+    public static string? CloseLabel(int openMode, bool isChinese) => openMode == MidRun ? Texts.Close.Pick(isChinese) : null;
 }

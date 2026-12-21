@@ -20,6 +20,7 @@ internal sealed class WebPage
     private readonly Assembly _assembly;
     private readonly Action<string> _log;
     private readonly ExiledToolkit.Web.WebPage _page;
+    private readonly WordsDue _words = new(_ => MenuTexts.Words.ScriptForBoth());
     private string? _script;
 
     public WebPage(Assembly assembly, Action<string> log)
@@ -32,16 +33,28 @@ internal sealed class WebPage
     public void KeepInstalled(float now) => _page.KeepInstalled(now);
 
     /// <summary>
-    /// The panel is its style and twelve files joined (<see cref="PageBundle"/>), so it is sent as one script here
-    /// rather than by the Toolkit's install, which only joins files as they are.
+    /// The panel is its style and eleven files joined (<see cref="PageBundle"/>), so it is sent as one script here
+    /// rather than by the Toolkit's install, which only joins files as they are. Its words go first, since the panel
+    /// puts its text in the menu's language as it builds.
     /// </summary>
     public void Install()
     {
-        if (_page.Run(Script())) _log("panel script sent to the web UI");
+        _words.Forget();
+        if (_page.Run(_words.Take(false) + Script())) _log("panel script sent to the web UI");
+        else _words.Forget();
     }
 
+    /// <summary>Opens the panel. Its words go first again when a translation pack was loaded since they were sent.</summary>
     /// <param name="stateJson">{ inGame, chinese, key, flags, holds, presets }</param>
-    public bool Open(string stateJson) => _page.Call($"open({stateJson})");
+    public bool Open(string stateJson)
+    {
+        var words = _words.Take(false);
+        var sent = _page.Call(words + $"open({stateJson})");
+
+        if (!sent && words.Length > 0) _words.Forget();
+
+        return sent;
+    }
 
     public void Close() => _page.Call("close()");
 

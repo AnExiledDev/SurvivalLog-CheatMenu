@@ -163,7 +163,7 @@ internal sealed class Holds
             var eventId = pair.Value.EventId;
             var row = config?._Config_Event_Dict is { } table && table.TryGetValue(eventId, out var found) ? found : null;
 
-            picked.Add((pair.Key, ListLabels.Named(ModActions.GameName(config, row?._Name_k__BackingField, row?._Name_Local_k__BackingField), "Event", "事件", eventId, isChinese)));
+            picked.Add((pair.Key, ListLabels.Named(ModActions.GameName(config, row?._Name_k__BackingField, row?._Name_Local_k__BackingField), Texts.EventNumber, eventId, isChinese)));
         }
 
         if (picked.Count == 0) return only == null ? "no events are running" : "that event is no longer running";

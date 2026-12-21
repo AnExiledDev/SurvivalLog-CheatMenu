@@ -299,20 +299,36 @@
     return readName(msg) + (text ? ': ' + text : '');
   }
 
-  // The menu shows one language. English drops the game's Chinese names written in brackets; Chinese looks each
-  // piece of text up in the menu's own table (zh.js), then the game's (gamedata.js). "Name (id ...)" keeps its
-  // bracket and translates the name. Text with no entry stays as it is.
+  // The menu shows one language. The plugin sends its words (Core/MenuTexts.cs) as window.__slcheatmenuWords, with
+  // the lines for "en" and for "zh", each keyed by the English the page is written in. "en" is empty unless a
+  // translation is in use. Each piece of text is looked up in the words for the menu's language, then, for Chinese,
+  // in the game's names (gamedata.js). "Name (id ...)" keeps its bracket and translates the name. English drops the
+  // game's Chinese names written in brackets. Text with no entry stays as it is.
   const HAN = /[\u4e00-\u9fff]/;
   const ZH_BRACKET = / ?[(\uff08][^()\uff08\uff09]*[\u4e00-\u9fff][^()\uff08\uff09]*[)\uff09]/g;
 
-  function zhOf(s) {
-    const own = window.ZH || {};
-    const game = window.GAMEZH || {};
+  const wordsIn = (lang) => (window.__slcheatmenuWords || {})[lang] || {};
+
+  // Whether this language has anything to look up: Chinese always, English only while a translation is in use.
+  function hasWords(lang) {
+    if (lang === 'zh') return true;
+
+    const own = wordsIn(lang);
+
+    for (const k in own) if (has(own, k)) return true;
+
+    return false;
+  }
+
+  function wordOf(s, lang) {
+    const own = wordsIn(lang);
+    const game = lang === 'zh' ? window.GAMEZH || {} : {};
 
     if (has(own, s)) return own[s];
     if (has(game, s)) return game[s];
 
-    const known = (x) => zhOf(x) !== x;
+    const of = (x) => wordOf(x, lang);
+    const known = (x) => of(x) !== x;
 
     // "Name - what it is (id)" from the pickers: each piece on its own, once the name is known. The longest known
     // name wins, since some of the game's names have " - " in them.
@@ -322,44 +338,45 @@
       for (let i = parts.length - 1; i > 0; i--) {
         const name = parts.slice(0, i).join(' - ');
 
-        if (known(name)) return [name].concat(parts.slice(i)).map(zhOf).join(' - ');
+        if (known(name)) return [name].concat(parts.slice(i)).map(of).join(' - ');
       }
     }
 
     const m = s.match(/^(.+?) \((.*)\)$/);
 
-    if (m && known(m[1])) return zhOf(m[1]) + ' (' + m[2].replace(/\bhp\b/, '\u751f\u547d').replace(/\battack\b/, '\u653b\u51fb') + ')';
+    if (m && known(m[1])) return of(m[1]) + ' (' + m[2].replace(/\bhp\b/, () => of('hp')).replace(/\battack\b/, () => of('attack')) + ')';
 
     // A name with its own brackets, then the id: "Creative Cook (Medium) (31351)".
     const last = s.match(/^(.+) \(([^()]*)\)$/);
 
-    if (last && known(last[1])) return zhOf(last[1]) + ' (' + last[2] + ')';
+    if (last && known(last[1])) return of(last[1]) + ' (' + last[2] + ')';
     // "Tab > Row" is two names; "Panel command 12" is a name and a number; "5 Ending line 1" is a number first.
-    if (s.indexOf(' > ') > 0) return s.split(' > ').map(zhOf).join(' > ');
+    if (s.indexOf(' > ') > 0) return s.split(' > ').map(of).join(' > ');
 
     const n = s.match(/^(.+) (\d+)$/);
 
-    if (n && known(n[1])) return zhOf(n[1]) + ' ' + n[2];
+    if (n && known(n[1])) return of(n[1]) + ' ' + n[2];
 
     const lead = s.match(/^(\d+) (.+)$/);
 
-    if (lead && known(lead[2])) return lead[1] + ' ' + zhOf(lead[2]);
+    if (lead && known(lead[2])) return lead[1] + ' ' + of(lead[2]);
 
     return s;
   }
 
   function tr(s, lang) {
     if (typeof s !== 'string' || !s.trim()) return s;
-    if (lang !== 'zh') return HAN.test(s) ? s.replace(ZH_BRACKET, '') : s;
+    if (lang !== 'zh' && HAN.test(s)) s = s.replace(ZH_BRACKET, '');
+    if (!hasWords(lang)) return s;
 
     const core = s.trim();
     const at = s.indexOf(core);
-    let out = zhOf(core);
+    let out = wordOf(core, lang);
 
-    // The table is keyed by the English as shown, without the game's Chinese name in brackets.
+    // The words are keyed by the English as shown, without the game's Chinese name in brackets.
     if (out === core && HAN.test(core)) {
       const en = core.replace(ZH_BRACKET, '');
-      const z = zhOf(en);
+      const z = wordOf(en, lang);
 
       if (z !== en) out = z;
     }
@@ -450,5 +467,5 @@
       .map((x) => x.it);
   }
 
-  window.__slcheatmenuLogic = { tr, itemRows, findItems, detail, startLang, shownDesc, balance, pickHint, FLAGS, flagOf, coerce, message, bind, rowMessage, control, specValues, specMessages, actArgs, attrValue, attrShown, attrMessage, parseList, saveList, preSupply, homeSlots, humanize, readName, vitals, currentSave, describe };
+  window.__slcheatmenuLogic = { tr, hasWords, itemRows, findItems, detail, startLang, shownDesc, balance, pickHint, FLAGS, flagOf, coerce, message, bind, rowMessage, control, specValues, specMessages, actArgs, attrValue, attrShown, attrMessage, parseList, saveList, preSupply, homeSlots, humanize, readName, vitals, currentSave, describe };
 })();

@@ -304,8 +304,8 @@ public class ListLabelsTests
     [Fact]
     public void A_table_row_with_no_name_shows_what_it_is_and_its_id()
     {
-        Assert.Equal("Bunk Bed", ListLabels.Named("Bunk Bed", "Item", "物品", 5001, false));
-        Assert.Equal("物品 5001", ListLabels.Named(null, "Item", "物品", 5001, true));
+        Assert.Equal("Bunk Bed", ListLabels.Named("Bunk Bed", Texts.ItemNumber, 5001, false));
+        Assert.Equal("物品 5001", ListLabels.Named(null, Texts.ItemNumber, 5001, true));
     }
 
     [Fact]

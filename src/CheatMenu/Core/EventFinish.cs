@@ -104,15 +104,8 @@ public sealed class EventFinish
     /// <param name="waitsOnDays">The event is waiting for days to pass, which auto-play cannot skip.</param>
     public static string Say(Ended ended, bool waitsOnDays, bool isChinese)
     {
-        if (ended.IsFinished) return isChinese ? ended.Name + " 已完成。" : ended.Name + " finished.";
+        if (ended.IsFinished) return Texts.EventFinished.Say(isChinese, ended.Name);
 
-        var seconds = ((int)GiveUpSeconds).ToString();
-
-        if (waitsOnDays)
-            return isChinese
-                ? $"{ended.Name} {seconds} 秒后仍在进行：它要等几天过去才会结束。"
-                : $"{ended.Name} is still running after {seconds} seconds: it waits for days to pass.";
-
-        return isChinese ? $"{ended.Name} {seconds} 秒后仍在进行。" : $"{ended.Name} is still running after {seconds} seconds.";
+        return (waitsOnDays ? Texts.EventWaitsOnDays : Texts.EventStillRunning).Say(isChinese, ended.Name, (int)GiveUpSeconds);
     }
 }

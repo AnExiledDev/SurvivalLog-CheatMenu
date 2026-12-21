@@ -16,11 +16,11 @@ namespace CheatMenu;
 public sealed class Plugin : BasePlugin
 {
     private const string Guid = "com.dev.survivallog.cheatmenu";
-    private const string Version = "0.4.12";
+    private const string Version = "0.4.13";
 
     /// <summary>Exiled's Toolkit: its shared helpers, toasts, live settings, UI size and typing check all come from it.</summary>
     private const string ToolkitGuid = "com.dev.survivallog.exiledtoolkit";
-    private const string ToolkitVersion = ">=0.19.0";
+    private const string ToolkitVersion = ">=0.36.1";
 
     /// <summary>The name the page script hands its window to the Toolkit's UI size with.</summary>
     private const string UiSizeName = "CheatMenu";

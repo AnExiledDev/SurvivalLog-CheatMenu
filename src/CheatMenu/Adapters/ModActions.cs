@@ -863,13 +863,13 @@ internal sealed class ModActions
             case "items":
                 if (config?._Config_Item_Dict is { } items)
                     foreach (var pair in items)
-                        Add(pair.Key, ListLabels.Named(GameName(config, pair.Value?._ItemName_k__BackingField, pair.Value?._ItemName_Local_k__BackingField), "Item", "物品", pair.Key, isChinese));
+                        Add(pair.Key, ListLabels.Named(GameName(config, pair.Value?._ItemName_k__BackingField, pair.Value?._ItemName_Local_k__BackingField), Texts.ItemNumber, pair.Key, isChinese));
 
                 break;
             case "allevents":
                 if (config?._Config_Event_Dict is { } allEvents)
                     foreach (var pair in allEvents)
-                        Add(pair.Key, ListLabels.Named(GameName(config, pair.Value?._Name_k__BackingField, pair.Value?._Name_Local_k__BackingField), "Event", "事件", pair.Key, isChinese));
+                        Add(pair.Key, ListLabels.Named(GameName(config, pair.Value?._Name_k__BackingField, pair.Value?._Name_Local_k__BackingField), Texts.EventNumber, pair.Key, isChinese));
 
                 break;
             case "actions":
@@ -886,7 +886,7 @@ internal sealed class ModActions
                     {
                         var source = pair.Value?._Source_k__BackingField;
 
-                        Add(pair.Key, ListLabels.Named(string.IsNullOrWhiteSpace(source) ? null : source, "Condition set", "条件组", pair.Key, isChinese));
+                        Add(pair.Key, ListLabels.Named(string.IsNullOrWhiteSpace(source) ? null : source, Texts.ConditionSetNumber, pair.Key, isChinese));
                     }
 
                 break;
@@ -944,7 +944,7 @@ internal sealed class ModActions
                     var row = config?._Config_Player_Dict is { } players && players.TryGetValue(npc.AgentConfigId, out var found) ? found : null;
                     var name = GameName(config, row?._Name_k__BackingField, row?._Name_Local_k__BackingField);
 
-                    Add(npc.InstanceId, robots ? ListLabels.Robot(name, kind, isChinese) : ListLabels.Named(name, "Character", "角色", npc.AgentConfigId, isChinese));
+                    Add(npc.InstanceId, robots ? ListLabels.Robot(name, kind, isChinese) : ListLabels.Named(name, Texts.CharacterNumber, npc.AgentConfigId, isChinese));
                 }
 
                 break;

@@ -12,7 +12,7 @@ public class ItemSpawnerTests
     public ItemSpawnerTests()
     {
         js.Execute("var window = this;");
-        foreach (var name in new[] { "items.js", "schema.js", "catalog.js", "gamedata.js", "pickers.js", "tabs.js", "refs.js", "rows.js", "zh.js", "logic.js" }) js.Execute(LogicTests.Web(name));
+        foreach (var name in new[] { "items.js", "schema.js", "catalog.js", "gamedata.js", "pickers.js", "tabs.js", "refs.js", "rows.js", "logic.js" }) js.Execute(LogicTests.Web(name));
         js.Execute("var L = window.__slcheatmenuLogic; var ITEMS = L.itemRows(window.GAMEITEMS);");
     }
 

@@ -14,7 +14,8 @@ public class LogicTests
     public LogicTests()
     {
         js.Execute("var window = this;");
-        foreach (var name in new[] { "schema.js", "catalog.js", "gamedata.js", "pickers.js", "tabs.js", "refs.js", "rows.js", "zh.js", "logic.js" }) js.Execute(Web(name));
+        js.Execute(MenuTexts.Words.ScriptForBoth());
+        foreach (var name in new[] { "schema.js", "catalog.js", "gamedata.js", "pickers.js", "tabs.js", "refs.js", "rows.js", "logic.js" }) js.Execute(Web(name));
 
         // Each row with its game tools, as the panel merges them.
         js.Execute(@"var L = window.__slcheatmenuLogic;
@@ -111,6 +112,33 @@ function row(key) { var r = ROWS.find(function (x) { return x.key === key; }); i
     }
 
     [Fact]
+    public void Every_tab_and_group_heading_has_its_chinese()
+    {
+        // The three tabs page.js adds, then every tab and group in tabs.js and the groups the coverage check adds.
+        var names = "['Changes', 'Changes & Presets', 'Mod tests', 'Game index']"
+                    + ".concat(TABS.map(function (t) { return t.name; }), TABS.filter(function (t) { return t.title; }).map(function (t) { return t.title; }))"
+                    + ".concat(TABS.map(function (t) { return t.groups.map(function (g) { return g.t; }); }).reduce(function (a, b) { return a.concat(b); }, []))"
+                    + ".concat(ADD.map(function (a) { return a.group; }))";
+
+        Assert.Equal("[]", Json(names + ".filter(function (n) { return L.tr(n, 'zh') === n; })"));
+    }
+
+    [Fact]
+    public void A_translation_pack_puts_its_words_in_the_english_menu()
+    {
+        Assert.False(js.Evaluate("L.hasWords('en')").AsBoolean());
+        Assert.True(js.Evaluate("L.hasWords('zh')").AsBoolean());
+
+        js.Execute("window.__slcheatmenuWords = { en: { 'Add money': 'Ajouter de l\\'argent', 'Durability lock.': 'Usure bloquee.', 'Item': 'Objet', 'Item spawner': 'Objets' }, zh: {} };");
+
+        Assert.True(js.Evaluate("L.hasWords('en')").AsBoolean());
+        Assert.Equal("Ajouter de l'argent", Tr("Add money", "en"));
+        Assert.Equal("Usure bloquee.", Tr("Durability lock (门窗耐久锁定).", "en"));
+        Assert.Equal("Objet > Objets", Tr("Item > Item spawner", "en"));
+        Assert.Equal("Not in the pack", Tr("Not in the pack", "en"));
+    }
+
+    [Fact]
     public void Chinese_translates_the_name_part_of_built_up_labels()
     {
         Assert.Equal("护士 (9106, 生命 100, 攻击 5)", Tr("Nurse (9106, hp 100, attack 5)", "zh"));
@@ -196,7 +224,8 @@ function row(key) { var r = ROWS.find(function (x) { return x.key === key; }); i
     [Fact]
     public void Every_row_has_its_name_and_description_in_chinese()
     {
-        var missing = Json("ROWS.filter(function (r) { var d = L.shownDesc(r.d); return L.tr(r.l, 'zh') === r.l || (d && L.tr(d, 'zh') === d); }).map(function (r) { return r.key; })");
+        // A description that is only a game command and its number, such as "S2C_AddDj (15).", reads the same in both.
+        var missing = Json("ROWS.filter(function (r) { var d = L.shownDesc(r.d); if (/^\\w+ \\(\\d+\\)\\.$/.test(d)) d = ''; return L.tr(r.l, 'zh') === r.l || (d && L.tr(d, 'zh') === d); }).map(function (r) { return r.key; })");
 
         Assert.Equal("[]", missing);
     }
