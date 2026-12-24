@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.16
+
+- Made for Survival Log 1.2.25264.
+- The lists have what the game added: the Sortie Module, the kitten story's items and furniture, the Lamp Room and 28 new contacts.
+- Names the game changed are up to date, such as Barbed Wire, which used to be Wire Mesh.
+
 ## 0.4.15
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
