@@ -1033,12 +1033,16 @@
     return `<span class="pick"><span class="combo"><input class="cbin" autocomplete="off" spellcheck="false" data-slot="${esc(slot)}" data-of="${esc(x.live || '*')}">${CARET}</span>${reload}</span>`;
   }
 
+  // Whether kept search text still fits the language, the menu's words and the translation pack's names.
+  const fits = (k) => !!k && k.lang === state.lang && k.words === window.__slcheatmenuWords && k.names === window.__slcheatmenuNames;
+  const kept = (more) => Object.assign({ lang: state.lang, words: window.__slcheatmenuWords, names: window.__slcheatmenuNames }, more);
+
   // Each entry's words in lower case, in English and the menu's language, worked out once per list.
   function keysOf(list) {
     let k = KEYS.get(list);
 
-    if (!k || k.lang !== state.lang) {
-      k = { lang: state.lang, keys: list.map((o) => { const en = String(o[0]); const t = tr(en); return (t === en ? en : en + ' ' + t).toLowerCase(); }) };
+    if (!fits(k)) {
+      k = kept({ keys: list.map((o) => { const en = String(o[0]); const t = tr(en); return (t === en ? en : en + ' ' + t).toLowerCase(); }) });
       KEYS.set(list, k);
     }
 
@@ -2155,9 +2159,9 @@
   // ---------- search ----------
   let searchTimer = null;
 
-  // Each row's searchable words, worked out once per language.
+  // Each row's searchable words, worked out once per language and pack.
   function hayOf(r, g) {
-    if (!r.__hay || r.__hay.lang !== state.lang) r.__hay = { lang: state.lang, text: (r.l + ' ' + (r.d || '') + ' ' + g.t + ' ' + r.ref.join(' ') + (translated() ? ' ' + tr(g.t) + ' ' + tr(r.l) + ' ' + tr(r.d || '') : '')).toLowerCase() }; // text-rules: search text, never shown
+    if (!fits(r.__hay)) r.__hay = kept({ text: (r.l + ' ' + (r.d || '') + ' ' + g.t + ' ' + r.ref.join(' ') + (translated() ? ' ' + tr(g.t) + ' ' + tr(r.l) + ' ' + tr(r.d || '') : '')).toLowerCase() }); // text-rules: search text, never shown
 
     return r.__hay.text;
   }

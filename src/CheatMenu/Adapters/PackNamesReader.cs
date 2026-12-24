@@ -30,6 +30,8 @@ internal sealed class PackNamesReader
     /// <summary>The names, when the page lacks them or holds another pack's; otherwise an empty string.</summary>
     public string Take()
     {
+        IntPtr? reading = null;
+
         try
         {
             var config = GameSingleton.Existing<ConfigManager>();
@@ -43,6 +45,8 @@ internal sealed class PackNamesReader
 
             if (_sent == pointer) return "";
 
+            reading = pointer;
+
             if (pack == null) _script = PackNames.None;
             else if (_read != pointer) _script = PackNames.Script(_wanted(), Lines(english!, pack));
 
@@ -55,7 +59,14 @@ internal sealed class PackNamesReader
         {
             _log("could not read the translation pack's names, so they stay in English: " + e.Message);
 
-            return "";
+            if (reading == null) return "";
+
+            // Not read again until the pack changes, and the page drops the last pack's names.
+            _script = PackNames.None;
+            _read = reading.Value;
+            _sent = reading;
+
+            return _script;
         }
     }
 

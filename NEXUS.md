@@ -39,7 +39,7 @@ Survival Log ships with a GM panel its developer uses for testing, but players c
 [/list]
 F3 can be changed or turned off in the config. The game's hotkeys are off while the menu is open.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. With a translation pack on, item names and the game's other names show as the pack has them. The menu starts in the game's language, and the EN / 中文 button at the top right switches between Chinese and your language.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. With a translation pack on, item names and the game's other names show as the pack has them. The menu starts in the game's language. In English or Chinese, the EN / 中文 button at the top right switches between the two. In Korean, Japanese, Russian or French the menu stays in that language and the button is hidden.
 
 [size=5]Known issues[/size]
 [list]
@@ -121,7 +121,7 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-CheatMenu
 [/list]
 F3 可以在配置中修改或停用。菜单打开时游戏的快捷键不起作用。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。开启翻译包后，物品名称和游戏中的其他名称会按翻译包显示。菜单默认使用游戏的语言，右上角的 EN / 中文 按钮可以在中文和你的语言之间切换。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。开启翻译包后，物品名称和游戏中的其他名称会按翻译包显示。菜单默认使用游戏的语言。使用英文或中文时，可以用右上角的 EN / 中文 按钮在两者之间切换。使用韩文、日文、俄文或法文时，菜单保持该语言，不显示这个按钮。
 
 [size=5]已知问题[/size]
 [list]

@@ -383,7 +383,7 @@
     "CheatMenu.MenuTexts.Tabs.Game index": {
       "en": "Game index",
       "zh": "内置目录",
-      "text": "Liste des commandes du jeu"
+      "text": "Index du jeu"
     },
     "CheatMenu.MenuTexts.Lines.Test cheats other mods add, to check their features quickly. Each mod adds its own.": {
       "en": "Test cheats other mods add, to check their features quickly. Each mod adds its own.",
@@ -843,7 +843,7 @@
     "CheatMenu.MenuTexts.Lines.Add buff": {
       "en": "Add buff",
       "zh": "添加状态",
-      "text": "Ajouter un bonus ou un malus"
+      "text": "Ajouter un effet"
     },
     "CheatMenu.MenuTexts.Lines.Any buff from Config_Buff, by name.": {
       "en": "Any buff from Config_Buff, by name.",
@@ -858,7 +858,7 @@
     "CheatMenu.MenuTexts.Lines.Remove buff": {
       "en": "Remove buff",
       "zh": "移除状态",
-      "text": "Retirer un bonus ou un malus"
+      "text": "Retirer un effet"
     },
     "CheatMenu.MenuTexts.Lines.Removes a buff the survivor has now.": {
       "en": "Removes a buff the survivor has now.",
@@ -4623,7 +4623,7 @@
     "CheatMenu.MenuTexts.Lines.Journal": {
       "en": "Journal",
       "zh": "变更记录",
-      "text": "Journal des modifications"
+      "text": "Journal"
     },
     "CheatMenu.MenuTexts.Lines.every change, newest first": {
       "en": "every change, newest first",
@@ -4843,7 +4843,7 @@
     "CheatMenu.MenuTexts.Lines.Nothing matches. Try a Chinese word, or a game command in the Game index.": {
       "en": "Nothing matches. Try a Chinese word, or a game command in the Game index.",
       "zh": "没有匹配。换个词试试，或在「内置目录」里找游戏命令。",
-      "text": "Aucun résultat. Essayez un mot chinois, ou cherchez une commande dans « Liste des commandes du jeu »."
+      "text": "Aucun résultat. Essayez un mot chinois, ou cherchez une commande dans « Index du jeu »."
     },
     "CheatMenu.MenuTexts.Lines.Panel command": {
       "en": "Panel command",
@@ -5838,7 +5838,7 @@
     "CheatMenu.MenuTexts.Lines.A game command and its fields: AddItem ItemConfigId=1203 Count=20. Or a whole message: {\"msgHead\":52,\"Scale\":4}. Or tab NAME. history lists what you typed before; the up and down arrows bring it back. Every command is listed in the Game index.": {
       "en": "A game command and its fields: AddItem ItemConfigId=1203 Count=20. Or a whole message: {\"msgHead\":52,\"Scale\":4}. Or tab NAME. history lists what you typed before; the up and down arrows bring it back. Every command is listed in the Game index.",
       "zh": "一条游戏命令和它的字段：AddItem ItemConfigId=1203 Count=20。或者一整条消息：{\"msgHead\":52,\"Scale\":4}。或者 tab 名称。history 列出你之前输入的命令，上下方向键可以调回来。所有命令都在「内置目录」里。",
-      "text": "Tapez une commande du jeu et ses champs : AddItem ItemConfigId=1203 Count=20. Ou un message entier : {\"msgHead\":52,\"Scale\":4}. Ou tab et un nom. history liste ce que vous avez tapé avant ; les flèches haut et bas le rappellent. Toutes les commandes sont dans « Liste des commandes du jeu »."
+      "text": "Tapez une commande du jeu et ses champs : AddItem ItemConfigId=1203 Count=20. Ou un message entier : {\"msgHead\":52,\"Scale\":4}. Ou tab et un nom. history liste ce que vous avez tapé avant ; les flèches haut et bas le rappellent. Toutes les commandes sont dans « Index du jeu »."
     },
     "CheatMenu.MenuTexts.Lines.Earlier commands, newest first:": {
       "en": "Earlier commands, newest first:",
