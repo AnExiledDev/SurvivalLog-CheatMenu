@@ -140,7 +140,7 @@
       num('Add to the countdown', 'G', '', 3600, 'sec', 'Add'),
       btn('Skip the disaster cutscene', 'G', 'Goes straight to after the disaster.', 'Skip')
     ]),
-    grp('Light', [
+    grp('Lighting', [
       sel('Time-of-day light', 'G', 'Sets the light to dawn, day, dusk or night, at once or slowly.', ['1 Dawn', '2 Day', '3 Dusk', '4 Night'], 'Set'),
       tog('Instant light change', 'G', 'When this is off, the light changes slowly.')
     ])
@@ -306,7 +306,7 @@
 
   T.push({ id: 'story', name: 'Story & Events', blurb: 'Events, cutscenes, the prologue, endings and rebirth.', groups: [
     grp('Events', [
-      btn('Step the current event', 'G', '', 'Step'),
+      btn('Step the current event', 'G', '', 'Next step'),
       btn('Pick a choice for me', 'G', '', 'Pick'),
       btn('End it with a result', 'G', '', 'End'),
       btn('Reset the event', 'G', '', 'Reset'),
@@ -381,7 +381,7 @@
     ]),
     grp('Backups', [
       btn('List backups', 'G', '', 'List'),
-      btn('Load a backup', 'G', 'Loads the backup into the game and reloads the save.', 'Load'),
+      btn('Load a backup', 'G', 'Loads the backup into the game and reloads the save.', 'Load backup'),
       btn('Delete a backup', 'G', '', 'Delete', true),
       btn('Open the backups folder', 'G', '', 'Open')
     ]),

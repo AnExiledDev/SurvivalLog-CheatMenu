@@ -11,7 +11,7 @@ Survival Log ships with a GM panel its developer uses for testing, but players c
 ## Features
 
 - **Menu key**: `F3` opens and closes the menu. `Esc` or the close button also closes it. The game's hotkeys are off while it is open.
-- **Language**: the menu starts in the game's language. The `EN` / `中文` button at the top right switches between English and Chinese, and the menu remembers your choice until the game's language changes.
+- **Language**: the menu starts in the game's language. The `EN` / `中文` button at the top right switches between English and Chinese, and the menu remembers your choice until the game's language changes. In Korean, Japanese, Russian or French, `EN` shows the menu in that language. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 - **17 tabs**: Quick, Survivor, Items, Money & Trade, Time & Weather, Home & Build, Farm & Robots, Danger, Explore, People, Story & Events, Unlocks, Saves and Debug, plus **Changes**, **Mod tests** and **Game index**. Number keys `1`-`0` jump to the first ten tabs.
 - **Search**: `Ctrl+K` or the search box finds any tool on any tab, by English or Chinese words or by the game's command name.
 - **Stats**: drag a bar to set Satiety, Morale, Stamina, Health or Vitality, and lock them where they are with the game's stat lock.
@@ -44,7 +44,7 @@ Each row is marked with where it comes from: **GAME** (the game's tool), **ADDED
 
 ## Requirements
 
-- Survival Log 1.2.24510. A game update can break it until the mod is updated.
+- Survival Log 1.2.24806. A game update can break it until the mod is updated.
 - [BepInEx for Survival Log](https://www.nexusmods.com/survivallog/mods/12).
 - [Exiled's Toolkit](https://www.nexusmods.com/survivallog/mods/61) 0.38.0 or newer. Cheat Menu does not load without it. It keeps the game's keys off while you type in the menu's boxes, applies a new `PanelKey` set on the Mod Manager's Mods screen without a restart, and its UI size setting draws the menu bigger or smaller. Cheat Menu's `UiScale` under Interface sets a size for this mod alone. At 0, the default, it uses the Toolkit's size.
 - Optional: [Mod Manager](https://www.nexusmods.com/survivallog/mods/73). With it, you can change every setting in game on its Mods screen and see what each one does, without opening the config file.
