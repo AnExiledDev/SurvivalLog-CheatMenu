@@ -302,12 +302,19 @@
   // The menu shows one language. The plugin sends its words (Core/MenuTexts.cs) as window.__slcheatmenuWords, with
   // the lines for "en" and for "zh", each keyed by the English the page is written in. "en" is empty unless a
   // translation is in use. Each piece of text is looked up in the words for the menu's language, then, for Chinese,
-  // in the game's names (gamedata.js). "Name (id ...)" keeps its bracket and translates the name. English drops the
+  // in the game's names (gamedata.js), and for English, in the names from the player's translation pack
+  // (Core/PackNames.cs), which the plugin sends as window.__slcheatmenuNames.
+  // "Name (id ...)" keeps its bracket and translates the name. English drops the
   // game's Chinese names written in brackets. Text with no entry stays as it is.
   const HAN = /[\u4e00-\u9fff]/;
+  const CJK = /[\u3040-\u30ff\u4e00-\u9fff]/;
   const ZH_BRACKET = / ?[(\uff08][^()\uff08\uff09]*[\u4e00-\u9fff][^()\uff08\uff09]*[)\uff09]/g;
 
   const wordsIn = (lang) => (window.__slcheatmenuWords || {})[lang] || {};
+
+  // The game's names in a language, each keyed by its English.
+  const namesIn = (lang) => (lang === 'zh' ? window.GAMEZH : window.__slcheatmenuNames) || {};
+  const packName = (en) => { const names = namesIn('en'); return has(names, en) ? names[en] : en; };
 
   // The menu's language for the lines written here (a message's errors). page.js sets it with setLang.
   let menuLang = 'en';
@@ -316,18 +323,21 @@
 
   // Whether this language has anything to look up: Chinese always, English only while a translation is in use.
   function hasWords(lang) {
-    if (lang === 'zh') return true;
+    return lang === 'zh' || isTranslated() || hasAny(namesIn(lang));
+  }
 
-    const own = wordsIn(lang);
-
-    for (const k in own) if (has(own, k)) return true;
+  function hasAny(o) {
+    for (const k in o) if (has(o, k)) return true;
 
     return false;
   }
 
+  // Whether the menu's own lines are translated. A pack in a language this mod lacks gives only the game's names.
+  const isTranslated = () => hasAny(wordsIn('en'));
+
   function wordOf(s, lang) {
     const own = wordsIn(lang);
-    const game = lang === 'zh' ? window.GAMEZH || {} : {};
+    const game = namesIn(lang);
 
     if (has(own, s)) return own[s];
     if (has(game, s)) return game[s];
@@ -371,7 +381,8 @@
 
   function tr(s, lang) {
     if (typeof s !== 'string' || !s.trim()) return s;
-    if (lang !== 'zh' && HAN.test(s)) s = s.replace(ZH_BRACKET, '');
+    // Japanese text that is already translated keeps its brackets.
+    if (lang !== 'zh' && HAN.test(s)) { const en = s.replace(ZH_BRACKET, ''); if (!CJK.test(en)) s = en; }
     if (!hasWords(lang)) return s;
 
     const core = s.trim();
@@ -395,7 +406,7 @@
 
     if (!t) return '';
 
-    return (lang === 'zh' && t[1]) || t[0] || '';
+    return (lang === 'zh' && t[1]) || packName(t[0] || '');
   }
 
   // A row description worth showing: not the game's method names, and not the game's Chinese name alone.
@@ -449,7 +460,8 @@
     return (rows || []).map(([id, n, zh, c, st, i]) => ({ id, n, zh, c, st, i, k: `${n} ${zh} ${id}`.toLowerCase() }));
   }
 
-  // The items a search finds: every word has to be in a name (English or Chinese) or the id. An exact name or id comes
+  // The items a search finds: every word has to be in a name (English, Chinese or the pack's) or the id.
+  // An exact name or id comes
   // first, then names that start with the search, then the rest, each group in id order.
   function findItems(items, query) {
     const text = String(query || '').trim().toLowerCase();
@@ -457,20 +469,21 @@
 
     const rank = (it) => {
       const en = it.n.toLowerCase();
+      const own = packName(it.n).toLowerCase();
 
-      if (String(it.id) === text || en === text || it.zh === text) return 0;
+      if (String(it.id) === text || en === text || own === text || it.zh === text) return 0;
 
-      return en.startsWith(text) || (it.zh && it.zh.startsWith(text)) ? 1 : 2;
+      return en.startsWith(text) || own.startsWith(text) || (it.zh && it.zh.startsWith(text)) ? 1 : 2;
     };
 
     if (!words.length) return [];
 
     return items
-      .filter((it) => words.every((w) => it.k.includes(w)))
+      .filter((it) => { const own = packName(it.n).toLowerCase(); return words.every((w) => it.k.includes(w) || own.includes(w)); })
       .map((it, at) => ({ it, at, r: rank(it) }))
       .sort((a, b) => a.r - b.r || a.at - b.at)
       .map((x) => x.it);
   }
 
-  window.__slcheatmenuLogic = { tr, hasWords, setLang, itemRows, findItems, detail, startLang, shownDesc, balance, pickHint, FLAGS, flagOf, coerce, message, bind, rowMessage, control, specValues, specMessages, actArgs, attrValue, attrShown, attrMessage, parseList, saveList, preSupply, homeSlots, humanize, readName, vitals, currentSave, describe };
+  window.__slcheatmenuLogic = { tr, hasWords, isTranslated, packName, setLang, itemRows, findItems, detail, startLang, shownDesc, balance, pickHint, FLAGS, flagOf, coerce, message, bind, rowMessage, control, specValues, specMessages, actArgs, attrValue, attrShown, attrMessage, parseList, saveList, preSupply, homeSlots, humanize, readName, vitals, currentSave, describe };
 })();

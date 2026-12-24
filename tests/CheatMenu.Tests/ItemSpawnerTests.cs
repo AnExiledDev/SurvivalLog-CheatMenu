@@ -41,6 +41,15 @@ public class ItemSpawnerTests
     }
 
     [Fact]
+    public void A_translation_packs_name_finds_its_item_first()
+    {
+        js.Execute("window.__slcheatmenuNames = { 'Hamburger': '\uD584\uBC84\uAC70', 'Cheese': '\uCE58\uC988 \uD584\uBC84\uAC70' };");
+
+        Assert.Equal("Hamburger", Found("\uD584\uBC84\uAC70")[0]);
+        Assert.Contains("Hamburger", Found("hamburger"));
+    }
+
+    [Fact]
     public void An_exact_name_or_id_comes_first_then_names_that_start_with_the_search()
     {
         // "5" is in over a thousand names and ids; the item whose id is 5 has to be the first one shown.

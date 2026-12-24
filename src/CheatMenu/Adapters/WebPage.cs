@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using CheatMenu.Core;
 using ExiledToolkit.Web;
@@ -21,12 +22,14 @@ internal sealed class WebPage
     private readonly Action<string> _log;
     private readonly ExiledToolkit.Web.WebPage _page;
     private readonly WordsDue _words = new(_ => MenuTexts.Words.ScriptForBoth());
+    private readonly PackNamesReader _names;
     private string? _script;
 
     public WebPage(Assembly assembly, Action<string> log)
     {
         _assembly = assembly;
         _log = log;
+        _names = new PackNamesReader(() => PackNames.Wanted(PackNames.Files.Select(Resource)), log);
         _page = new ExiledToolkit.Web.WebPage(assembly, ResourceName(Entry), Global, PageCommand.Prefix + "noscript", log) { Name = "panel" };
     }
 
@@ -40,18 +43,23 @@ internal sealed class WebPage
     public void Install()
     {
         _words.Forget();
+        _names.Forget();
         if (_page.Run(_words.Take(false) + Script())) _log("panel script sent to the web UI");
         else _words.Forget();
     }
 
-    /// <summary>Opens the panel. Its words go first again when a translation pack was loaded since they were sent.</summary>
+    /// <summary>Opens the panel. Its words and the pack's names go first again when a translation pack was loaded since they were sent.</summary>
     /// <param name="stateJson">{ inGame, chinese, key, flags, holds, presets }</param>
     public bool Open(string stateJson)
     {
-        var words = _words.Take(false);
+        var words = _words.Take(false) + _names.Take();
         var sent = _page.Call(words + $"open({stateJson})");
 
-        if (!sent && words.Length > 0) _words.Forget();
+        if (!sent && words.Length > 0)
+        {
+            _words.Forget();
+            _names.Forget();
+        }
 
         return sent;
     }

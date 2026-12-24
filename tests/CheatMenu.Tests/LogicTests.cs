@@ -133,6 +133,22 @@ function row(key) { var r = ROWS.find(function (x) { return x.key === key; }); i
     }
 
     [Fact]
+    public void A_translation_packs_names_show_in_the_english_menu()
+    {
+        js.Execute("window.__slcheatmenuNames = { 'Hamburger': '\uD584\uBC84\uAC70', 'Apple Juice (Perfect)': '\u30EA\u30F3\u30B4 (\u5B8C\u74A7)' };");
+
+        // Only the game's names are translated, so the menu keeps its own English and Chinese switch.
+        Assert.False(js.Evaluate("L.isTranslated()").AsBoolean());
+        Assert.True(js.Evaluate("L.hasWords('en')").AsBoolean());
+        Assert.Equal("\uD584\uBC84\uAC70", Tr("Hamburger", "en"));
+        Assert.Equal("\u6C49\u5821", Tr("\u6C49\u5821", "zh"));
+        Assert.Equal("Cookies", js.Evaluate("L.packName('Cookies')").AsString());
+
+        // A Japanese name put through a second time keeps its brackets.
+        Assert.Equal("\u30EA\u30F3\u30B4 (\u5B8C\u74A7)", Tr(Tr("Apple Juice (Perfect)", "en"), "en"));
+    }
+
+    [Fact]
     public void A_translation_pack_puts_its_words_in_the_english_menu()
     {
         Assert.False(js.Evaluate("L.hasWords('en')").AsBoolean());

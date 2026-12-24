@@ -84,7 +84,7 @@
 
     return el;
   }
-  const nameOf = (x) => (state.lang === 'zh' && x.zh) || x.n;
+  const nameOf = (x) => (state.lang === 'zh' && x.zh) || L.packName(x.n);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const EXTRA = `
@@ -2328,7 +2328,7 @@
 
   // While the game uses a translation pack, the words are in that language and the switch is hidden.
   function setLang(lang, game) {
-    const pack = L.hasWords('en');
+    const pack = L.isTranslated();
 
     state.lang = pack ? 'en' : lang;
     // The plugin writes what a cheat did in the menu's language too.
@@ -2373,10 +2373,12 @@
       }
       const game = st.chinese ? 'zh' : 'en';
       const words = window.__slcheatmenuWords;
+      const names = window.__slcheatmenuNames;
 
       if (state.gameLang !== game) setLang(startLang(st.chinese), game);
-      else if (state.words !== words) setLang(state.lang);
+      else if (state.words !== words || state.names !== names) setLang(state.lang);
       state.words = words;
+      state.names = names;
       state.open = true;
       host.style.display = 'block';
       fitStage();

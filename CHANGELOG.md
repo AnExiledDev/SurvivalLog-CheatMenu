@@ -3,6 +3,7 @@
 ## 0.4.15
 
 - Now in Korean, Japanese, Russian and French too. These are machine translations. They need Exiled's Toolkit 0.47.0 or later.
+- With a translation pack on, items, buffs, rewards and the game's other names show as the pack has them, and you can search for items by those names.
 - In English, the Light group is now called Lighting, and two buttons say what they do: "Next step" and "Load backup".
 - Made for Survival Log 1.2.24806.
 
