@@ -7,6 +7,7 @@
 - The item list has a Recent category with the last items you spawned, pictures on the categories, and a button for one full stack.
 - In the search results, click the place a tool comes from to go to it.
 - Searching items, picking an item and opening the Game index are faster.
+- Made for Survival Log 1.3.25706.
 
 ## 0.4.18
 
