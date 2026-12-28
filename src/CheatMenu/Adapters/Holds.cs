@@ -400,7 +400,7 @@ internal sealed class Holds
 
             if (top <= 0 || attrs.GetTotalValue_Float(value) >= top) continue;
 
-            Report("god", _gm.Run("{\"msgHead\":6,\"attrKey\":\"" + stat + "\",\"attrValue\":" + top.ToString(System.Globalization.CultureInfo.InvariantCulture) + ",\"type\":0}", false));
+            Report("god", _gm.RunOnSurvivor("{\"msgHead\":6,\"attrKey\":\"" + stat + "\",\"attrValue\":" + top.ToString(System.Globalization.CultureInfo.InvariantCulture) + ",\"type\":0}", false));
         }
     }
 

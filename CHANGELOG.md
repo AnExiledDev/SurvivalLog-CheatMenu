@@ -3,6 +3,7 @@
 ## 0.4.17
 
 - Fixed: after a trip or coming back home, god mode stopped keeping your stats full, and the stat bars on the Survivor tab stopped working.
+- Fixed: after you picked an NPC on the Debug tab, god mode changed that NPC and left your survivor alone. It now always works on your survivor.
 - Fixed: while the menu was closed, its game log kept growing, and opening the menu sent all of it to the screen at once. It now keeps the last 120 lines.
 
 ## 0.4.16

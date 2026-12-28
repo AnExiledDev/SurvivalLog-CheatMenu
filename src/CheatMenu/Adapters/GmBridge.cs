@@ -72,6 +72,27 @@ internal sealed class GmBridge
     }
 
     /// <summary>
+    /// Runs one GM message on the player's survivor, whoever is picked on the panel. The handler changes the picked
+    /// character, or the survivor when nobody is picked, so the pick is put away for this one message.
+    /// </summary>
+    public string? RunOnSurvivor(string json, bool isChinese)
+    {
+        if (_gm is not { } gm) return Run(json, isChinese);
+
+        var picked = gm._CurSendId_k__BackingField;
+        gm._CurSendId_k__BackingField = -1;
+
+        try
+        {
+            return Run(json, isChinese);
+        }
+        finally
+        {
+            gm._CurSendId_k__BackingField = picked;
+        }
+    }
+
+    /// <summary>
     /// While on, the handler sends its live readouts (characters, the selected agent's attributes, the UI stack) every
     /// couple of seconds, as it does for its own page.
     /// </summary>
