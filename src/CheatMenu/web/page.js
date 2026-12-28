@@ -1817,7 +1817,7 @@
     const cats = Object.keys(ITEM_CATS).map(Number).filter((c) => byCat.has(c));
     const chip = (c, name, count, icon) => `<button class="chip${c === state.cat ? ' on' : ''}" data-c="${c}">${icon ? `<img src="${icon}" alt="">` : '<i></i>'}<span>${name}</span><b>${count}</b></button>`;
     const catChip = (c) => chip(c, ITEM_CATS[c], byCat.get(c).length, (byCat.get(c).find((i) => i.i) || {}).i);
-    const wrap = h(`<div class="spawner"><div class="icats">${chip(RECENT, 'Recent', recentIds.length, '')}${cats.map(catChip).join('')}</div><div class="ilist"><label class="search in">${FIND_ICON}<input id="iq" placeholder="Search items by name, Chinese name or id" autocomplete="off" spellcheck="false"></label><div class="igrid"></div></div><div class="detail"></div></div>`);
+    const wrap = h(`<div class="spawner"><div class="icats">${chip(RECENT, 'Recent', recentItems().length, '')}${cats.map(catChip).join('')}</div><div class="ilist"><label class="search in">${FIND_ICON}<input id="iq" placeholder="Search items by name, Chinese name or id" autocomplete="off" spellcheck="false"></label><div class="igrid"></div></div><div class="detail"></div></div>`);
     const chips = $('.icats', wrap);
     const grid = $('.igrid', wrap);
     const iq = $('#iq', wrap);
@@ -1872,6 +1872,11 @@
       paintDetail(wrap);
     };
 
+    // The item just spawned moves to the front of Recent, in the list too when it is the one showing.
+    wrap.addEventListener('spawned', () => {
+      setProp($(`.chip[data-c="${RECENT}"] b`, chips), 'textContent', String(recentItems().length));
+      if (state.cat === RECENT && !iq.value.trim()) paintGrid();
+    });
     if (window.IntersectionObserver) io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && drawn < list.length) more(); }, { root: grid, rootMargin: '300px' });
     else grid.onscroll = () => { if (drawn < list.length && grid.scrollTop + grid.clientHeight > grid.scrollHeight - 300) more(); };
     chips.onclick = (e) => {
@@ -1921,7 +1926,7 @@
     go.onclick = () => cheat(() => {
       log(say('Spawn item: {0} x{1} (id {2})', nameOf(it), state.count, it.id));
       rememberItem(it);
-      setProp($('.chip[data-c="0"] b', wrap), 'textContent', String(recentIds.length));
+      wrap.dispatchEvent(new Event('spawned'));
       once({ l: 'Spawn item', s: 'G', tab: 'items', ref: ['AddItem'] }, `${it.n} x${state.count}`);
       post({ msgHead: S.AddItem.id, ItemConfigId: it.id, Count: state.count, RequestId: 'cheatmenu' + nextId }, 'Spawn item');
     });
