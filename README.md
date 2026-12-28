@@ -11,11 +11,12 @@ Survival Log ships with a GM panel its developer uses for testing, but players c
 ## Features
 
 - **Menu key**: `F3` opens and closes the menu. `Esc` or the close button also closes it. The game's hotkeys are off while it is open.
-- **Language**: the menu starts in the game's language. The `EN` / `中文` button at the top right switches between English and Chinese, and the menu remembers your choice until the game's language changes. In Korean, Japanese, Russian or French the menu stays in that language and the button is hidden. With a translation pack on, item names and the game's other names show as the pack has them. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
+- **Language**: the menu starts in the game's language. The `EN` / `中文` button at the top right switches between English and Chinese, and the menu remembers your choice until the game's language changes. In Korean, Japanese, Russian or French the menu stays in that language and the button is hidden. With a translation pack on, item names and the game's other names show as the pack has them. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's `Language` setting.
 - **17 tabs**: Quick, Survivor, Items, Money & Trade, Time & Weather, Home & Build, Farm & Robots, Danger, Explore, People, Story & Events, Unlocks, Saves and Debug, plus **Changes**, **Mod tests** and **Game index**. Number keys `1`-`0` jump to the first ten tabs.
 - **Search**: `Ctrl+K` or the search box finds any tool on any tab, by English or Chinese words or by the game's command name.
 - **Stats**: drag a bar to set Satiety, Morale, Stamina, Health or Vitality, and lock them where they are with the game's stat lock.
-- **Item spawner**: pick an item by picture, search by name, Chinese name or id, or type any item id. Items go to your bag.
+- **Item spawner**: pick an item by picture, search by name, Chinese name or id, or type any item id. Items go to your bag. The **Recent** list keeps the last 40 items you spawned, and **One stack** sets the amount to a full stack.
+- **Pins**: click the star on any row and it also shows in the **Pinned** group at the top of the Quick tab. Click it again to take it off. Pins stay after you close the game.
 - **Weather and maps**: set any weather or go back to the forecast, and enter any explore map at once.
 - **Cheats the mod adds**: God mode, Infinite power, Peaceful mode, Freeze the clock, No fuel use, Instant crafting, cooking and brewing, Free build, Mature one pot or every plant, Water and fertilize all, Force a pot anomaly, Ally with everyone or one contact, Add exposure, finish any running event, step, pick a choice, end or reset the current event, Clear loan shark debt, Clear every debuff, Remove one buff, Set a loop reward level, Open the loop reward screen mid-run, Never spoil, Make all food fresh, Unlock every recipe and blueprint, Skip to a time of day, Repair all furniture, Container contents preview, Mark containers unsearched. They use the game's code to do it, and are marked **ADDED BY MOD**.
 - **Survivor values**: max stats, how fast each stat drains, move and interact speed, shop discount, loan cap and instant travel.
@@ -30,11 +31,11 @@ Survival Log ships with a GM panel its developer uses for testing, but players c
 - **Back up before every risky cheat**: a switch on the Saves tab, on by default. Red rows (game over, deleting saves, zombie waves and the like) back up your save first, named `BeforeRisky_<date>_<time>`, and don't run if the backup fails. Turn it off to run them without a backup.
 - **Game log**: the right column shows the game's replies and each thing you did. Everything is also written to `BepInEx\cheat-menu.log`.
 
-Each row is marked with where it comes from: **GAME** (the game's tool), **ADDED BY MOD** (a tool this mod adds), **EDITOR** and **NOT WIRED** (built into the game but doing nothing in the release game, shown greyed). Each tab can be filtered to the game's tools or the mod's.
+A row with no mark is the game's tool. **Added by mod** marks a tool this mod adds. **Editor** and **Not wired** are built into the game but do nothing in the release game, and are greyed. Each tab can be filtered to the game's tools or the mod's.
 
 ## Known issues
 
-- Rows marked **EDITOR** or **NOT WIRED** are greyed and can't be pressed: the release game ignores them.
+- Rows marked **Editor** or **Not wired** are greyed and can't be pressed: the release game ignores them.
 - The mod's cheats that stay on (God mode, Freeze the clock and the rest) start off every time the game starts.
 - Instant crafting finishes shredders, compressors, brewers, dye vats, stoves and drone trips. It doesn't speed up workbench crafting.
 - Mark containers unsearched only brings back the marker. What is inside was decided the first time the container was opened and stays the same.

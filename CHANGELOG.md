@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- New look for the whole menu, to match the other mods' windows.
+- Click the star on any row to pin it. Pinned rows show at the top of the Quick tab.
+- The item list has a Recent category with the last items you spawned, pictures on the categories, and a button for one full stack.
+- In the search results, click the place a tool comes from to go to it.
+- Searching items, picking an item and opening the Game index are faster.
+
 ## 0.4.18
 
 - Made for Survival Log 1.3.25706.

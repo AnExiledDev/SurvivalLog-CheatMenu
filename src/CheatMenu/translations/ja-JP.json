@@ -455,11 +455,6 @@
       "zh": "关闭",
       "text": "閉じる"
     },
-    "CheatMenu.MenuTexts.Lines.The cheats most people want, in one place. Pin any row from another tab to add it here.": {
-      "en": "The cheats most people want, in one place. Pin any row from another tab to add it here.",
-      "zh": "最常用的作弊都在这里。在其他标签页固定任意一行即可加到这里。",
-      "text": "よく使われるチートをまとめました。ほかのタブの項目をピン留めすると、ここに追加されます。"
-    },
     "CheatMenu.MenuTexts.Lines.All": {
       "en": "All",
       "zh": "全部",
@@ -479,11 +474,6 @@
       "en": "God mode",
       "zh": "无敌模式",
       "text": "無敵モード"
-    },
-    "CheatMenu.MenuTexts.Lines.ADDED BY MOD": {
-      "en": "ADDED BY MOD",
-      "zh": "模组新增",
-      "text": "MODが追加"
     },
     "CheatMenu.MenuTexts.Lines.Keeps all five stats at max, so you can't die.": {
       "en": "Keeps all five stats at max, so you can't die.",
@@ -1249,11 +1239,6 @@
       "en": "End run",
       "zh": "结束本局",
       "text": "プレイを終了"
-    },
-    "CheatMenu.MenuTexts.Lines.Every item in the game, searchable. Spawn into the bag, home storage or the car trunk.": {
-      "en": "Every item in the game, searchable. Spawn into the bag, home storage or the car trunk.",
-      "zh": "游戏里的所有物品，可搜索。生成到背包、家中储物或汽车后备箱。",
-      "text": "ゲーム内の全アイテムを検索できます。バッグ、家の収納、車のトランクに出せます。"
     },
     "CheatMenu.MenuTexts.Lines.items in the game": {
       "en": "items in the game",
@@ -2174,11 +2159,6 @@
       "en": "Clear rat marks",
       "zh": "清除老鼠标记",
       "text": "ネズミの印を消す"
-    },
-    "CheatMenu.MenuTexts.Lines.NOT WIRED": {
-      "en": "NOT WIRED",
-      "zh": "未接通",
-      "text": "未接続"
     },
     "CheatMenu.MenuTexts.Lines.The game has no command that only clears rat marks. Put a rat in every storage clears the old marks first.": {
       "en": "The game has no command that only clears rat marks. Put a rat in every storage clears the old marks first.",
@@ -4480,11 +4460,6 @@
       "zh": "编辑",
       "text": "編集"
     },
-    "CheatMenu.MenuTexts.Lines.These are in the game's command table, but nothing handles them in build 1.2.24330. Listed so nothing is hidden.": {
-      "en": "These are in the game's command table, but nothing handles them in build 1.2.24330. Listed so nothing is hidden.",
-      "zh": "这些在游戏的命令表里，但在 1.2.24330 版本中没有任何处理。列出来是为了不隐藏任何东西。",
-      "text": "ゲームのコマンド表にはありますが、ビルド 1.2.24330 では何も処理しません。隠しごとをしないために載せています。"
-    },
     "CheatMenu.MenuTexts.Lines.Add an aura": {
       "en": "Add an aura",
       "zh": "添加光环",
@@ -4635,11 +4610,6 @@
       "zh": "还没有改动。你在菜单里做的每件事都会显示在这里，带改动前的值。",
       "text": "まだ変更はありません。メニューでしたことはすべて、変更前の値と一緒にここに表示されます。"
     },
-    "CheatMenu.MenuTexts.Lines.Every built-in GM tool in game build 1.2.24330, read off the game code, and where each one is in this menu. Panel commands run from here with their fields.": {
-      "en": "Every built-in GM tool in game build 1.2.24330, read off the game code, and where each one is in this menu. Panel commands run from here with their fields.",
-      "zh": "游戏 1.2.24330 版本里的所有内置 GM 工具，从游戏代码中读出，以及每个工具在本菜单中的位置。面板命令可以在这里带字段直接执行。",
-      "text": "ゲームのビルド 1.2.24330 のコードから読み取った、すべての内蔵GMツールと、それぞれがこのメニューのどこにあるかの一覧です。パネルコマンドは、ここで欄に入力して実行できます。"
-    },
     "CheatMenu.MenuTexts.Lines.panel commands": {
       "en": "panel commands",
       "zh": "个面板命令",
@@ -4669,11 +4639,6 @@
       "en": "Filter by game name, e.g. Weather, PsOp, Codex",
       "zh": "按游戏名称筛选，例如 Weather、PsOp、Codex",
       "text": "ゲーム内の名前で絞り込み（例：Weather、PsOp、Codex）"
-    },
-    "CheatMenu.MenuTexts.Lines.Every panel command can be run from here: click run": {
-      "en": "Every panel command can be run from here: click run",
-      "zh": "每个面板命令都可以在这里执行：点击「执行」",
-      "text": "すべてのパネルコマンドをここから実行できます。「実行」をクリックしてください"
     },
     "CheatMenu.MenuTexts.Lines.Panel commands": {
       "en": "Panel commands",
@@ -4734,26 +4699,6 @@
       "en": "Results",
       "zh": "结果",
       "text": "結果"
-    },
-    "CheatMenu.MenuTexts.Lines.GAME": {
-      "en": "GAME",
-      "zh": "游戏",
-      "text": "ゲーム"
-    },
-    "CheatMenu.MenuTexts.Lines.EDITOR": {
-      "en": "EDITOR",
-      "zh": "编辑器",
-      "text": "エディター"
-    },
-    "CheatMenu.MenuTexts.Lines.STEAM": {
-      "en": "STEAM",
-      "zh": "STEAM",
-      "text": "STEAM"
-    },
-    "CheatMenu.MenuTexts.Lines.SPAWN": {
-      "en": "SPAWN",
-      "zh": "生成",
-      "text": "出す"
     },
     "CheatMenu.MenuTexts.Lines.Satiety": {
       "en": "Satiety",
@@ -5885,6 +5830,41 @@
       "zh": "请检查 {0}",
       "text": "{0}を確認してください"
     },
+    "CheatMenu.MenuTexts.Lines.Not wired": {
+      "en": "Not wired",
+      "zh": "未接通",
+      "text": "未接続"
+    },
+    "CheatMenu.MenuTexts.Lines.Editor": {
+      "en": "Editor",
+      "zh": "编辑器",
+      "text": "エディター"
+    },
+    "CheatMenu.MenuTexts.Lines.Steam": {
+      "en": "Steam",
+      "zh": "Steam",
+      "text": "Steam"
+    },
+    "CheatMenu.MenuTexts.Lines.Pinned": {
+      "en": "Pinned",
+      "zh": "已固定",
+      "text": "ピン留め"
+    },
+    "CheatMenu.MenuTexts.Lines.Recent": {
+      "en": "Recent",
+      "zh": "最近",
+      "text": "最近"
+    },
+    "CheatMenu.MenuTexts.Lines.One": {
+      "en": "One",
+      "zh": "1 个",
+      "text": "1個"
+    },
+    "CheatMenu.MenuTexts.Lines.One stack": {
+      "en": "One stack",
+      "zh": "一组",
+      "text": "1スタック"
+    },
     "CheatMenu.MenuTexts.Counts.{0} containers.One": {
       "en": "{0} container",
       "zh": "{0} 个容器",
@@ -6751,6 +6731,54 @@
       "en": "How big Cheat Menu's windows, panels and messages are, in percent, from 75 to 200. Set it to 0 to use the UiScale setting from Exiled's Toolkit instead.",
       "zh": "Cheat Menu 的窗口、面板和提示的大小（百分比），范围 75 到 200。设为 0 时改用 Exiled's Toolkit 的 UiScale 设置。",
       "text": "Cheat Menu のウィンドウ、パネル、メッセージの大きさです。75から200までのパーセントで指定します。0にすると、代わりに Exiled's Toolkit の UiScale 設定を使います。"
+    },
+    "CheatMenu.MenuTexts.Lines.The cheats most people want, in one place. Click the star on a row in any other tab to add it here.": {
+      "en": "The cheats most people want, in one place. Click the star on a row in any other tab to add it here.",
+      "zh": "最常用的作弊都在这里。在其他标签页点击某一行的星标，就能把它加到这里。",
+      "text": "よく使われるチートをまとめました。ほかのタブの項目で星を押すと、ここに追加されます。"
+    },
+    "CheatMenu.MenuTexts.Lines.Every item in the game. What you spawn goes to your bag.": {
+      "en": "Every item in the game. What you spawn goes to your bag.",
+      "zh": "游戏里的所有物品。生成的物品会放进你的背包。",
+      "text": "ゲーム内の全アイテムです。出したものはバッグに入ります。"
+    },
+    "CheatMenu.MenuTexts.Lines.Every developer tool built into the game, and where it is in this menu. You can run the panel commands from here.": {
+      "en": "Every developer tool built into the game, and where it is in this menu. You can run the panel commands from here.",
+      "zh": "游戏内置的所有开发者工具，以及它们在本菜单中的位置。面板命令可以在这里直接运行。",
+      "text": "ゲームに内蔵されたすべての開発者ツールと、このメニューでの場所です。パネルコマンドはここから実行できます。"
+    },
+    "CheatMenu.MenuTexts.Lines.The game lists these commands but does nothing with them. They're here so the list is complete.": {
+      "en": "The game lists these commands but does nothing with them. They're here so the list is complete.",
+      "zh": "游戏列出了这些命令，但不会做任何处理。放在这里是为了让列表完整。",
+      "text": "ゲームにあるコマンドですが、実行しても何も起きません。一覧をそろえるために載せています。"
+    },
+    "CheatMenu.MenuTexts.Lines.Click run to use a command from here.": {
+      "en": "Click run to use a command from here.",
+      "zh": "点击「运行」即可在这里使用命令。",
+      "text": "「実行」を押すと、ここからコマンドを使えます。"
+    },
+    "CheatMenu.MenuTexts.Lines.Items you spawn show up here.": {
+      "en": "Items you spawn show up here.",
+      "zh": "你生成的物品会显示在这里。",
+      "text": "出したアイテムがここに表示されます。"
+    },
+    "CheatMenu.MenuTexts.Lines.Nothing matches.": {
+      "en": "Nothing matches.",
+      "zh": "没有匹配项。",
+      "text": "一致するものがありません。"
+    },
+    "CheatMenu.MenuTexts.Counts.Saves the {0} settings that differ from before cheating..One": {
+      "en": "Saves the {0} setting that differs from before cheating.",
+      "zh": "保存与作弊前不同的 {0} 项设置。",
+      "text": "チート前と違う設定 {0} 件を保存します。"
+    },
+    "CheatMenu.MenuTexts.Counts.Saves the {0} settings that differ from before cheating..Many": {
+      "en": "Saves the {0} settings that differ from before cheating.",
+      "zh": "保存与作弊前不同的 {0} 项设置。",
+      "text": "チート前と違う設定 {0} 件を保存します。",
+      "counts": {
+        "other": "チート前と違う設定 {0} 件を保存します。"
+      }
     }
   }
 }

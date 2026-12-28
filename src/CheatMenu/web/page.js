@@ -12,7 +12,8 @@
   const CATALOG = window.CATALOG;
   const REFS = window.REFS;
   const KIND = { cmd: 'Panel command', read: 'Readout', sub: 'Panel sub-command', gm: 'Gm method', hook: 'GM hook' };
-  const CHIP = { G: '<span class="c gm">GAME</span>', M: '<span class="c add">ADDED BY MOD</span>', E: '<span class="c ed">EDITOR</span>', S: '<span class="c steam">STEAM</span>', X: '<span class="c nw">NOT WIRED</span>' };
+  // Where a cheat comes from, when it is not one of the game's working ones.
+  const CHIP = { M: '<span class="c add">Added by mod</span>', E: '<span class="c ed">Editor</span>', S: '<span class="c steam">Steam</span>', X: '<span class="c nw">Not wired</span>' };
   // Exiled's Toolkit's page API, once its script has run (see startWithToolkit).
   let etk = null;
   // Through the Toolkit's bridge. Nothing goes before its page API is there; the page says it is ready once it is.
@@ -87,82 +88,16 @@
   const nameOf = (x) => (state.lang === 'zh' && x.zh) || L.packName(x.n);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const EXTRA = `
-:host { all: initial; color: var(--steel); font-family: var(--ui); }
-.c.nb { color: var(--steel-3); border: 1px dashed var(--steel-3); }
-.c.nr { color: #ffb08f; border: 1px dashed rgba(255,176,143,.6); }
-.row.off .btn, .row.off .sw, .row.off .num, .row.off .drop { opacity: .35; pointer-events: none; }
-.row.formrow { grid-template-columns: 1fr; }
-.gmform { margin-top: 6px; padding: 8px 10px; border: 1px solid var(--line-2); background: rgba(0,0,0,.22); }
-.gmform header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font: 11px var(--mono); color: var(--amber-d); }
-.gmform header .btn { margin-left: auto; }
-.gmform .fl { display: flex; flex-wrap: wrap; gap: 6px 12px; }
-.gmform label { display: flex; align-items: center; gap: 6px; font: 11.5px var(--mono); color: var(--steel-2); }
-.gmform label i { font-style: normal; color: var(--steel-3); }
-.gmform .num { width: 110px; }
-.gmform .none { font: 11.5px var(--ui); color: var(--steel-3); }
-.irow .run { margin-left: 8px; font: 11px var(--mono); color: var(--amber); cursor: pointer; text-decoration: underline; }
-.irow + .gmform { margin: 0 14px 8px; }
-.statusbox { padding: 16px 18px 12px; border-bottom: 1px solid var(--line-2); font: 12px var(--mono); color: var(--steel-3); line-height: 1.6; }
-.statusbox b { color: var(--steel); }
-.statusbox .bad { color: #ffb08f; }
-.wait { padding: 10px 14px; font-size: 12px; color: var(--steel-3); }
-.row.specrow { grid-template-columns: 1fr auto; }
-.row.stack { display: block; }
-.tier { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin-top: 8px; }
-.fld { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.fld > .cap { font: 11px var(--mono); color: var(--steel-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fld > .fc { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 30px; }
-.fld .num { width: 96px; }
-.fld .dropw, .fld .drop { max-width: 100%; }
-.fld.grow { flex: 1 1 260px; }
-.fld.grow .num { width: 100%; }
-.tier .tgo { margin-left: auto; display: flex; align-items: center; gap: 6px; }
-.row details.more { margin-top: 8px; }
-.row details.more summary { cursor: pointer; font: 11px var(--mono); color: var(--steel-3); }
-.row details.more .tier { margin-top: 4px; }
-.pick { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; }
-.pick .rl { width: 30px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
-.pick .rl svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
-.combo { position: relative; display: flex; align-items: center; flex: 1; min-width: 0; }
-.cbin { width: 100%; min-width: 0; height: 30px; padding: 0 26px 0 8px; background: rgba(0,0,0,.45); border: 1px solid var(--line-2); font: 13px var(--ui); color: var(--steel); outline: 0; text-overflow: ellipsis; }
-.cbin:focus { border-color: var(--amber); }
-.cbin::placeholder { color: var(--steel-3); }
-.combo > svg { position: absolute; right: 8px; top: 8px; width: 14px; height: 14px; fill: none; stroke: var(--steel-3); stroke-width: 2; pointer-events: none; }
-.cbpop { position: absolute; left: 0; right: 0; top: calc(100% + 2px); max-height: 300px; overflow-y: auto; z-index: 20; background: #1d1a14; border: 1px solid var(--amber-d); box-shadow: 0 8px 24px rgba(0,0,0,.6); }
-.cbpop.up { top: auto; bottom: calc(100% + 2px); }
-.cbo { padding: 6px 10px; font: 12.5px/1.35 var(--ui); color: var(--steel-2); cursor: pointer; }
-.cbo:hover { background: rgba(255,255,255,.05); }
-.cbo.on { background: rgba(255,200,58,.14); color: var(--steel); }
-.cbo.blank, .cbo.use { color: var(--amber); font: 12px var(--mono); }
-.cbo.none { color: var(--steel-3); cursor: default; }
-.cbmore { height: 1px; }
-.group.popping { contain: none; content-visibility: visible; position: relative; z-index: 10; }
-.dropw { position: relative; display: inline-flex; min-width: 0; }
-.drop { position: relative; display: flex; align-items: center; height: 30px; min-width: 110px; max-width: 190px; padding: 0 26px 0 8px; background: rgba(0,0,0,.45); border: 1px solid var(--line-2); font: 13px var(--ui); color: var(--steel); text-align: left; cursor: pointer; outline: 0; }
-.drop .dl { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.drop > svg { position: absolute; right: 8px; top: 8px; width: 14px; height: 14px; fill: none; stroke: var(--steel-3); stroke-width: 2; pointer-events: none; }
-.drop:hover, .drop:focus, .drop.open { border-color: var(--amber); }
-.ctl .drop { max-width: 220px; }
-.dropw .cbpop { right: auto; min-width: 100%; width: max-content; max-width: 420px; }
-.ctl .dropw .cbpop { left: auto; right: 0; }
-.view[data-f="mod"] .row:not(.added), .view[data-f="game"] .row.added, .view[data-f="mod"] .group.nomod, .view[data-f="game"] .group.nogame { display: none; }
-.stbody { display: contents; }
-.row .lab p.info { margin-top: 6px; padding-left: 8px; border-left: 2px solid var(--line-2); color: var(--steel-2); white-space: pre-line; }
-`;
-
-  const css = (window.__slcheatmenuCss || '').replace(/:root/g, ':host').replace(/html, body \{[^}]*\}/, '') + EXTRA;
-
-  root.innerHTML = `<style>${css}</style>
+  root.innerHTML = `<style>${window.__slcheatmenuCss || ''}</style>
 <div id="stage">
-  <div id="veil"></div>
   <section id="cm" aria-label="Cheat Menu">
     <header id="top">
-      <div class="brand"><div class="mark">CHEAT<span>/</span>MENU</div><div class="sub"><span>Cheat and developer menu</span></div></div>
+      <span class="logo"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 10l3 2.5L8 15M13 15h3"/></svg></span>
+      <div class="brand"><div class="mark" data-nolang>Cheat Menu</div><div class="sub">Cheat and developer menu</div></div>
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" placeholder="Find any cheat or tool..." autocomplete="off"><kbd>Ctrl K</kbd></label>
       <div class="lamp" title="The game reports cheat evidence to its developer"><i></i><div><b>Telemetry on</b><span>the game reports cheat use</span></div></div>
       <button class="lang" id="lang" title="Switch between English and Chinese"><b data-l="en">EN</b><b data-l="zh">${CHINESE}</b></button>
-      <button class="x" id="close" title="Close"><span id="keyname"></span> <span>X</span></button>
+      <button class="x" id="close" title="Close"><span id="keyname"></span><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </header>
     <nav id="rail"></nav>
     <main id="main"><div id="tabhead"></div><div id="body"></div></main>
@@ -180,12 +115,30 @@
   </section>
 </div>`;
 
+  // Short lists of text kept in the browser: the console's history, the pinned rows and the last items spawned. Without
+  // storage they last until the page closes.
+  function readList(key) {
+    try {
+      const kept = JSON.parse(localStorage.getItem(key) || '[]');
+
+      return Array.isArray(kept) ? kept.filter((x) => typeof x === 'string') : [];
+    } catch (e) { return []; }
+  }
+
+  function keepList(key, list) {
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* no storage */ }
+  }
+
   // Clicks, wheels and keys stay in the panel, so the game under it never reacts to them.
   ['mousedown', 'mouseup', 'pointerdown', 'pointerup', 'click', 'wheel', 'keydown', 'keyup'].forEach((t) => host.addEventListener(t, (e) => e.stopPropagation()));
 
   const ITEMS = L.itemRows(window.GAMEITEMS);
   const ITEM_CATS = { 1: 'Food', 2: 'Medicine', 3: 'Books', 4: 'Electronics', 5: 'Leisure', 6: 'Tools', 8: 'Boxes', 9: 'Materials', 10: 'Seeds', 11: 'Fertilizer', 12: 'Traps', 13: 'Fuel', 14: 'Furniture', 15: 'Flowers', 16: 'Weapons & bait', 17: 'Robot modules', 18: 'Story items', 19: 'Decor', 20: 'Records', 21: 'Renovation', 22: 'Keys' };
-  const ITEM_CHUNK = 120;
+  const ITEM_CHUNK = 60;
+  // The category of the items spawned last, newest first.
+  const RECENT = 0;
+  const RECENT_KEY = 'slcheatmenu.recent';
+  const RECENT_MAX = 40;
   const COLORS = { Satiety: '#c9a14a', Morale: '#d36aa0', Stamina: '#e2b23a', Health: '#d9534f', Vitality: '#7fbf6a' };
 
   const state = {
@@ -615,7 +568,7 @@
     if (t.id === 'changes') return state.journal.filter((j) => !j.undone).length;
     if (t.id === 'index') return CATALOG.length;
 
-    return t.groups.reduce((n, g) => n + g.rows.length, 0);
+    return groupsOf(t).reduce((n, g) => n + g.rows.length, 0);
   }
 
   // ---------- tabs ----------
@@ -639,8 +592,8 @@
   }
 
   function headCounts(t) {
-    if (!t.__counts) {
-      const rows = t.groups.flatMap((g) => g.rows);
+    if (!t.__counts || t.id === 'quick') {
+      const rows = groupsOf(t).flatMap((g) => g.rows);
 
       t.__counts = { all: rows.length, mod: rows.filter((r) => r.s === 'M').length, ed: rows.filter((r) => r.s === 'E' || r.s === 'X').length };
     }
@@ -737,7 +690,6 @@
   function showTab(t) {
     let v = views[t.id];
 
-    $('#body').classList.toggle('flat', t.custom === 'items' || !!t.page);
     if (!v || t.page === 'changes' || t.page === 'modtests') {
       if (v) v.el.remove();
       v = views[t.id] = makeView(t);
@@ -764,9 +716,9 @@
     if (t.page === 'changes') changesPage(el);
     else if (t.page === 'index') indexPage(el);
     else if (t.page === 'modtests') modTestsPage(el);
-    else if (t.custom === 'items') el.append(itemSpawner(), hydrate(build(t.groups.map(groupHtml).join(''))));
+    else if (t.custom === 'items') { el.classList.add('items'); el.append(itemSpawner(), hydrate(build(t.groups.map(groupHtml).join('')))); }
     else {
-      const gs = t.groups.filter((g) => g.rows.length);
+      const gs = groupsOf(t).filter((g) => g.rows.length);
       const custom = CUSTOM[t.custom];
 
       el.innerHTML = '<div class="cols"><div class="col"></div><div class="col"></div></div>';
@@ -848,6 +800,61 @@
     return (slot.indexOf('in:') === 0 ? sp.in || [] : moreFields(sp)).find((x) => x.f === f);
   }
 
+  // ---------- pinned rows ----------
+  // The star on a row puts it on the Quick tab. Pins are the rows' keys, kept in this browser like the console's history.
+  const PINS_KEY = 'slcheatmenu.pins';
+  const pins = new Set(readList(PINS_KEY));
+
+  function pinnedGroup() {
+    return { t: 'Pinned', rows: Array.from(pins).map((k) => ROW.get(k)).filter(Boolean) };
+  }
+
+  // A tab's groups; the Quick tab starts with the pinned rows, once there are any.
+  function groupsOf(t) {
+    if (t.id !== 'quick' || !pins.size) return t.groups;
+
+    return [pinnedGroup()].concat(t.groups);
+  }
+
+  function togglePin(r) {
+    if (!pins.delete(r.key)) pins.add(r.key);
+    keepList(PINS_KEY, Array.from(pins));
+
+    const isOn = pins.has(r.key);
+
+    $$('.row[data-key]', $('#body')).forEach((row) => {
+      const star = row.dataset.key === r.key && $('.pin', row);
+
+      if (star) star.classList.toggle('on', isOn);
+    });
+    paintRailCounts();
+    redrawQuick();
+  }
+
+  // The Quick tab is made again with the new pins, in the same place when it is the one showing.
+  function redrawQuick() {
+    const v = views.quick;
+
+    if (!v) return;
+
+    const wasShowing = showing === v;
+    const y = $('#body').scrollTop;
+
+    if (wasShowing) { closeDrop(); showing = null; }
+    v.el.remove();
+    delete views.quick;
+    if (!wasShowing) return;
+
+    const t = TABS.find((x) => x.id === 'quick');
+
+    renderHead(t);
+    showTab(t);
+    $('#body').scrollTop = y;
+  }
+
+  // Rows of the Quick tab are there already, and one that does nothing in the game isn't worth a pin.
+  const canPin = (r) => r.key.indexOf('quick|') !== 0 && r.s !== 'E' && r.s !== 'X' && r.bind.kind !== 'none';
+
   function groupHtml(g) {
     const mod = g.rows.some((r) => r.s === 'M');
     const game = g.rows.some((r) => r.s !== 'M');
@@ -879,7 +886,7 @@
     const info = sp && sp.info ? `<p class="info" data-nolang data-of="${esc(sp.live || '*')}" hidden></p>` : '';
     const ctl = b.kind === 'form' ? '' : stack ? tierHtml(r) : `<div class="ctl">${sp ? specControlsHtml(r) : controlHtml(r)}</div>`;
 
-    return `<div class="${cls}" data-key="${esc(r.key)}"><div class="lab"><b>${esc(r.l)}</b>${CHIP[r.s] || ''}${d ? `<p>${esc(d)}</p>` : ''}${info}${extra || ''}</div>${ctl}</div>`;
+    return `<div class="${cls}" data-key="${esc(r.key)}"><div class="lab">${canPin(r) ? `<button class="pin${pins.has(r.key) ? ' on' : ''}" data-do="pin"></button>` : ''}<b>${esc(r.l)}</b>${CHIP[r.s] || ''}${d ? `<p>${esc(d)}</p>` : ''}${info}${extra || ''}</div>${ctl}</div>`;
   }
 
   // The fields of one of the game's messages, typed in by hand, with a button that sends it.
@@ -1591,6 +1598,8 @@
     const slot = t.dataset.slot;
 
     switch (t.dataset.do) {
+      case 'pin': return togglePin(r);
+      case 'jump': return jumpTo({ tab: TABS.find((x) => x.id === r.key.split('|')[0]), r });
       case 'spec': return runSpec(r);
       case 'fire': return fireRow(r, t);
       case 'tog': return togRow(r);
@@ -1670,7 +1679,7 @@
 
   // ---------- custom groups ----------
   function statGroup(v) {
-    const g = h(`<section class="group"><h2>Stats<em>drag to set</em></h2><div class="row"><div class="lab"><b>Lock all stats where they are</b>${CHIP.G}<p>Stats don't go up or down until you turn this off.</p></div><div class="ctl"><button class="sw" data-set="flag:LockCharacterAttr"></button></div></div><div class="stbody"></div></section>`);
+    const g = h(`<section class="group"><h2>Stats<em>drag to set</em></h2><div class="row"><div class="lab"><b>Lock all stats where they are</b><p>Stats don't go up or down until you turn this off.</p></div><div class="ctl"><button class="sw" data-set="flag:LockCharacterAttr"></button></div></div><div class="stbody"></div></section>`);
 
     $('.sw', g).onclick = () => {
       const x = flagSetting('LockCharacterAttr');
@@ -1694,7 +1703,7 @@
 
   function statRow(v) {
     const max = v.max || Math.max(100, v.v);
-    const el = h(`<div class="stat"><b>${v.k}</b><div class="bar" style="--col:${COLORS[v.k] || '#ccc'}"><i style="width:${Math.min(100, v.v / max * 100)}%"></i></div><span class="v">${Math.round(v.v)}/${Math.round(max)}</span><span></span></div>`);
+    const el = h(`<div class="stat"><b>${v.k}</b><div class="bar" style="--col:${COLORS[v.k] || '#ccc'}"><i style="width:${Math.min(100, v.v / max * 100)}%"></i></div><span class="v">${Math.round(v.v)}/${Math.round(max)}</span></div>`);
     const bar = $('.bar', el);
     let to = v.v;
     const setFrom = (e) => {
@@ -1723,7 +1732,7 @@
   }
 
   function weatherGroup() {
-    const g = h(`<section class="group"><h2>Weather<em>${GAME.weather.length}</em></h2><div class="row"><div class="lab"><b>Back to the forecast</b>${CHIP.G}<p>Lets the game pick the weather again from its forecast.</p></div><div class="ctl"><button class="btn ghost">Reset</button></div></div><div class="tiles">${GAME.weather.map((w, i) => `<button class="tile" data-w="${w.id}" data-i="${i}"><img src="${w.i}" alt="" loading="lazy" decoding="async"><span>${esc(nameOf(w))}</span></button>`).join('')}</div></section>`);
+    const g = h(`<section class="group"><h2>Weather<em>${GAME.weather.length}</em></h2><div class="row"><div class="lab"><b>Back to the forecast</b><p>Lets the game pick the weather again from its forecast.</p></div><div class="ctl"><button class="btn ghost">Reset</button></div></div><div class="tiles">${GAME.weather.map((w, i) => `<button class="tile" data-w="${w.id}" data-i="${i}"><img src="${w.i}" alt="" loading="lazy" decoding="async"><span>${esc(nameOf(w))}</span></button>`).join('')}</div></section>`);
     const setW = (id) => {
       const was = weatherSetting.get();
 
@@ -1742,7 +1751,7 @@
   }
 
   function mapGroup() {
-    const g = h(`<section class="group"><h2>Go there now<em>${GAME.maps.length}</em></h2><div class="gnote" style="color:var(--steel-3)">Skips the map, the day and time rules, and the trip.</div><div class="tiles maps">${GAME.maps.map((m, i) => `<button class="tile" data-i="${i}">${m.i ? `<img src="${m.i}" alt="" loading="lazy" decoding="async">` : ''}<span>${esc(nameOf(m))}</span><small>${m.id}</small></button>`).join('')}</div></section>`);
+    const g = h(`<section class="group"><h2>Go there now<em>${GAME.maps.length}</em></h2><div class="gnote plain">Skips the map, the day and time rules, and the trip.</div><div class="tiles maps">${GAME.maps.map((m, i) => `<button class="tile" data-i="${i}">${m.i ? `<img src="${m.i}" alt="" loading="lazy" decoding="async">` : ''}<span>${esc(nameOf(m))}</span><small>${m.id}</small></button>`).join('')}</div></section>`);
 
     $('.tiles', g).onclick = (e) => {
       const t = e.target.closest && e.target.closest('.tile');
@@ -1762,7 +1771,7 @@
   }
 
   function peopleGroup() {
-    const g = h(`<section class="group"><h2>Neighbour<em>quick</em></h2><div class="row"><div class="lab"><b>Affinity and rescue</b>${CHIP.G}<p>Adds to the neighbour's affinity or rescue progress.</p></div><div class="ctl"><input class="num" value="10"><button class="btn" data-c="AddNeighborAffinity">Affinity</button><button class="btn" data-c="AddNeighborRescueProgress">Rescue</button></div></div></section>`);
+    const g = h(`<section class="group"><h2>Neighbour<em>quick</em></h2><div class="row"><div class="lab"><b>Affinity and rescue</b><p>Adds to the neighbour's affinity or rescue progress.</p></div><div class="ctl"><input class="num" value="10"><button class="btn" data-c="AddNeighborAffinity">Affinity</button><button class="btn" data-c="AddNeighborRescueProgress">Rescue</button></div></div></section>`);
     const n = $('.num', g);
 
     $$('[data-c]', g).forEach((b) => {
@@ -1783,12 +1792,33 @@
   }
 
   // ---------- items ----------
+  const FIND_ICON = '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+
+  let recentIds = readList(RECENT_KEY).slice(0, RECENT_MAX);
+
+  function recentItems() {
+    const byId = new Map(ITEMS.map((i) => [String(i.id), i]));
+
+    return recentIds.map((id) => byId.get(id)).filter(Boolean);
+  }
+
+  function rememberItem(it) {
+    recentIds = L.newestFirst(recentIds, String(it.id), RECENT_MAX);
+    keepList(RECENT_KEY, recentIds);
+  }
+
   // Every item in the game, by category or by search. A category or a search can find thousands, so the grid draws
   // them a chunk at a time as it scrolls.
   function itemSpawner() {
-    const cats = Object.keys(ITEM_CATS).map(Number).filter((c) => ITEMS.some((i) => i.c === c));
-    const wrap = h(`<div class="spawner"><div><div class="chips">${cats.map((c) => `<button class="chip${c === state.cat ? ' on' : ''}" data-c="${c}">${ITEM_CATS[c]}</button>`).join('')}</div><label class="search" style="margin:0 0 12px;max-width:none"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="iq" placeholder="Search items by name, Chinese name or id" autocomplete="off" spellcheck="false"></label><div class="igrid"></div></div><div class="detail"></div></div>`);
-    const chips = $('.chips', wrap);
+    const byCat = new Map();
+
+    ITEMS.forEach((i) => byCat.set(i.c, (byCat.get(i.c) || []).concat(i)));
+
+    const cats = Object.keys(ITEM_CATS).map(Number).filter((c) => byCat.has(c));
+    const chip = (c, name, count, icon) => `<button class="chip${c === state.cat ? ' on' : ''}" data-c="${c}">${icon ? `<img src="${icon}" alt="">` : '<i></i>'}<span>${name}</span><b>${count}</b></button>`;
+    const catChip = (c) => chip(c, ITEM_CATS[c], byCat.get(c).length, (byCat.get(c).find((i) => i.i) || {}).i);
+    const wrap = h(`<div class="spawner"><div class="icats">${chip(RECENT, 'Recent', recentIds.length, '')}${cats.map(catChip).join('')}</div><div class="ilist"><label class="search in">${FIND_ICON}<input id="iq" placeholder="Search items by name, Chinese name or id" autocomplete="off" spellcheck="false"></label><div class="igrid"></div></div><div class="detail"></div></div>`);
+    const chips = $('.icats', wrap);
     const grid = $('.igrid', wrap);
     const iq = $('#iq', wrap);
     let list = [];
@@ -1817,11 +1847,13 @@
       const q = iq.value.trim();
 
       clearTimeout(timer);
-      list = q ? L.findItems(ITEMS, q) : ITEMS.filter((i) => i.c === state.cat);
+      list = q ? L.findItems(ITEMS, q) : state.cat === RECENT ? recentItems() : byCat.get(state.cat) || [];
       drawn = 0;
       grid.innerHTML = '';
       grid.scrollTop = 0;
       if (list.length) return more();
+
+      if (!q) { grid.innerHTML = '<div class="empty">Items you spawn show up here.</div>'; localize(grid); return; }
 
       const isId = /^\d+$/.test(q);
 
@@ -1874,19 +1906,22 @@
     const it = state.item;
     const d = $('.detail', wrap);
 
-    d.innerHTML = `<div class="big">${it.i ? `<img src="${it.i}" alt="">` : ''}</div><h3>${esc(nameOf(it))}</h3><div class="meta">id ${it.id} - <span>stack</span> ${it.st} - <span>${ITEM_CATS[it.c] || 'Other'}</span></div><div class="stepper"><button class="btn ghost" data-d="-10">-10</button><button class="btn ghost" data-d="-1">-1</button><input class="num" inputmode="numeric" value="${state.count}"><button class="btn ghost" data-d="1">+1</button><button class="btn ghost" data-d="10">+10</button></div><button class="go">SPAWN</button><div class="foot">Goes to your bag. When the bag is full the game stops adding, so you can get fewer (AddItem).</div>`;
+    d.innerHTML = `<div class="big">${it.i ? `<img src="${it.i}" alt="">` : ''}</div><h3>${esc(nameOf(it))}</h3><div class="meta">id ${it.id} - <span>stack</span> ${it.st} - <span>${ITEM_CATS[it.c] || 'Other'}</span></div><div class="stepper"><button class="btn ghost" data-d="-10">-10</button><button class="btn ghost" data-d="-1">-1</button><input class="num" inputmode="numeric" value="${state.count}"><button class="btn ghost" data-d="1">+1</button><button class="btn ghost" data-d="10">+10</button></div>${+it.st > 1 ? `<div class="seg"><button data-n="1">One</button><button data-n="${+it.st}"><span>One stack</span> (${+it.st})</button></div>` : ''}<button class="go">Spawn</button><div class="foot">Goes to your bag. When the bag is full the game stops adding, so you can get fewer (AddItem).</div>`;
     localize(d);
 
     const n = $('.num', d);
     const go = $('.go', d);
 
     $$('[data-d]', d).forEach((b) => { b.onclick = () => { state.count = Math.max(1, (+n.value || 0) + +b.dataset.d); n.value = state.count; }; });
+    $$('[data-n]', d).forEach((b) => { b.onclick = () => { state.count = +b.dataset.n; n.value = state.count; }; });
     n.oninput = () => { state.count = Math.max(1, Math.floor(+n.value) || 1); };
     // Once the box is left it shows the count that will be spawned, so a typo or a zero never sits there.
     n.onchange = () => { n.value = state.count; };
     n.onkeydown = (e) => { if (e.key === 'Enter') { n.value = state.count; go.click(); } };
     go.onclick = () => cheat(() => {
       log(say('Spawn item: {0} x{1} (id {2})', nameOf(it), state.count, it.id));
+      rememberItem(it);
+      setProp($('.chip[data-c="0"] b', wrap), 'textContent', String(recentIds.length));
       once({ l: 'Spawn item', s: 'G', tab: 'items', ref: ['AddItem'] }, `${it.n} x${state.count}`);
       post({ msgHead: S.AddItem.id, ItemConfigId: it.id, Count: state.count, RequestId: 'cheatmenu' + nextId }, 'Spawn item');
     });
@@ -1962,8 +1997,8 @@
     const bak = state.backedUp;
     const top = h(`<section class="group before"><h2>Before cheating<em>${bak ? 'backup: ' + esc(bak) : backup.step === 'failed' ? 'backup failed' : 'no cheats yet'}</em></h2>
       <div class="bstat"><div><b>${changed.length}</b><span>settings differ from before</span></div><div><b>${oneTime.length}</b><span>one-time actions</span></div><div><b>${live.length}</b><span>changes in the journal</span></div></div>
-      <div class="row"><div class="lab"><b>Return to before cheating</b><span class="c add">ADDED BY MOD</span><p>Puts every switch back the way it was when you first opened the menu this session, and the weather back to the forecast. One-time actions (items, skipped days, kills) stay.</p></div><div class="ctl"><button class="btn" id="tobase"${changed.length ? '' : ' disabled'}>Restore settings</button></div></div>
-      <div class="row"><div class="lab"><b>Load the before-cheating backup</b><span class="c gm">GAME</span><p>${bak ? `Undoes everything, one-time actions too, by loading the save the menu backed up before your first cheat: <b>${esc(bak)}</b>. Anything since then is lost.` : 'The menu backs up your save the moment you make your first change, so this has something to load.'}</p></div><div class="ctl"><button class="btn red" id="loadbak"${bak ? '' : ' disabled'}>${confirmLoad ? 'Click again to load' : 'Load backup'}</button></div></div></section>`);
+      <div class="row"><div class="lab"><b>Return to before cheating</b>${CHIP.M}<p>Puts every switch back the way it was when you first opened the menu this session, and the weather back to the forecast. One-time actions (items, skipped days, kills) stay.</p></div><div class="ctl"><button class="btn" id="tobase"${changed.length ? '' : ' disabled'}>Restore settings</button></div></div>
+      <div class="row"><div class="lab"><b>Load the before-cheating backup</b><p>${bak ? `Undoes everything, one-time actions too, by loading the save the menu backed up before your first cheat: <b>${esc(bak)}</b>. Anything since then is lost.` : 'The menu backs up your save the moment you make your first change, so this has something to load.'}</p></div><div class="ctl"><button class="btn red" id="loadbak"${bak ? '' : ' disabled'}>${confirmLoad ? 'Click again to load' : 'Load backup'}</button></div></div></section>`);
 
     $('#tobase', top).onclick = returnToBefore;
     $('#loadbak', top).onclick = () => {
@@ -1977,13 +2012,13 @@
     };
     body.append(top);
 
-    const pg = h(`<section class="group"><h2>Presets<em>${state.presets.length + 1}</em></h2><div class="gnote" style="color:var(--steel-3)">A preset is a saved set of switches. Apply one to set up a test, then pick Default to go back. They are kept in BepInEx/config/CheatMenu/presets.json.</div><div class="presets"></div>
-      <div class="row"><div class="lab"><b>Save the current settings as a preset</b><p>${changed.length ? `Saves the ${changed.length} settings that differ from before cheating.` : 'Change some settings first. A preset only stores what differs from before cheating.'}</p></div><div class="ctl"><input class="num wide" id="pname" placeholder="Preset name"><button class="btn" id="psave"${changed.length ? '' : ' disabled'}>Save</button></div></div></section>`);
+    const pg = h(`<section class="group"><h2>Presets<em>${state.presets.length + 1}</em></h2><div class="gnote plain">A preset is a saved set of switches. Apply one to set up a test, then pick Default to go back. They are kept in BepInEx/config/CheatMenu/presets.json.</div><div class="presets"></div>
+      <div class="row"><div class="lab"><b>Save the current settings as a preset</b><p>${changed.length ? sayCount('Saves the {0} setting that differs from before cheating.', 'Saves the {0} settings that differ from before cheating.', changed.length) : 'Change some settings first. A preset only stores what differs from before cheating.'}</p></div><div class="ctl"><input class="num wide" id="pname" placeholder="Preset name"><button class="btn" id="psave"${changed.length ? '' : ' disabled'}>Save</button></div></div></section>`);
     const list = $('.presets', pg);
     const card = (p, builtin) => {
       const entries = builtin ? changed.map((k) => [k, BASE.get(k)]) : Object.entries(p.values);
-      const items = entries.map(([k, v]) => { const x = setting(k); return x ? `<li><span>${esc(tabName(x.tab))} > ${esc(x.l)}</span><b>${esc(x.show(v))}</b>${x.s === 'M' ? '<i class="c add">MOD</i>' : ''}</li>` : ''; }).join('');
-      const active = !builtin && entries.every(([k, v]) => setting(k) && setting(k).get() === v);
+      const items = entries.map(([k, v]) => { const x = setting(k); return x ? `<li><span>${esc(tabName(x.tab))} > ${esc(x.l)}</span><b>${esc(x.show(v))}</b>${x.s === 'M' ? CHIP.M : ''}</li>` : ''; }).join('');
+      const active = !builtin && entries.length > 0 && entries.every(([k, v]) => setting(k) && setting(k).get() === v);
       const el = h(`<div class="preset${builtin ? ' base' : ''}${active || (builtin && !changed.length) ? ' active' : ''}"><header><b>${esc(p.name)}</b><small>${builtin ? 'built in - the settings this session started with' : esc(p.made)}</small></header><ul>${items || `<li class="none">${builtin ? 'Nothing to change: you are at the default.' : 'Empty'}</li>`}</ul><footer><button class="btn">${builtin ? 'Apply default' : 'Apply'}</button>${builtin ? '' : '<button class="btn ghost del">Delete</button>'}</footer></div>`);
 
       $('.btn', el).onclick = () => builtin ? returnToBefore() : applyPreset(p);
@@ -2066,6 +2101,8 @@
     });
   }
 
+  const INDEX_CHUNK = 50;
+
   function indexPage(body) {
     const where = new Map();
     const at = (k) => where.get(k) || where.set(k, []).get(k);
@@ -2075,29 +2112,63 @@
       t.groups.forEach((g) => g.rows.forEach((r) => r.ref.forEach((k) => at(k).push({ tab: t, l: r.l, r }))));
     });
 
-    const box = h(`<div><div class="ibar"><label class="search" style="margin:0;max-width:none;flex:1"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="ixq" placeholder="Filter by game name, e.g. Weather, PsOp, Codex"></label><span class="cov">Every panel command can be run from here: click run</span></div><div class="ilist"></div></div>`);
-    const out = $('.ilist', box);
+    const box = h(`<div><div class="ibar"><label class="search in">${FIND_ICON}<input id="ixq" placeholder="Filter by game name, e.g. Weather, PsOp, Codex"></label><span class="cov">Click run to use a command from here.</span></div><div class="ixlist"></div></div>`);
+    const out = $('.ixlist', box);
     const ixq = $('#ixq', box);
+    const byKind = Object.keys(KIND).map((kind) => ({ kind, all: CATALOG.filter((c) => c.kind === kind) }));
     let timer = null;
-    const paint = () => {
-      const q = ixq.value.trim().toLowerCase();
-      let html = '';
+    // The lines still to draw, and the group of the last one drawn.
+    let left = [];
+    let io = null;
 
-      Object.keys(KIND).forEach((kind) => {
-        const list = CATALOG.filter((c) => c.kind === kind && (!q || (c.key + ' ' + c.src).toLowerCase().includes(q)));
+    const line = (c) => {
+      const w = where.get(c.key) || [];
 
-        if (!list.length) return;
-
-        html += `<section class="group"><h2>${KIND[kind]}s<em>${list.length}</em></h2>${list.map((c) => {
-          const w = where.get(c.key) || [];
-
-          return `<div class="irow" data-key="${esc(c.key)}"><code>${esc(c.key)}</code><span class="isrc">${esc(c.src)}${c.via ? ' - via ' + esc(c.via) : ''}${kind === 'cmd' && S[c.key] ? '<a class="run">run</a>' : ''}</span><span class="iw">${w.length ? w.map((x, i) => `<a data-i="${i}">${esc(x.tab.name)} > ${esc(x.l)}</a>`).join('') : '<em>not in the menu</em>'}</span></div>`;
-        }).join('')}</section>`;
-      });
-      out.innerHTML = html;
-      if (translated() || HAN.test(html)) localize(out);
+      return `<div class="irow" data-key="${esc(c.key)}"><code>${esc(c.key)}</code><span class="isrc">${esc(c.src)}${c.via ? ' - via ' + esc(c.via) : ''}${c.kind === 'cmd' && S[c.key] ? '<a class="run">run</a>' : ''}</span><span class="iw">${w.length ? w.map((x, i) => `<a data-i="${i}">${esc(x.tab.name)} > ${esc(x.l)}</a>`).join('') : '<em>not in the menu</em>'}</span></div>`;
     };
 
+    // The next lines, each kind under a heading of its own. The list is long, so the rest waits until it is scrolled to.
+    const more = () => {
+      const now = left.splice(0, INDEX_CHUNK);
+      const old = $('.imore', out);
+
+      if (old) old.remove();
+      byKind.forEach(({ kind }) => {
+        const lines = now.filter((x) => x.c.kind === kind);
+
+        if (!lines.length) return;
+
+        const html = lines.map((x) => line(x.c)).join('');
+        const group = $(`.group[data-kind="${kind}"]`, out);
+
+        if (group) group.append(build(html));
+        else out.append(build(`<section class="group" data-kind="${kind}"><h2>${KIND[kind]}s<em>${lines[0].total}</em></h2>${html}</section>`));
+      });
+      if (!left.length) return;
+      if (!io) return more();
+
+      const marker = h('<div class="imore"></div>');
+
+      out.append(marker);
+      io.disconnect();
+      io.observe(marker);
+    };
+
+    const paint = () => {
+      const q = ixq.value.trim().toLowerCase();
+
+      if (io) io.disconnect();
+      left = byKind.flatMap(({ all }) => {
+        const list = all.filter((c) => !q || (c.key + ' ' + c.src).toLowerCase().includes(q));
+
+        return list.map((c) => ({ c, total: list.length }));
+      });
+      out.innerHTML = '';
+      if (left.length) more();
+      else out.append(h('<div class="empty">Nothing matches.</div>'));
+    };
+
+    if (window.IntersectionObserver) io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) more(); }, { root: $('#body'), rootMargin: '400px' });
     out.onclick = (e) => {
       const a = e.target.closest && e.target.closest('a');
       const row = a && a.closest('.irow');
@@ -2172,8 +2243,11 @@
 
     const needle = q.toLowerCase();
     const hits = [];
+    const homeNames = new Set(TABS.filter((t) => t.id !== 'quick').flatMap((t) => t.groups).flatMap((g) => g.rows).map((r) => r.l));
 
     TABS.forEach((tab) => tab.groups.forEach((g) => g.rows.forEach((r) => {
+      // A row on the Quick tab is found in its home tab, not twice.
+      if (tab.id === 'quick' && homeNames.has(r.l)) return;
       if (hayOf(r, g).includes(needle)) hits.push({ tab, g, r });
     })));
 
@@ -2185,9 +2259,8 @@
     const body = $('#body');
 
     el.className = 'view';
-    body.classList.add('flat');
     if (!hits.length) el.append(h('<div class="empty">Nothing matches. Try a Chinese word, or a game command in the Game index.</div>'));
-    else el.append(hydrate(build(`<section class="group results"><h2>Results</h2>${hits.filter(({ r }) => shown(r)).slice(0, 60).map(({ tab, g, r }) => rowHtml(r, `<p class="where">${tab.name} > ${g.t}</p>`)).join('')}</section>`)));
+    else el.append(hydrate(build(`<section class="group results"><h2>Results</h2>${hits.filter(({ r }) => shown(r)).slice(0, 60).map(({ tab, g, r }) => rowHtml(r, `<p><a class="where" data-do="jump">${tab.name} > ${g.t}</a></p>`)).join('')}</section>`)));
     body.append(el);
     showView(v);
     syncView(el);
@@ -2199,7 +2272,7 @@
   const HISTORY_KEY = 'slcheatmenu.history';
   const HISTORY_MAX = 50;
 
-  try { const kept = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); if (Array.isArray(kept)) state.history = kept.filter((x) => typeof x === 'string').slice(0, HISTORY_MAX); } catch (e) { /* no saved history */ }
+  state.history = readList(HISTORY_KEY).slice(0, HISTORY_MAX);
 
   function runCommand(line) {
     const text = line.trim();
@@ -2209,7 +2282,7 @@
     if (state.history[0] !== text) state.history.unshift(text);
     state.history.length = Math.min(state.history.length, HISTORY_MAX);
     state.hpos = -1;
-    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(state.history)); } catch (e) { /* history then lasts only while the page is open */ }
+    keepList(HISTORY_KEY, state.history);
 
     if (text === 'help') return log(say('A game command and its fields: AddItem ItemConfigId=1203 Count=20. Or a whole message: {"msgHead":52,"Scale":4}. Or tab NAME. history lists what you typed before; the up and down arrows bring it back. Every command is listed in the Game index.'), 'mod');
     if (text === 'history') return log(state.history.length > 1 ? say('Earlier commands, newest first:') + '\n' + state.history.slice(1, 21).join('\n') : say('No earlier commands yet.'), 'mod');
@@ -2246,8 +2319,7 @@
   }
 
   // ---------- wiring ----------
-  // Runs once the Toolkit's page API is there: at once when its script ran first, else when it runs. The stage fills
-  // the screen at any size, so the window on it is what follows the UI size and has to fit.
+  // Runs once the Toolkit's page API is there: at once when its script ran first, else when it runs.
   function startWithToolkit(api) {
     etk = api;
     etk.addStyle(document, FONTS_ID, FONTS);
@@ -2255,17 +2327,10 @@
     send('ready');
   }
 
-  function fitStage() {
-    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-
-    $('#stage').style.transform = `scale(${s}) translate(-50%, -50%)`;
-  }
-
   function wire() {
     const cmd = $('#cmd');
     const q = $('#q');
 
-    addEventListener('resize', fitStage);
     q.oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => search(q.value.trim()), 150); };
     cmd.onkeydown = (e) => {
       if (e.key === 'Enter') { runCommand(cmd.value); cmd.value = ''; }
@@ -2351,7 +2416,7 @@
   TABS.push(
     { id: 'changes', name: 'Changes', title: 'Changes & Presets', page: 'changes', blurb: 'Every change you made, with what it was before. Undo one, save a set as a preset, or go back to before you cheated.', groups: [] },
     { id: 'modtests', name: 'Mod tests', page: 'modtests', blurb: 'Test cheats other mods add, to check their features quickly. Each mod adds its own.', groups: [] },
-    { id: 'index', name: 'Game index', page: 'index', blurb: 'Every built-in GM tool in game build 1.2.24330, read off the game code, and where each one is in this menu. Panel commands run from here with their fields.', groups: [] }
+    { id: 'index', name: 'Game index', page: 'index', blurb: 'Every developer tool built into the game, and where it is in this menu. You can run the panel commands from here.', groups: [] }
   );
   window.TAB_ICONS.changes = '<path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4M12 8v4l3 2"/>';
   window.TAB_ICONS.modtests = '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>';
@@ -2385,7 +2450,6 @@
       state.names = names;
       state.open = true;
       host.style.display = 'block';
-      fitStage();
       refresh();
       renderVitals();
     },

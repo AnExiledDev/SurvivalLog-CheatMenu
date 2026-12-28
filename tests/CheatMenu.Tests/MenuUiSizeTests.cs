@@ -9,7 +9,7 @@ namespace CheatMenu.Tests;
 /// <summary>
 /// The menu follows Exiled's Toolkit's UI size: the shipped bundle hands the Toolkit its window, run in Jint on a fake
 /// game page (PageFake.js) with the Toolkit's own page API (api.js), which the game may run before or after the menu.
-/// The stage under the window fills the screen at any size, so handing it over would never let the window be fitted;
+/// The stage under the window fills the screen and never shrinks, so handing it over would never let the window be fitted;
 /// the window itself is what is zoomed and what must fit.
 /// </summary>
 public class MenuUiSizeTests
@@ -75,27 +75,19 @@ public class MenuUiSizeTests
     }
 
     /// <summary>
-    /// Zoom scales a window's pixel offsets but not its percentages, so a window placed by pixels drifts off center as
-    /// it grows. Its left and top must be 50% less half its size to stay centered on the 1920x1080 stage at any zoom.
+    /// Zoom scales a window's pixel offsets, so a window placed by pixels drifts off center as it grows. The stage
+    /// centers it instead, at any zoom.
     /// </summary>
     [Fact]
-    public void The_window_is_centered_on_the_stage_by_half_its_size_so_a_zoom_keeps_it_centered()
+    public void The_stage_centers_the_window_so_a_zoom_keeps_it_centered()
     {
-        var rule = Regex.Match(LogicTests.Web("menu.css"), @"(?m)^#cm \{(?<body>[^}]*)\}").Groups["body"].Value;
+        var css = LogicTests.Web("menu.css");
+        var window = Regex.Match(css, @"(?m)^#cm \{(?<body>[^}]*)\}").Groups["body"].Value;
+        var stage = Regex.Match(css, @"(?m)^#stage \{(?<body>[^}]*)\}").Groups["body"].Value;
 
-        double Px(string property) => double.Parse(Regex.Match(rule, $@"(?<![-\w]){property}: (?<n>\d+(\.\d+)?)px").Groups["n"].Value, CultureInfo.InvariantCulture);
-
-        double HalfOff(string property)
-        {
-            var calc = Regex.Match(rule, $@"(?<![-\w]){property}: calc\(50% - (?<n>\d+(\.\d+)?)px\)");
-
-            Assert.True(calc.Success, $"#cm {property} is not calc(50% - Npx)");
-
-            return double.Parse(calc.Groups["n"].Value, CultureInfo.InvariantCulture);
-        }
-
-        Assert.Equal(Px("width") / 2, HalfOff("left"));
-        Assert.Equal(Px("height") / 2, HalfOff("top"));
+        Assert.Contains("place-items: center", stage);
+        Assert.Contains("position: relative", window);
+        Assert.DoesNotMatch(@"(?<![-\w])(left|top|margin|transform):", window);
     }
 
     /// <summary>

@@ -26,7 +26,7 @@
 
   const T = [];
 
-  T.push({ id: 'quick', name: 'Quick', blurb: 'The cheats most people want, in one place. Pin any row from another tab to add it here.', groups: [
+  T.push({ id: 'quick', name: 'Quick', blurb: 'The cheats most people want, in one place. Click the star on a row in any other tab to add it here.', groups: [
     grp('Survival', [
       tog('God mode', 'M', 'Keeps all five stats at max, so you can\'t die.'),
       tog('Lock stats where they are', 'G', 'The game\'s attribute lock.'),
@@ -89,7 +89,7 @@
     ], { warn: true })
   ]});
 
-  T.push({ id: 'items', name: 'Items', blurb: 'Every item in the game, searchable. Spawn into the bag, home storage or the car trunk.', custom: 'items', groups: [
+  T.push({ id: 'items', name: 'Items', blurb: 'Every item in the game. What you spawn goes to your bag.', custom: 'items', groups: [
     grp('Food', [
       tog('Never spoil', 'M', 'Nothing rots, and food stays as fresh as it is now while this is on.'),
       btn('Make all food fresh', 'M', 'Makes every food item everywhere as fresh as new.', 'Freshen')

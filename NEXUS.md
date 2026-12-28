@@ -15,9 +15,10 @@ Survival Log ships with a GM panel its developer uses for testing, but players c
 [*][b]17 tabs[/b]: Quick, Survivor, Items, Money & Trade, Time & Weather, Home & Build, Farm & Robots, Danger, Explore, People, Story & Events, Unlocks, Saves and Debug, plus Changes, Mod tests and Game index.[/*]
 [*][b]Search[/b]: find any tool on any tab by English or Chinese words.[/*]
 [*][b]Stats[/b]: drag a bar to set Satiety, Morale, Stamina, Health or Vitality, and lock them with the game's stat lock.[/*]
-[*][b]Item spawner[/b]: pick an item by picture, search by name or id, or type any item id.[/*]
+[*][b]Item spawner[/b]: pick an item by picture, search by name or id, or type any item id. The last items you spawned have a list of their own, and one button spawns a full stack.[/*]
+[*][b]Pin your favorites[/b]: click the star on any row and it also shows at the top of the Quick tab.[/*]
 [*][b]Weather and maps[/b]: set any weather or go back to the forecast, and enter any explore map at once.[/*]
-[*][b]Cheats the mod adds[/b]: God mode, Infinite power, Peaceful mode, Freeze the clock, No fuel use, Instant crafting, Free build, mature or tend plants, force a pot anomaly, ally with anyone, add exposure, finish any running event, step or end the current event, clear loan shark debt, clear debuffs, set any loop reward's level or buy loop rewards mid-run, never spoil, fresh food, unlock every recipe and blueprint, skip to any time of day, repair all furniture, preview container contents. They use the game's code and are marked ADDED BY MOD.[/*]
+[*][b]Cheats the mod adds[/b]: God mode, Infinite power, Peaceful mode, Freeze the clock, No fuel use, Instant crafting, Free build, mature or tend plants, force a pot anomaly, ally with anyone, add exposure, finish any running event, step or end the current event, clear loan shark debt, clear debuffs, set any loop reward's level or buy loop rewards mid-run, never spoil, fresh food, unlock every recipe and blueprint, skip to any time of day, repair all furniture, preview container contents. They use the game's code and are marked Added by mod.[/*]
 [*][b]Survivor values[/b]: max stats, how fast each stat drains, move and interact speed, shop discount, loan cap and instant travel.[/*]
 [*][b]The game's switches[/b]: skip cutscenes and the daily summary, lock door and window durability, lock explore exposure, debug overlays and more.[/*]
 [*][b]Lists instead of ids[/b]: lists and number boxes for every command. Anything the game knows by id is a searchable list of names: your pots, furniture, events, buffs, robots and people, this map's shops and what they sell, containers, trade points, home slots, saves and backups. Picking a buff, talent or daily plan shows the game's description of it.[/*]
@@ -39,11 +40,11 @@ Survival Log ships with a GM panel its developer uses for testing, but players c
 [/list]
 F3 can be changed or turned off in the config. The game's hotkeys are off while the menu is open.
 
-Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations and need Exiled's Toolkit 0.47.0 or later. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. With a translation pack on, item names and the game's other names show as the pack has them. The menu starts in the game's language. In English or Chinese, the EN / 中文 button at the top right switches between the two. In Korean, Japanese, Russian or French the menu stays in that language and the button is hidden.
+Works in English, Chinese, Korean, Japanese, Russian and French. Korean, Japanese, Russian and French are machine translations. The game has no French pack, so to get French, pick it in the Toolkit's Language setting. With a translation pack on, item names and the game's other names show as the pack has them. The menu starts in the game's language. In English or Chinese, the EN / 中文 button at the top right switches between the two. In Korean, Japanese, Russian or French the menu stays in that language and the button is hidden.
 
 [size=5]Known issues[/size]
 [list]
-[*]Rows marked EDITOR or NOT WIRED are greyed and can't be pressed: the release game ignores them.[/*]
+[*]Rows marked Editor or Not wired are greyed and can't be pressed: the release game ignores them.[/*]
 [*]The mod's cheats that stay on (God mode, Freeze the clock and the rest) start off every time the game starts.[/*]
 [*]Instant crafting does not cover workbench crafting.[/*]
 [*]Mark containers unsearched only brings back the marker. It does not refill them.[/*]
@@ -97,9 +98,10 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-CheatMenu
 [*][b]17 个标签页[/b]：快捷、幸存者、物品、金钱与交易、时间与天气、家园与建造、农场与机器人、危险、探索、人物、剧情与事件、解锁、存档、调试，另有「变更」、「模组测试」和「游戏目录」。[/*]
 [*][b]搜索[/b]：用中文或英文在所有标签页中查找任何工具。[/*]
 [*][b]属性[/b]：拖动条来设置饱食、心情、体力、生命或活力，并用游戏的属性锁定把它们锁住。[/*]
-[*][b]物品生成[/b]：按图片选物品，按名称或 id 搜索，或直接输入任意物品 id。[/*]
+[*][b]物品生成[/b]：按图片选物品，按名称或 id 搜索，或直接输入任意物品 id。最近生成的物品有单独的列表，也可以一键生成一整组。[/*]
+[*][b]固定常用功能[/b]：点击任意一行的星标，它也会显示在「快捷」标签页的最上面。[/*]
 [*][b]天气与地图[/b]：设置任意天气或恢复天气预报，并直接进入任意探索地图。[/*]
-[*][b]本模组添加的作弊[/b]：无敌、无限电力、和平模式、冻结时钟、不耗燃料、瞬间制作、自由建造、催熟或照料作物、强制花盆异常、与任何人结盟、增加暴露度、完成任意进行中的事件、推进或结束当前事件、清除高利贷、清除负面状态、设置任意轮回奖励的等级或在一局中途购买轮回奖励、永不腐坏、食物恢复新鲜、解锁全部烹饪和制作配方、跳到一天中的任意时刻、修好全部家具、预览容器内容。它们使用游戏的代码，并标为「ADDED BY MOD」。[/*]
+[*][b]本模组添加的作弊[/b]：无敌、无限电力、和平模式、冻结时钟、不耗燃料、瞬间制作、自由建造、催熟或照料作物、强制花盆异常、与任何人结盟、增加暴露度、完成任意进行中的事件、推进或结束当前事件、清除高利贷、清除负面状态、设置任意轮回奖励的等级或在一局中途购买轮回奖励、永不腐坏、食物恢复新鲜、解锁全部烹饪和制作配方、跳到一天中的任意时刻、修好全部家具、预览容器内容。它们使用游戏的代码，并标为「模组新增」。[/*]
 [*][b]幸存者数值[/b]：属性上限、各项属性的消耗速度、移动和交互速度、商店折扣、贷款上限和瞬间旅行。[/*]
 [*][b]游戏的开关[/b]：跳过过场和每日结算、锁定门窗耐久、锁定探索暴露度、调试显示等等。[/*]
 [*][b]用列表代替 id[/b]：每条命令都有列表和数字框。游戏用 id 识别的东西都能按名称从可搜索的列表中选择：你的花盆、家具、事件、状态、机器人和人物，本地图的商店及其商品、容器、交易点、家中槽位、存档和备份。选中状态、天赋或每日计划时，会显示游戏里对它的说明。[/*]
@@ -121,11 +123,11 @@ Open source under MIT: [url=https://github.com/AnExiledDev/SurvivalLog-CheatMenu
 [/list]
 F3 可以在配置中修改或停用。菜单打开时游戏的快捷键不起作用。
 
-支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译，需要 Exiled's Toolkit 0.47.0 或更高版本。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。开启翻译包后，物品名称和游戏中的其他名称会按翻译包显示。菜单默认使用游戏的语言。使用英文或中文时，可以用右上角的 EN / 中文 按钮在两者之间切换。使用韩文、日文、俄文或法文时，菜单保持该语言，不显示这个按钮。
+支持英文、中文、韩文、日文、俄文和法文。韩文、日文、俄文和法文是机器翻译。游戏没有法语翻译包，想用法语请在 Toolkit 的「Language」设置中选择。开启翻译包后，物品名称和游戏中的其他名称会按翻译包显示。菜单默认使用游戏的语言。使用英文或中文时，可以用右上角的 EN / 中文 按钮在两者之间切换。使用韩文、日文、俄文或法文时，菜单保持该语言，不显示这个按钮。
 
 [size=5]已知问题[/size]
 [list]
-[*]标为「EDITOR」或「NOT WIRED」的行是灰色的，无法点击：正式版游戏会忽略它们。[/*]
+[*]标为「编辑器」或「未接通」的行是灰色的，无法点击：正式版游戏会忽略它们。[/*]
 [*]本模组持续生效的作弊（无敌、冻结时钟等）每次启动游戏时都是关闭的。[/*]
 [*]瞬间制作不包括工作台制作。[/*]
 [*]「标为未搜索」只恢复标记，不会重新填充容器。[/*]

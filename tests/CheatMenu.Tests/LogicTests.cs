@@ -602,12 +602,12 @@ public class PageBundleTests
     [Fact]
     public void Only_the_spawn_button_wears_the_full_width_amber_bar()
     {
-        // .go is the big SPAWN bar; a row's button wrapped in it showed as an empty amber bar across the row.
+        // .go is the big Spawn bar; a row's button wrapped in it showed as an empty amber bar across the row.
         var page = LogicTests.Web("page.js");
         var bars = System.Text.RegularExpressions.Regex.Matches(page, "class=\"go\"").Count;
 
         Assert.Equal(1, bars);
-        Assert.Contains("<button class=\"go\">SPAWN</button>", page);
+        Assert.Contains("<button class=\"go\">Spawn</button>", page);
         Assert.Contains("<div class=\"tgo\">", page);
     }
 }

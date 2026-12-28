@@ -460,6 +460,11 @@
     return (rows || []).map(([id, n, zh, c, st, i]) => ({ id, n, zh, c, st, i, k: `${n} ${zh} ${id}`.toLowerCase() }));
   }
 
+  // The list with id at its start, once, and no longer than max.
+  function newestFirst(list, id, max) {
+    return [id].concat(list.filter((x) => x !== id)).slice(0, max);
+  }
+
   // The items a search finds: every word has to be in a name (English, Chinese or the pack's) or the id.
   // An exact name or id comes
   // first, then names that start with the search, then the rest, each group in id order.
@@ -485,5 +490,5 @@
       .map((x) => x.it);
   }
 
-  window.__slcheatmenuLogic = { tr, hasWords, isTranslated, packName, setLang, itemRows, findItems, detail, startLang, shownDesc, balance, pickHint, FLAGS, flagOf, coerce, message, bind, rowMessage, control, specValues, specMessages, actArgs, attrValue, attrShown, attrMessage, parseList, saveList, preSupply, homeSlots, humanize, readName, vitals, currentSave, describe };
+  window.__slcheatmenuLogic = { tr, hasWords, isTranslated, packName, setLang, itemRows, findItems, newestFirst, detail, startLang, shownDesc, balance, pickHint, FLAGS, flagOf, coerce, message, bind, rowMessage, control, specValues, specMessages, actArgs, attrValue, attrShown, attrMessage, parseList, saveList, preSupply, homeSlots, humanize, readName, vitals, currentSave, describe };
 })();

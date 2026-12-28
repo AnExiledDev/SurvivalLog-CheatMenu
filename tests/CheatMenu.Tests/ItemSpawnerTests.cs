@@ -30,6 +30,13 @@ public class ItemSpawnerTests
     }
 
     [Fact]
+    public void An_item_spawned_again_moves_to_the_front_of_the_recent_items_and_the_oldest_drops_off()
+    {
+        Assert.Equal("7,1,2", js.Evaluate("L.newestFirst(['1', '2', '3'], '7', 3).join()").AsString());
+        Assert.Equal("3,1,2", js.Evaluate("L.newestFirst(['1', '2', '3'], '3', 5).join()").AsString());
+    }
+
+    [Fact]
     public void Every_word_has_to_match_in_any_order_and_either_language()
     {
         Assert.Contains("Apple Juice (Perfect)", Found("juice apple"));
