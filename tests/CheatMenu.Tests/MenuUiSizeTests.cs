@@ -93,6 +93,8 @@ public class MenuUiSizeTests
     /// <summary>
     /// The game gives keys to the web UI only while it is told a text box is in use; without that the search box
     /// cannot be typed in. A focused text box asks for the keyboard and gives it back on leaving; a button does not.
+    /// The events are fired on the menu's shadow root, because that is as far as a browser sends them when focus moves
+    /// from a tab or a button in the menu to a box in it.
     /// </summary>
     [Fact]
     public void A_text_box_asks_for_the_keyboard_while_it_has_focus_and_a_button_does_not()
@@ -100,13 +102,13 @@ public class MenuUiSizeTests
         var page = new Page();
         var focus = "posted.filter(function (m) { return m.indexOf('|focus|') >= 0; }).join(',')";
 
-        page.Run("posted.length = 0; var box = document.createElement('input'); menuHost().fire('focusin', box)");
+        page.Run("posted.length = 0; var box = document.createElement('input'); menuRoot().fire('focusin', box)");
         Assert.Equal(PageCommand.Prefix + "focus|1", page.Text(focus));
 
-        page.Run("menuHost().fire('focusout', box)");
+        page.Run("menuRoot().fire('focusout', box)");
         Assert.Equal(PageCommand.Prefix + "focus|1," + PageCommand.Prefix + "focus|0", page.Text(focus));
 
-        page.Run("posted.length = 0; var b = document.createElement('button'); var tick = document.createElement('input'); tick.type = 'checkbox'; menuHost().fire('focusin', b); menuHost().fire('focusin', tick)");
+        page.Run("posted.length = 0; var b = document.createElement('button'); var tick = document.createElement('input'); tick.type = 'checkbox'; menuRoot().fire('focusin', b); menuRoot().fire('focusin', tick)");
         Assert.Equal("", page.Text(focus));
     }
 

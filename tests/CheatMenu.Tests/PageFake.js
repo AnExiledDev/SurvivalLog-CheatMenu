@@ -94,11 +94,6 @@ function headStyles(id) {
 var posted = [];
 window.vuplex = { postMessage: function (m) { posted.push(m); } };
 
-// The element the bundle puts on the page, which every panel event reaches.
-function menuHost() {
-  return document.body.children[0];
-}
-
 var handed = [];
 window.ExiledUi = { size: function (el, options) { handed.push({ el: el, options: options }); } };
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- Fixed: you could not type in most boxes, such as the item search or the number of levels to give, after clicking a tab or a button in the menu.
+
 ## 0.5.0
 
 - New look for the whole menu, to match the other mods' windows.

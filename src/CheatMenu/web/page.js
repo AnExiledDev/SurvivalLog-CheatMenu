@@ -2352,9 +2352,10 @@
       if (/^[0-9]$/.test(e.key)) { const i = (+e.key + 9) % 10; if (TABS[i]) openTab(TABS[i].id); }
     });
     // The game sends keys to the web UI only while it is told a text box is in use, so a focused box says so.
+    // Heard on the shadow root: a focus move between two things in the menu never reaches the host outside it.
     const isTextBox = (el) => !!(el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]), textarea'));
-    host.addEventListener('focusin', (e) => { if (isTextBox(e.composedPath()[0])) send('focus|1'); });
-    host.addEventListener('focusout', (e) => { if (isTextBox(e.composedPath()[0])) send('focus|0'); });
+    root.addEventListener('focusin', (e) => { if (isTextBox(e.composedPath()[0])) send('focus|1'); });
+    root.addEventListener('focusout', (e) => { if (isTextBox(e.composedPath()[0])) send('focus|0'); });
     $('#clearlog').onclick = () => { $('#log').innerHTML = ''; };
     // The rail, the filter and every row's controls are handled here, once, for whatever page is showing.
     const body = $('#body');
