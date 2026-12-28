@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.18
+
+- Made for Survival Log 1.3.25706.
+- The lists have what the game added: the new animal breeds with their eggs, fur and down, more cooked dishes, two blankets and more of the kitten story's items.
+
 ## 0.4.17
 
 - Fixed: after a trip or coming back home, god mode stopped keeping your stats full, and the stat bars on the Survivor tab stopped working.
