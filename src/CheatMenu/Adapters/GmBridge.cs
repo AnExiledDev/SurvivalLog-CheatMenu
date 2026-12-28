@@ -23,9 +23,10 @@ internal sealed class GmBridge
 
     private readonly List<string> _sent = new();
     private readonly RepeatedReadouts _repeats = new();
+    private readonly SurvivorPick _pick = new();
     private WebGm? _gm;
     private bool _hasReportedTickFailure;
-    private int _saveId = -1;
+    private bool _hasReportedTrimFailure;
 
     public GmBridge(Action<string> log)
     {
@@ -40,6 +41,12 @@ internal sealed class GmBridge
         _hooks = hooks;
         Patch(hooks, "OnSend", nameof(CatchSend));
         Patch(hooks, "OnSendDedup", nameof(CatchSendDedup));
+
+        // AgentManager.StartBattle (0x32d0360) runs at every start of play: a load, a trip out, the way home, a home
+        // visit. Its first 14 bytes have no relative jump or call.
+        hooks.Patch(typeof(GmBridge), typeof(AgentManager), nameof(AgentManager.StartBattle), new[] { typeof(GameSaveData), typeof(GameMode) },
+            postfix: nameof(AfterStart), done: "listening for play starting",
+            consequence: "after a trip, god mode and the stat rows keep changing a survivor that is gone");
     }
 
     /// <summary>Runs one GM message now. Returns null when the game took it, or why it did not.</summary>
@@ -49,7 +56,10 @@ internal sealed class GmBridge
 
         try
         {
-            Handler().ProcessMessage(json);
+            var gm = Handler();
+            gm.ProcessMessage(json);
+
+            if (!gm.IsConnected) TrimLog(gm);
 
             return null;
         }
@@ -78,7 +88,9 @@ internal sealed class GmBridge
 
         if (!IsInGame) return;
 
-        Handler().IsConnected = true;
+        var gm = Handler();
+        TrimLog(gm);
+        gm.IsConnected = true;
     }
 
     /// <summary>The handler's own per-frame work: its queue, the debug overlays it draws, its chapter skip.</summary>
@@ -88,7 +100,8 @@ internal sealed class GmBridge
 
         try
         {
-            FollowSave(_gm, saveId);
+            if (_pick.ShouldClear(saveId)) ClearPick(_gm);
+
             _gm.OnUpdateAction(deltaTime, unscaledDeltaTime);
         }
         catch (Exception ex)
@@ -112,18 +125,48 @@ internal sealed class GmBridge
     }
 
     /// <summary>
-    /// The handler picks the survivor to send readouts for once, when nothing is picked, and keeps that id. Another save
-    /// has its own ids, so loading another save clears the pick and the handler picks that save's survivor. The save
-    /// count from SaveWatch is used because a new world can reuse the old one's address.
+    /// The handler picks the survivor to send readouts for once, when nothing is picked, and keeps that id. The game
+    /// clears the pick on every trip with ResetBattleSession, but only on its own handler, which shipping builds never
+    /// make. So the mod clears its handler's pick the same way at every start of play and every save change.
     /// </summary>
-    private void FollowSave(WebGm gm, int saveId)
+    private void ClearPick(WebGm gm)
     {
-        if (saveId == _saveId) return;
+        var picked = gm._CurSendId_k__BackingField;
+        gm.ResetBattleSession();
 
-        if (_saveId != -1) gm._CurSendId_k__BackingField = -1;
-
-        _saveId = saveId;
+        if (picked != -1) _log("new map: the GM handler's picked survivor " + picked + " was cleared");
     }
+
+    /// <summary>
+    /// Drops the oldest lines from the handler's log so the panel never gets more than it shows. SendLogList reads a
+    /// kind for each line, so the lines go first: if the kinds fail to trim, that list is only longer, never shorter.
+    /// </summary>
+    private void TrimLog(WebGm gm)
+    {
+        try
+        {
+            var lines = gm.logList;
+            var kinds = gm.logTypeList;
+
+            if (lines == null || kinds == null) return;
+
+            var dropped = GmLogCap.LinesToDrop(lines.Count);
+
+            if (dropped > 0) lines.RemoveRange(0, dropped);
+
+            var droppedKinds = GmLogCap.LinesToDrop(kinds.Count);
+
+            if (droppedKinds > 0) kinds.RemoveRange(0, droppedKinds);
+        }
+        catch (Exception ex)
+        {
+            if (!_hasReportedTrimFailure) _log("trimming the GM handler's log failed (reported once): " + ex);
+
+            _hasReportedTrimFailure = true;
+        }
+    }
+
+    private static void AfterStart() => _active?._pick.MapStarted();
 
     private WebGm Handler()
     {
