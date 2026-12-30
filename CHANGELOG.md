@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2
+
+- Made for Survival Log 1.3.26018.
+- The item list has the new names of the duck dishes, such as Roast Duck.
+- Dora's shop is now called the Convenience Store in the contacts list, like in the game.
+
 ## 0.5.1
 
 - Fixed: you could not type in most boxes, such as the item search or the number of levels to give, after clicking a tab or a button in the menu.
