@@ -1,10 +1,11 @@
 # Changelog
 
-## 0.5.2
+## 0.5.3
 
 - Made for Survival Log 1.3.26018.
 - The item list has the new names of the duck dishes, such as Roast Duck.
 - Dora's shop is now called the Convenience Store in the contacts list, like in the game.
+- Now in Spanish too. This is a machine translation. For Spanish you need Exiled's Toolkit 0.53.1 or later.
 
 ## 0.5.1
 
